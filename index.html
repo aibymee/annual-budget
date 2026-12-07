@@ -33,7 +33,7 @@ button.solid{background:var(--plum);color:var(--bg)}
 <body>
 
 <style>
-header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+header .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
 header h1{font-size:clamp(40px,7vw,64px);color:var(--plum)}
 header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--blue)}
 .intro{color:var(--mute);max-width:48ch;margin:12px 0 0}
@@ -42,9 +42,9 @@ header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--blu
 .tabs button{flex:none;min-height:40px;padding:0 14px;border-color:var(--line);color:var(--mute);scroll-snap-align:start}
 .tabs button.on{background:var(--plum);border-color:var(--plum);color:var(--bg)}
 .tabs button.now:not(.on){border-color:var(--blue);color:var(--gold)}
-@media(max-width:700px){header .wrap{grid-template-columns:1fr}}
+@media(max-width:700px){header .top{grid-template-columns:1fr}}
 </style>
-<header class="band" style="padding-bottom:0"><div class="wrap">
+<header class="band" style="padding-bottom:0"><div class="wrap top">
   <div>
     <h1>Annual <i>budget</i></h1>
     <p class="intro">Plan each month, log what you actually spend, and watch the year add up: bills with due dates, savings and debt goals, and a yearly overview that fills itself in.</p>
@@ -215,6 +215,7 @@ const today=()=>new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());
 
 function tabs(){
   $("tabs").innerHTML=MONTHS.map((m,i)=>`<button data-m="${i}" class="${i===view?"on":""} ${S.year===NOW.getFullYear()&&i===NOW.getMonth()?"now":""}">${m}</button>`).join("")+`<button data-m="year" class="${view==="year"?"on":""}">Year</button>`;
+  const on=$("tabs").querySelector(".on");if(on)$("tabs").scrollLeft=on.offsetLeft-$("tabs").offsetLeft-40;
 }
 function kpiHTML(o,label){
   const k=(t,a,b,neg)=>`<div class="kpi ${neg?"neg":""}"><span class="lab">${t}</span><b>${money(a)}</b><small>${b}</small></div>`;
