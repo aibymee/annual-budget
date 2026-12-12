@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--sage:#e1e7dc;--sage2:#cbd5c4;--deep:#7e907d;--beige:#e3d9ce;--plum:#60524b;--rose:#b5867b}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -20,7 +20,7 @@ button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--
 button:focus-visible,a:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 button.solid{background:var(--plum);color:#fff}
 .lab{font-size:12px;color:var(--mute)}
-.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--deep);font-weight:400}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
@@ -29,15 +29,15 @@ button.solid{background:var(--plum);color:#fff}
 .bar a,.bar .ghost{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
 .strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:14px 0 26px}
 .strip button{border:0;border-radius:12px;padding:8px 2px 6px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;background:transparent;font-size:12px;color:var(--mute)}
-.strip button i{display:block;width:60%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--sage2);min-height:3px}
-.strip button i.neg{background:var(--rose)}
+.strip button i{display:block;width:60%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--mist2);min-height:3px}
+.strip button i.neg{background:var(--late)}
 .strip button.on{background:#fff;color:var(--plum);font-weight:700;box-shadow:0 0 0 1px var(--soft)}
 .strip button.on i{background:var(--deep)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:22px}
 .hero h1{font-size:clamp(42px,6vw,70px);text-transform:capitalize}.hero h1 .sig{font-size:.72em;margin-left:.15em;text-transform:none}
 .left{text-align:right}
 .left b{display:block;font:400 clamp(40px,6vw,64px)/1 "Playfair Display",serif}
-.left b.neg{color:var(--rose)}
+.left b.neg{color:var(--late)}
 .split{height:16px;border-radius:99px;overflow:hidden;display:flex;background:var(--soft);margin:12px 0 8px}
 .split span{height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute)}
@@ -47,10 +47,10 @@ button.solid{background:var(--plum);color:#fff}
 .card h3{font:700 11px Aileron,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .card .v{font:400 28px/1.1 "Playfair Display",serif;margin:8px 0 2px}
 .card .of{font-size:12px;color:var(--mute)}
-.card.inc{background:var(--sage);border-color:var(--sage2)}
+.card.inc{background:var(--mist);border-color:var(--mist2)}
 .prog{height:6px;border-radius:9px;background:var(--soft);margin-top:12px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--deep);border-radius:9px}
-.prog i.over{background:var(--rose)}
+.prog i.over{background:var(--late)}
 details{margin-top:10px}
 summary{cursor:pointer;font-size:12px;color:var(--deep);list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -59,8 +59,8 @@ summary::-webkit-details-marker{display:none}
 .cl .t{display:flex;justify-content:space-between;gap:8px}
 .cl .t span:last-child{color:var(--mute)}
 .cl .p{height:4px;border-radius:9px;background:var(--soft);margin-top:3px;overflow:hidden}
-.cl .p i{display:block;height:100%;background:var(--sage2)}
-.cl .p i.over{background:var(--rose)}
+.cl .p i{display:block;height:100%;background:var(--mist2)}
+.cl .p i.over{background:var(--late)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-bottom:40px}
 .rec{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:20px 22px;position:relative}
 .rec h2{font-size:26px;margin-bottom:4px}
@@ -71,7 +71,7 @@ summary::-webkit-details-marker{display:none}
 .row .a{font-variant-numeric:tabular-nums}
 .row .a.in{color:var(--deep);font-weight:700}
 .row button{border:0;min-height:30px;padding:0;color:var(--line);font-size:18px}
-.row button:hover{color:var(--rose)}
+.row button:hover{color:var(--late)}
 .empty{color:var(--mute);padding:18px 0;font-size:14px}
 .tot{display:flex;justify-content:space-between;padding-top:12px;font-weight:700}
 .side{display:flex;flex-direction:column;gap:14px}
@@ -97,7 +97,7 @@ body:has(.sheet.on) .fab{display:none}
 .sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
 .sum div{background:#fff;border:1px solid var(--soft);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mute)}
 .sum b{display:block;font:400 18px "Playfair Display",serif;color:var(--ink)}
-.sum .neg b{color:var(--rose)}
+.sum .neg b{color:var(--late)}
 .foot{font-size:12px;color:var(--mute);margin-top:14px}
 footer{text-align:center;padding:10px 0 90px;font-size:12px;color:var(--mute)}
 footer a{color:var(--plum)}
@@ -154,7 +154,7 @@ const KEY="planbymee-monthly-v1";
 const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
 const MONTHS=["january","february","march","april","may","june","july","august","september","october","november","december"];
 const GROUPS=["income","bills","spending","savings"];
-const GCOL={bills:"#60524b",spending:"#e3d9ce",savings:"#7e907d",left:"#cbd5c4"};
+const GCOL={bills:"#60524b",spending:"#e3d9ce",savings:"#7a8b93",left:"#c9d4da"};
 const $=id=>document.getElementById(id);
 let uid=1;const nid=p=>p+Date.now().toString(36)+(uid++);
 const num=v=>{if(v==null)return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
@@ -207,7 +207,7 @@ function render(){
     const a=T.a[g],p=T.p[g],up=g=="income"||g=="savings",pct=p>0?Math.min(100,a/p*100):0,over=!up&&p>0&&a>p;
     const cats=S.cats.filter(c=>c.group==g&&c.name);
     const sub=up?(p>0?Math.round(a/p*100)+"% of "+money(p):"no plan yet"):(p>0?(over?"over by "+money(a-p):money(p-a)+" left of "+money(p)):"no plan yet");
-    return `<div class="card ${g=="income"?"inc":""}"><h3>${g}</h3><div class="v num">${money(a)}</div><div class="of" style="${over?"color:var(--rose)":""}">${sub}</div>
+    return `<div class="card ${g=="income"?"inc":""}"><h3>${g}</h3><div class="v num">${money(a)}</div><div class="of" style="${over?"color:var(--late)":""}">${sub}</div>
     <div class="prog"><i class="${over?"over":""}" style="width:${pct}%"></i></div>
     <details><summary>${cats.length} categor${cats.length==1?"y":"ies"} ›</summary><div class="cl">${cats.map(c=>{const ca=T.byCat[c.id]||0,cp=c.plan||0,ov=!up&&cp>0&&ca>cp;
       return `<div><div class="t"><span>${esc(c.name)}</span><span class="num">${money(ca)}${cp?" / "+Math.round(cp).toLocaleString("en-GB"):""}</span></div><div class="p"><i class="${ov?"over":""}" style="width:${cp>0?Math.min(100,ca/cp*100):(ca>0?100:0)}%"></i></div></div>`}).join("")||'<div class="lab">add categories in My plan</div>'}</div></details></div>`}).join("");
@@ -224,8 +224,8 @@ function render(){
   $("side").innerHTML=`<div class="card"><h3>where it went</h3><div class="flow">
     <div><span>+ income in</span><span class="num">${money(T.a.income)}</span></div><div><span>− bills</span><span class="num">${money(T.a.bills)}</span></div>
     <div><span>− spending</span><span class="num">${money(T.a.spending)}</span></div><div><span>− savings</span><span class="num">${money(T.a.savings)}</span></div>
-    <div><span>left over</span><span class="num" style="${T.left<0?"color:var(--rose)":""}">${money(T.left)}</span></div></div></div>
-   <div class="card inc"><h3>still to spend</h3><div class="v num" style="${rem<0?"color:var(--rose)":""}">${money(rem)}</div><div class="of">${rem<0?"over your spending plan":isNow&&dl>0?"about "+money(rem/dl)+" a day for "+dl+" more day"+(dl>1?"s":""):"of your spending plan"}</div></div>
+    <div><span>left over</span><span class="num" style="${T.left<0?"color:var(--late)":""}">${money(T.left)}</span></div></div></div>
+   <div class="card inc"><h3>still to spend</h3><div class="v num" style="${rem<0?"color:var(--late)":""}">${money(rem)}</div><div class="of">${rem<0?"over your spending plan":isNow&&dl>0?"about "+money(rem/dl)+" a day for "+dl+" more day"+(dl>1?"s":""):"of your spending plan"}</div></div>
    <div class="card"><h3>plan for the month</h3><div class="v num">${money(T.pleft)}</div><div class="of">${T.pleft>=0?"left over if all goes to plan":"you planned more than you earn"}</div></div>`;
   save();
 }

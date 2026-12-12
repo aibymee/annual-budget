@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--clay:#f1e6de;--clay2:#d9bfae;--deep:#b38a74;--plum:#60524b;--brick:#a35d4f}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -20,7 +20,7 @@ button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--
 button:focus-visible,a:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 button.solid{background:var(--plum);color:#fff}
 .lab{font-size:12px;color:var(--mute)}
-.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--deep);font-weight:400;text-transform:none}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
@@ -37,12 +37,12 @@ button.solid{background:var(--plum);color:#fff}
 .stat{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:12px 14px}
 .stat .k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .stat b{display:block;font:400 24px/1.2 "Playfair Display",serif;margin-top:4px}
-.stat.main{background:var(--clay);border-color:var(--clay2)}.stat.main b{font-size:32px}
+.stat.main{background:var(--mist);border-color:var(--mist2)}.stat.main b{font-size:32px}
 .stat small{font-size:12px;color:var(--mute)}
-.neg{color:var(--brick)!important}
+.neg{color:var(--late)!important}
 .pace .meter{position:relative;height:10px;border-radius:9px;background:var(--soft);margin:12px 0 6px;overflow:visible}
 .pace .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--deep)}
-.pace .meter i.over{background:var(--brick)}
+.pace .meter i.over{background:var(--late)}
 .pace .meter em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--plum)}
 .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:26px}
 .col{background:#efebe6;border-radius:18px;padding:12px}
@@ -56,8 +56,8 @@ button.solid{background:var(--plum);color:#fff}
 .card .n{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .card .a{font:400 18px "Playfair Display",serif;white-space:nowrap}
 .card .g{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
-.card .p{height:5px;border-radius:9px;background:var(--soft);margin:7px 0 8px;overflow:hidden}.card .p i{display:block;height:100%;background:var(--clay2)}
-.card .p i.full{background:var(--deep)}.card .p i.over{background:var(--brick)}
+.card .p{height:5px;border-radius:9px;background:var(--soft);margin:7px 0 8px;overflow:hidden}.card .p i{display:block;height:100%;background:var(--mist2)}
+.card .p i.full{background:var(--deep)}.card .p i.over{background:var(--late)}
 .quick{display:flex;gap:6px}
 .quick input{min-height:32px;font-size:14px;border:1px dashed var(--line);border-radius:9px;padding:3px 8px}
 .quick button{min-height:32px;border-radius:9px;padding:0 10px;font-size:13px}
@@ -67,7 +67,7 @@ button.solid{background:var(--plum);color:#fff}
 .tx div span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tx div span:nth-child(3){padding-left:4px}
 .tx button{border:0;min-height:24px;padding:0;color:var(--line);font-size:16px}
-.tx button:hover{color:var(--brick)}
+.tx button:hover{color:var(--late)}
 .empty{font-size:13px;color:var(--mute);padding:8px 4px}
 .addc{width:100%;border:1px dashed var(--line);border-radius:12px;min-height:36px;font-size:13px;color:var(--mute)}
 .chart{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:16px 18px;margin-bottom:40px}
@@ -189,7 +189,7 @@ function render(){
   const grid=[0,.25,.5,.75,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${y(mx*f/1.08)}" y2="${y(mx*f/1.08)}" stroke="#eee8e2"/><text x="${P-6}" y="${y(mx*f/1.08)+4}" font-size="11" text-anchor="end" fill="#8f8a85">${Math.round(mx*f/1.08)}</text>`).join("");
   const days=[1,5,10,15,20,25,D].map(d=>`<text x="${x(d)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#8f8a85">${d}</text>`).join("");
   $("line").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Spending day by day against a steady pace">${grid}${days}
-   <line x1="${x(1)}" y1="${y(T.g.spending/D)}" x2="${x(D)}" y2="${y(T.g.spending)}" stroke="#b38a74" stroke-width="2.5" stroke-dasharray="7 6"/>
+   <line x1="${x(1)}" y1="${y(T.g.spending/D)}" x2="${x(D)}" y2="${y(T.g.spending)}" stroke="#7a8b93" stroke-width="2.5" stroke-dasharray="7 6"/>
    ${pts.length?`<polyline points="${pts.join(" ")}" fill="none" stroke="#60524b" stroke-width="3" stroke-linejoin="round"/><circle cx="${pts[pts.length-1].split(",")[0]}" cy="${pts[pts.length-1].split(",")[1]}" r="5" fill="#60524b"/>`:""}</svg>`;
   save();
 }
