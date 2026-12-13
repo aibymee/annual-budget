@@ -80,47 +80,118 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
 .ring{width:150px;height:150px}
 @media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
 </style>
 <style>
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.vcard{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
-.vcard .vh{background:var(--plum);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.vcard .vh input{background:transparent;border:0;color:#fff;font:400 18px "Playfair Display",serif;width:100%;min-width:0}
-.vcard .vh .rk{font:700 11px Aileron;letter-spacing:.1em;color:#e6e0d9;white-space:nowrap}
-.vcard .vh button{border:0;background:transparent;color:#e6e0d9;min-height:24px;padding:0 4px;font-size:16px}
-.vest{background:var(--mist);padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline}
-.vest b{font:400 22px "Playfair Display",serif}.vest span{font-size:12px;font-weight:700}
-.vb{padding:8px 12px 12px;display:grid;gap:6px}
-.vf{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:12.5px;color:var(--mute)}
-.vf input,.vf select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right;min-height:28px}
-.vf select{text-align:left}
-.feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.feat label{display:flex;gap:5px;align-items:center;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;cursor:pointer}
-.feat input{accent-color:#788991;width:14px;height:14px}.feat label.on{background:var(--mist);border-color:var(--mist)}
-.vnote{width:100%;min-width:0;border:1px solid #f0ece8;border-radius:8px;padding:6px 8px;font:400 13px "Playfair Display",serif;color:var(--plum);resize:vertical;min-height:58px;background:#fff}
-.vlab{font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px}
-.marks{display:grid;gap:4px}.mk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;font-size:12px}
-.dots{display:flex;gap:3px}.dots button{width:22px;min-height:22px;height:22px;border-radius:50%;border:1px solid var(--line);padding:0;font-size:10px;background:#fff;color:var(--mute)}
-.dots button.on{background:#788991;border-color:#788991;color:#fff}
-.ok{color:#788991}.late{color:var(--late)}
-.crit{display:grid;grid-template-columns:minmax(0,1fr) 90px 26px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8}
-.crit input{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 15px "Playfair Display",serif;color:var(--plum);min-height:30px}
-.crit select{width:100%;border:1px solid var(--line);border-radius:99px;background:#fff;min-height:32px;padding:0 8px;font-size:12px}
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
 .x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
-.rkrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px;align-items:baseline}
-.rkrow b{font:400 16px "Playfair Display",serif}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-@media(max-width:900px){.two{grid-template-columns:1fr}}
-</style></head>
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.wnh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.wns{background:var(--plum);color:#fff;border-radius:28px;padding:18px 20px}
+.wns .k,.wnr .k{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:#e6e0d9}
+.wns .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wns .t b{font:400 26px "Playfair Display",serif}
+.wns svg,.wnr svg{width:100%;height:auto;display:block;margin-top:8px}
+.wnr{background:#fff;border:1px solid var(--soft);border-radius:28px;padding:18px 20px}
+.wnr .k{color:var(--mute)}
+.wnlg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wnlg button{display:flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--soft);background:#fff;font-size:11.5px;color:var(--plum)}
+.wnlg button i{width:10px;height:10px;border-radius:50%}
+.wnlg button.off{opacity:.4}
+.wnv{display:none}.wnv.on{display:block}
+.wnrow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+.wncard{flex:0 0 300px;scroll-snap-align:start;background:#fff;border:1px solid var(--soft);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.wncard .hd{padding:14px 16px 12px;color:#fff;position:relative}
+.wncard .hd input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;font:400 22px "Playfair Display",serif;width:calc(100% - 30px);padding:2px 0}
+.wncard .hd .x{position:absolute;top:10px;right:10px;border:0;background:rgba(255,255,255,.18);color:#fff;min-height:26px;width:26px;padding:0;border-radius:50%}
+.wncard .hd .rk{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:11.5px;color:rgba(255,255,255,.85)}
+.wncard .hd .rk b{font:400 30px "Playfair Display",serif;color:#fff}
+.wncard .bd{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.wncard .est{display:flex;justify-content:space-between;align-items:baseline}.wncard .est b{font:400 24px "Playfair Display",serif}.wncard .est span{font-size:11.5px;font-weight:700}.wncard .est .ok{color:#5f7a83}.wncard .est .late{color:var(--late)}
+.wncard .vf{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.wncard .vf input,.wncard .vf select{border:1px solid var(--soft);border-radius:9px;padding:6px 8px;font:400 13px Aileron;background:var(--bg);color:var(--plum);min-width:0;text-align:right}
+.wncard .vf select.ok{background:var(--mist)}.wncard .vf select.late{background:#f3e6df}
+.wncard .ft{display:flex;flex-wrap:wrap;gap:5px}
+.wncard .ft label{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--soft);color:var(--mute);cursor:pointer}
+.wncard .ft label.on{background:var(--mist);border-color:var(--mist);color:var(--plum)}
+.wncard .ft input{display:none}
+.wncard .lb{font:700 9.5px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.wnmk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:12px}
+.wnmk .st{display:flex;gap:2px}
+.wnmk .st button{border:0;background:none;min-height:22px;width:20px;padding:0;font-size:15px;color:#d8d2cc;line-height:1}
+.wnmk .st button.on{color:#a07b66}
+.wncard textarea{border:1px solid var(--soft);border-radius:10px;padding:7px 9px;font:400 12.5px Aileron;background:var(--bg);color:var(--plum);min-height:58px;resize:vertical}
+.wnpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;max-width:760px;margin:10px auto 20px}
+.wnpod div{border-radius:22px 22px 8px 8px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.wnpod b{font:400 19px "Playfair Display",serif;line-height:1.1}.wnpod span{font-size:11.5px}.wnpod em{font-style:normal;font:400 34px "Playfair Display",serif}
+.wnlist{display:grid;gap:8px}
+.wnl{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.4fr) 90px;gap:12px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:16px;padding:10px 14px}
+.wnl .n{font:400 22px "Playfair Display",serif;color:var(--mute)}.wnl b{font:400 16px "Playfair Display",serif}
+.wnl .bar3{height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.wnl .bar3 i{display:block;height:100%;border-radius:9px}
+.wnl .s{font:400 20px "Playfair Display",serif;text-align:right}
+.wncr{display:grid;gap:8px;max-width:680px}
+.wnc{display:grid;grid-template-columns:minmax(0,1fr) 170px 26px;gap:10px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:14px;padding:8px 12px}
+.wnc input{border:0;border-bottom:1px solid var(--line);font:400 15px "Playfair Display",serif;background:transparent;color:var(--plum);padding:4px 2px;min-width:0}
+.wnc .wt{display:flex;gap:4px}.wnc .wt button{flex:1;min-height:28px;padding:0;border-radius:8px;border:1px solid var(--soft);background:#fff;font:700 11px Aileron;color:var(--mute)}.wnc .wt button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.wnc .x{border:0;min-height:24px;width:24px;padding:0;color:var(--mute)}
+@media (max-width:900px){.wnh{grid-template-columns:1fr}.wnl{grid-template-columns:36px minmax(0,1fr) 70px}.wnl .bar3{grid-column:2/-1}}
+</style>
+</head>
 <body>
 <div class="wrap">
  <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/wedding-venues/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
  <div class="head"><h1>Venue <span class="sig">comparison</span></h1><span class="lab" id="when"></span></div>
- <section class="hero" id="hero"></section>
- <div class="panel"><div class="sec"><h2>Side <span class="sig">by side</span></h2><span class="lab" id="vnote"></span><button class="solid" id="add">Add venue</button></div><div class="vgrid" id="grid"></div></div>
- <div class="two">
-  <div class="panel"><div class="sec"><h2>Your <span class="sig">order</span></h2></div><div id="rank"></div><p class="foot">The order follows your own marks. The choice is always yours.</p></div>
-  <div class="panel"><div class="sec"><h2>What <span class="sig">matters</span></h2><button class="pill" id="addc">Add</button></div><div id="crit"></div><p class="foot">Weight 1 to 5: the higher, the more it counts in the score.</p></div>
- </div>
+ <section class="wnh"><div class="wns" id="scat"></div><div class="wnr" id="radar"></div></section>
+ <div class="seg" id="seg"><button data-v="cards" class="on">Venues</button><button data-v="rank">Your order</button><button data-v="crit">What matters</button></div>
+ <div class="wnv on" id="v-cards"><div class="panel"><div class="sec"><h2>Side <span class="sig">by side</span></h2><span class="lab" id="vnote"></span><button class="solid" id="add">Add venue</button></div><div class="wnrow" id="grid"></div><p class="foot">Scroll sideways to see every venue. Tap the stars to give your marks.</p></div></div>
+ <div class="wnv" id="v-rank"><div class="panel"><div class="sec"><h2>Your <span class="sig">order</span></h2><span class="lab">from your own marks · the choice is always yours</span></div><div id="rank"></div></div></div>
+ <div class="wnv" id="v-crit"><div class="panel"><div class="sec"><h2>What <span class="sig">matters</span></h2><button class="pill" id="addc">Add</button></div><div class="wncr" id="crit"></div><p class="foot">Weight 1 to 5: the higher, the more it counts in the score.</p></div></div>
 </div>
 <footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
 <div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
@@ -154,28 +225,47 @@ const m=v=>v==null||v===""?"":S.cur+" "+Math.round(v).toLocaleString("en-GB");
 const est=v=>Math.max((+v.hire||0)+(+v.pg||0)*(+S.guests||0),+v.min||0);
 function score(v){let a=0,w=0;S.crit.forEach((c,i)=>{const s=+(v.sc||[])[i];if(s){a+=s*(+c.w||0);w+=(+c.w||0)}});return w?a/w:null}
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of venues that fit your guests"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">FIT</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+
+let VIEW="cards",HIDE={};
+const VC=["#7a8b93","#a07b66","#8e9ba2","#b8a99c","#60524b","#c9d4da","#e3d9ce","#a9b6bd"];
+function scatter(V,E,SC){const W=520,H=330,P=[18,16,34,48],pts=V.map((v,i)=>({i,e:E[i],s:SC[i]})).filter(p=>p.s!=null&&p.e);if(!pts.length)return `<p class="lab" style="color:#e6e0d9;padding:30px 0">Give your marks and prices to see the chart.</p>`;
+ const xs=pts.map(p=>p.e),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo||hi)*0.15,x0=lo-pad,x1=hi+pad,x=v=>P[3]+(v-x0)/(x1-x0)*(W-P[1]-P[3]),smin=Math.max(1,Math.floor((Math.min(...pts.map(p=>p.s))-0.6)*2)/2),y=s=>H-P[2]-((s-smin)/(5-smin))*(H-P[0]-P[2]);const ys=[];for(let q=smin;q<=5.001;q+=(5-smin)>2?1:0.5)ys.push(q);const mxv=(lo+hi)/2,myv=pts.reduce((a,p)=>a+p.s,0)/pts.length;
+ const mx=Math.max(1,...V.map(v=>+v.seat||0)),G=+S.guests||0;
+ const grid=ys.map(s=>`<line x1="${P[3]}" x2="${W-P[1]}" y1="${y(s)}" y2="${y(s)}" stroke="rgba(255,255,255,.1)"/><text x="${P[3]-8}" y="${y(s)+4}" text-anchor="end" font-size="10" fill="#c9d4da">${s%1?s.toFixed(1):s}</text>`).join("");
+ const sweet=`<rect x="${P[3]}" y="${P[0]}" width="${(x(mxv)-P[3]).toFixed(1)}" height="${(y(myv)-P[0]).toFixed(1)}" fill="rgba(201,212,218,.08)" rx="10"/><text x="${P[3]+10}" y="${P[0]+18}" font-size="10" fill="#c9d4da" font-family="Aileron" letter-spacing="1.5">LESS SPENT · HIGHER MARKS</text>`;
+ const dots=pts.map(p=>{const v=V[p.i],r=8+Math.sqrt((+v.seat||0)/mx)*14,fits=v.seat&&+v.seat>=G;return `<g><circle cx="${x(p.e).toFixed(1)}" cy="${y(p.s).toFixed(1)}" r="${r.toFixed(1)}" fill="${VC[p.i%VC.length]=="#60524b"?"#e6e0d9":VC[p.i%VC.length]}" fill-opacity=".9" stroke="${fits?"#fff":"#e7c9b8"}" stroke-width="${fits?1.5:2.5}" ${fits?"":'stroke-dasharray="3 3"'}><title>${esc(v.n)}: ${m(p.e)} · ${p.s.toFixed(1)}</title></circle><text x="${(x(p.e)+r+90>W?x(p.e)-r-6:x(p.e)+r+6).toFixed(1)}" y="${(y(p.s)+4).toFixed(1)}" text-anchor="${x(p.e)+r+90>W?"end":"start"}" font-size="11" font-family="Playfair Display,serif" fill="#fff">${esc(v.n)}</text></g>`}).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="estimate against your score">${sweet}${grid}${dots}<text x="${P[3]}" y="${H-10}" font-size="10" fill="#c9d4da">${m(x0>0?x0:0)}</text><text x="${W-P[1]}" y="${H-10}" text-anchor="end" font-size="10" fill="#c9d4da">${m(x1)} · estimate →</text></svg>`}
+function radar(V){const C=S.crit,n=C.length;if(n<3)return `<p class="lab">Add at least three things that matter to see the web.</p>`;const W=360,cx=W/2,cy=W/2,R=128,ang=j=>-Math.PI/2+j*2*Math.PI/n,pt=(j,s)=>[cx+R*s/5*Math.cos(ang(j)),cy+R*s/5*Math.sin(ang(j))];
+ const rings=[1,2,3,4,5].map(s=>`<polygon points="${C.map((c,j)=>pt(j,s).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#efeae6"/>`).join("");
+ const axes=C.map((c,j)=>{const [x,y]=pt(j,5.9);return `<line x1="${cx}" y1="${cy}" x2="${pt(j,5)[0].toFixed(1)}" y2="${pt(j,5)[1].toFixed(1)}" stroke="#efeae6"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#8f8a85">${esc(c.n.length>14?c.n.slice(0,13)+"…":c.n)}</text>`}).join("");
+ const polys=V.map((v,i)=>HIDE[i]?"":`<polygon points="${C.map((c,j)=>pt(j,+(v.sc||[])[j]||0).map(q=>q.toFixed(1)).join(",")).join(" ")}" fill="${VC[i%VC.length]}" fill-opacity=".14" stroke="${VC[i%VC.length]}" stroke-width="2"/>`).join("");
+ return `<svg viewBox="-40 -10 ${W+80} ${W+20}" role="img" aria-label="your marks for each venue">${rings}${axes}${polys}</svg>`}
 function render(){save();const V=S.venues,G=+S.guests||0,E=V.map(est),low=V.length?Math.min(...E):0,SC=V.map(score),order=V.map((v,i)=>i).filter(i=>SC[i]!=null).sort((a,b)=>SC[b]-SC[a]),fit=V.filter(v=>v.seat&&+v.seat>=G).length;
  $("when").textContent=(S.date?dd(S.date)+" · ":"")+(G?G+" guests":"add your guests in Settings");
- const li=E.indexOf(low);
- $("hero").innerHTML=`<div><span class="k">${esc(S.who||"your wedding")} · venues</span><div class="big num">${V.length}</div><span class="sub">compared side by side</span></div>
-  <div class="hstats"><div><span class="k">lowest estimate</span><b class="num">${V.length?m(low):"–"}</b><small>${V.length?esc(V[li].n):""}</small></div><div><span class="k">your top score</span><b class="num">${order.length?SC[order[0]].toFixed(1):"–"}</b><small>${order.length?esc(V[order[0]].n):"give your marks"}</small></div><div><span class="k">free on your date</span><b class="num">${V.filter(v=>v.av=="yes").length}</b><small>${V.filter(v=>v.av=="ask").length} still to ask</small></div></div>${ring(V.length?fit/V.length:0)}`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["cards","rank","crit"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ $("scat").innerHTML=`<div class="t"><span class="k">${esc(S.who||"your wedding")} · price and marks</span><b class="num">${V.length} venues</b></div><span class="lab" style="color:#e6e0d9">bubble size = seated capacity · dashed = too small for ${G||"your"} guests · ${V.filter(v=>v.av=="yes").length} free on your date</span>${scatter(V,E,SC)}`;
+ $("radar").innerHTML=`<span class="k">your marks, criterion by criterion</span><div class="wnlg">${V.map((v,i)=>`<button class="${HIDE[i]?"off":""}" data-hv="${i}"><i style="background:${VC[i%VC.length]}"></i>${esc(v.n)}</button>`).join("")}</div>${radar(V)}`;
  $("vnote").textContent=V.length?`${fit} of ${V.length} fit ${G} guests`:"";
  $("grid").innerHTML=V.map((v,i)=>{const e=E[i],ok=v.seat?(+v.seat>=G?["fits ✓","ok"]:["short by "+(G-v.seat),"late"]):["add capacity",""],r=order.indexOf(i);
-  return `<div class="vcard"><div class="vh"><input data-k="n" data-i="${i}" value="${esc(v.n)}" aria-label="venue name"><span class="rk">${r>=0?"#"+(r+1)+" · "+SC[i].toFixed(1):""}</span><button data-x="${i}" aria-label="delete ${esc(v.n)}">×</button></div>
-  <div class="vest"><b class="num">${m(e)}</b><span class="${ok[1]}">${ok[0]}</span></div>
-  <div class="vb"><div class="lab">${G&&e?m(e/G)+" per guest all-in":""}${e>low&&V.length>1?" · +"+m(e-low).replace(S.cur+" ",S.cur+" "):V.length>1?" · lowest":""}</div>
-  <label class="vf">place<input data-k="pl" data-i="${i}" value="${esc(v.pl||"")}" style="text-align:right"></label>
+  return `<div class="wncard"><div class="hd" style="background:${VC[i%VC.length]}"><input data-k="n" data-i="${i}" value="${esc(v.n)}" aria-label="venue name"><button class="x" data-x="${i}" aria-label="delete ${esc(v.n)}">×</button><div class="rk"><span>${r>=0?"#"+(r+1)+" in your order":"no marks yet"}</span><b class="num">${r>=0?SC[i].toFixed(1):"–"}</b></div></div>
+  <div class="bd"><div class="est"><b class="num">${m(e)}</b><span class="${ok[1]}">${ok[0]}</span></div><span class="lab">${G&&e?m(e/G)+" per guest all-in":""}${e>low&&V.length>1?" · +"+m(e-low):V.length>1?" · lowest":""}</span>
+  <label class="vf">place<input data-k="pl" data-i="${i}" value="${esc(v.pl||"")}"></label>
   <label class="vf">free on your date<select data-k="av" data-i="${i}" class="${v.av=="no"?"late":v.av=="yes"?"ok":""}">${["yes","no","ask"].map(o=>`<option ${v.av==o?"selected":""}>${o}</option>`).join("")}</select></label>
   <label class="vf">seated capacity<input data-n="seat" data-i="${i}" value="${v.seat??""}" inputmode="numeric"></label>
   <label class="vf">venue hire<input data-n="hire" data-i="${i}" value="${v.hire??""}" inputmode="decimal"></label>
   <label class="vf">price per guest<input data-n="pg" data-i="${i}" value="${v.pg??""}" inputmode="decimal"></label>
   <label class="vf">minimum spend<input data-n="min" data-i="${i}" value="${v.min??""}" inputmode="decimal"></label>
-  <div class="feat">${FEAT.map((f,j)=>`<label class="${v.f&&v.f[j]?"on":""}"><input type="checkbox" data-f="${j}" data-i="${i}" ${v.f&&v.f[j]?"checked":""}>${f}</label>`).join("")}</div>
-  <div class="vlab">your marks</div><div class="marks">${S.crit.map((c,j)=>`<div class="mk"><span>${esc(c.n)}</span><span class="dots">${[1,2,3,4,5].map(s=>`<button class="${(v.sc||[])[j]>=s?"on":""}" data-s="${s}" data-j="${j}" data-i="${i}" aria-label="${esc(c.n)} ${s}">${s}</button>`).join("")}</span></div>`).join("")}</div>
-  <div class="vlab">pros</div><textarea class="vnote" data-k="pros" data-i="${i}" aria-label="pros">${esc(v.pros||"")}</textarea>
-  <div class="vlab">cons</div><textarea class="vnote" data-k="cons" data-i="${i}" aria-label="cons">${esc(v.cons||"")}</textarea></div></div>`}).join("")||`<p class="lab">Add your first venue.</p>`;
- $("rank").innerHTML=order.map((i,k)=>`<div class="rkrow"><span class="lab">#${k+1}</span><b>${esc(V[i].n)}</b><span class="lab">${m(E[i])}</span><b class="num">${SC[i].toFixed(1)}</b></div>`).join("")||`<p class="lab">Give your marks on each venue card.</p>`;
- $("crit").innerHTML=S.crit.map((c,j)=>`<div class="crit"><input data-cn="${j}" value="${esc(c.n)}" aria-label="criterion"><select data-cw="${j}" aria-label="weight">${[1,2,3,4,5].map(w=>`<option value="${w}" ${+c.w==w?"selected":""}>weight ${w}</option>`).join("")}</select><button class="x" data-cx="${j}" aria-label="delete ${esc(c.n)}">×</button></div>`).join("")}
+  <div class="ft">${FEAT.map((f,j)=>`<label class="${v.f&&v.f[j]?"on":""}"><input type="checkbox" data-f="${j}" data-i="${i}" ${v.f&&v.f[j]?"checked":""}>${f}</label>`).join("")}</div>
+  <div class="lb">your marks</div><div class="wnmk">${S.crit.map((c,j)=>`<span>${esc(c.n)}</span><span class="st">${[1,2,3,4,5].map(s=>`<button class="${(v.sc||[])[j]>=s?"on":""}" data-s="${s}" data-j="${j}" data-i="${i}" aria-label="${esc(c.n)} ${s}">★</button>`).join("")}</span>`).join("")}</div>
+  <div class="lb">pros</div><textarea data-k="pros" data-i="${i}" aria-label="pros">${esc(v.pros||"")}</textarea>
+  <div class="lb">cons</div><textarea data-k="cons" data-i="${i}" aria-label="cons">${esc(v.cons||"")}</textarea></div></div>`}).join("")||`<p class="lab">Add your first venue.</p>`;
+ const top=order.slice(0,3),pod=[top[1],top[0],top[2]],hts=[150,190,120],bgs=["var(--mist)","var(--plum)","var(--soft)"];
+ $("rank").innerHTML=order.length?`<div class="wnpod">${pod.map((i,k)=>i==null?"<div></div>":`<div style="height:${hts[k]}px;background:${bgs[k]};color:${k==1?"#fff":"var(--plum)"}"><span>#${k==1?1:k==0?2:3}</span><b>${esc(V[i].n)}</b><em class="num">${SC[i].toFixed(1)}</em><span>${m(E[i])}</span></div>`).join("")}</div>
+  <div class="wnlist">${order.map((i,k)=>`<div class="wnl"><span class="n">${k+1}</span><span><b>${esc(V[i].n)}</b><br><span class="lab">${esc(V[i].pl||"")} · ${m(E[i])} · ${V[i].av=="yes"?"free on your date":V[i].av=="no"?"not free":"ask"}</span></span><span class="bar3"><i style="width:${(SC[i]/5*100).toFixed(0)}%;background:${VC[i%VC.length]}"></i></span><span class="s num">${SC[i].toFixed(1)}</span></div>`).join("")}</div>`:`<p class="lab">Give your marks on each venue card.</p>`;
+ $("crit").innerHTML=S.crit.map((c,j)=>`<div class="wnc"><input data-cn="${j}" value="${esc(c.n)}" aria-label="criterion"><span class="wt">${[1,2,3,4,5].map(w=>`<button class="${+c.w==w?"on":""}" data-cw2="${j}:${w}" aria-label="weight ${w}">${w}</button>`).join("")}</span><button class="x" data-cx="${j}" aria-label="delete ${esc(c.n)}">×</button></div>`).join("")}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("radar").addEventListener("click",e=>{const b=e.target.closest("[data-hv]");if(b){const i=+b.dataset.hv;HIDE[i]=!HIDE[i];render()}});
+$("crit").addEventListener("click",e=>{const b=e.target.closest("[data-cw2]");if(b){const [j,w]=b.dataset.cw2.split(":").map(Number);S.crit[j].w=w;render()}});
 $("grid").addEventListener("change",e=>{const d=e.target.dataset;if(d.i==null)return;const v=S.venues[+d.i];if(d.k)v[d.k]=e.target.value;else if(d.n)v[d.n]=num(e.target.value);else if(d.f!=null){v.f=v.f||[false,false,false,false,false];v.f[+d.f]=e.target.checked}render()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){const v=S.venues[+b.dataset.i];v.sc=v.sc||[];const j=+b.dataset.j,s=+b.dataset.s;v.sc[j]=v.sc[j]==s?null:s;render();return}const x=e.target.closest("[data-x]");if(x&&confirm("Delete this venue?")){S.venues.splice(+x.dataset.x,1);render()}});
 $("add").onclick=()=>{S.venues.push({n:"Venue "+(S.venues.length+1),pl:"",av:"ask",seat:null,hire:null,pg:null,min:null,f:[false,false,false,false,false],sc:[],pros:"",cons:""});render()};
