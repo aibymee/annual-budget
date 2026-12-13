@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honeymoon Planner · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+</style>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.stop{display:grid;grid-template-columns:minmax(0,1.2fr) 118px 118px 44px 26px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8}
+.stop input{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.stop .hn{font-size:12.5px;color:var(--mute)}.stop .nt{font:700 13px Aileron;text-align:right}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.day{display:grid;grid-template-columns:34px 92px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8}
+.day .dn{font:700 11px Aileron;color:#8e9ba2}.day .dt{font-size:12.5px}.day .wh{font:400 15px "Playfair Display",serif}
+.day.new{border-top:2px solid var(--sand)}.day.away .wh{color:var(--mute);font-style:italic}.day.today{background:var(--mist)}
+.day input{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:28px}
+.dayw{display:grid;gap:2px}
+.bc{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1.3fr) 90px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.bc input{width:100%;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right;min-height:28px}
+.track{height:8px;border-radius:99px;background:#f0ece8;overflow:hidden}.track i{display:block;height:100%;background:#7a8b93}.track i.over{background:var(--late)}
+.bk{display:grid;grid-template-columns:24px minmax(0,1fr) auto 26px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.bk input[type=checkbox],.pk input{width:18px;height:18px;accent-color:#788991}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px}
+.adds.s{grid-template-columns:minmax(0,1.3fr) 130px 130px auto}.adds.b{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 92px auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.plist{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px}
+.plist h3{margin:0 0 6px;font:400 18px "Playfair Display",serif;display:flex;justify-content:space-between;align-items:baseline}.plist h3 small{font:700 11px Aileron;color:var(--mute)}
+.pk{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #f6f3f0;font:400 14px "Playfair Display",serif}
+.pk.done span{color:var(--mute);text-decoration:line-through;font-style:italic}
+.pk span{flex:1}.pk button{border:0;background:transparent;color:var(--mute);min-height:22px;width:22px;padding:0}
+.padd{display:flex;gap:6px;margin-top:6px}.padd input{flex:1;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 13.5px "Playfair Display",serif;min-height:30px}
+.padd button{min-height:30px;padding:0 10px;font-size:12px}
+.late{color:var(--late)}.okc{color:#788991}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px 26px}.stop .p{grid-column:1/-1}.adds.s,.adds.b{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.bc{grid-template-columns:minmax(0,1fr) 84px 70px}.bc .track{grid-column:1/-1;order:9}}
+</style></head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/honeymoon/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Honeymoon <span class="sig">planner</span></h1><span class="lab" id="when"></span></div>
+ <section class="hero" id="hero"></section>
+ <div class="seg" id="seg"><button data-v="trip" class="on">Itinerary</button><button data-v="money">Budget</button><button data-v="pack">Packing</button></div>
+ <div class="view on" id="v-trip"><div class="hgrid">
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">stop</span></h2><span class="lab" id="snote"></span></div>
+   <div class="adds s"><label class="lab">place<input id="s-p" maxlength="30"></label><label class="lab">arrive<input id="s-a" type="date"></label><label class="lab">leave<input id="s-l" type="date"></label><button class="solid" id="s-add">Add</button></div>
+   <div id="stops"></div></div>
+  <div class="panel"><div class="sec"><h2>Day <span class="sig">by day</span></h2><span class="lab" id="dnote"></span></div><div class="dayw" id="days"></div></div>
+ </div></div>
+ <div class="view" id="v-money"><div class="hgrid">
+  <div class="panel"><div class="sec"><h2>Budget <span class="sig">by category</span></h2></div><div id="cats"></div></div>
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">booking</span></h2><span class="lab" id="bnote"></span></div>
+   <div class="adds b"><label class="lab">what<input id="b-w" maxlength="40"></label><label class="lab">category<select id="b-c"></select></label><label class="lab">cost<input id="b-v" inputmode="decimal"></label><button class="solid" id="b-add">Add</button></div>
+   <div id="books"></div></div>
+ </div></div>
+ <div class="view" id="v-pack"><div class="panel"><div class="sec"><h2>Packing <span class="sig">list</span></h2><span class="lab" id="pnote"></span></div><div class="pgrid" id="pack"></div></div></div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your names</span><input id="st-who" maxlength="40" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><input id="st-cur" maxlength="4"></label>
+  <label><span class="lab">Leave home</span><input id="st-dep" type="date"></label>
+  <label><span class="lab">Back home</span><input id="st-ret" type="date"></label>
+  <label style="grid-column:1/-1"><span class="lab">Budget</span><input id="st-bud" inputmode="decimal"></label>
+ </div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="st-x">Close</button></div>
+ <p class="foot">Add your stops in order: the day-by-day plan fills itself in. Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-honeymoon";
+const RAW={"stops": [{"p": "Tokyo", "a": "2027-06-15", "l": "2027-06-19", "h": "Hotel Gracery", "b": true}, {"p": "Kyoto", "a": "2027-06-19", "l": "2027-06-23", "h": "Ryokan Sakura", "b": true}, {"p": "Hakone", "a": "2027-06-23", "l": "2027-06-24", "h": "Onsen Yama", "b": false}, {"p": "Okinawa", "a": "2027-06-24", "l": "2027-06-28", "h": "Beach Villa", "b": true}], "plans": {"2027-06-14": "Fly Milan → Tokyo overnight", "2027-06-15": "Land, check in, Shibuya at night", "2027-06-16": "Senso-ji and Asakusa", "2027-06-17": "Sushi class in Tsukiji", "2027-06-18": "Day trip to Nikko", "2027-06-19": "Train to Kyoto, Gion walk", "2027-06-20": "Fushimi Inari at sunrise", "2027-06-21": "Tea ceremony", "2027-06-22": "Arashiyama bamboo grove", "2027-06-23": "Train to Hakone, onsen evening", "2027-06-24": "Flight to Okinawa", "2027-06-25": "Beach day", "2027-06-26": "Snorkelling tour", "2027-06-28": "Fly home"}, "cats": [{"n": "flights", "b": 2200}, {"n": "stays", "b": 3500}, {"n": "transport", "b": 800}, {"n": "food", "b": 1200}, {"n": "activities", "b": 600}, {"n": "shopping", "b": 500}, {"n": "other", "b": 200}], "books": [{"w": "Flights Milan ⇄ Tokyo", "c": "flights", "d": "2027-06-14", "p": true, "v": 1850, "r": "AZ784 · seats 32A-B"}, {"w": "Hotel Gracery Tokyo", "c": "stays", "d": "2027-06-15", "p": true, "v": 720, "r": "HG-55821"}, {"w": "Ryokan Sakura Kyoto", "c": "stays", "d": "2027-06-19", "p": false, "v": 1100, "r": "pay at check-in"}, {"w": "JR Pass 14 days × 2", "c": "transport", "d": "2027-06-15", "p": true, "v": 640, "r": "exchange at Narita"}, {"w": "Sushi class", "c": "activities", "d": "2027-06-17", "p": true, "v": 180, "r": "TSK-1203"}, {"w": "Tea ceremony", "c": "activities", "d": "2027-06-21", "p": false, "v": 120, "r": "15:00"}, {"w": "Flight Osaka → Okinawa", "c": "flights", "d": "2027-06-24", "p": true, "v": 260, "r": "NH1731"}, {"w": "Beach Villa Okinawa", "c": "stays", "d": "2027-06-24", "p": false, "v": 1350, "r": "BV-0624"}], "pack": [{"n": "clothes", "items": [{"t": "swimsuits", "k": true}, {"t": "linen shirts", "k": true}, {"t": "light jacket", "k": false}, {"t": "sandals", "k": true}, {"t": "walking shoes", "k": false}, {"t": "something smart for dinner", "k": false}]}, {"n": "toiletries", "items": [{"t": "sunscreen", "k": false}, {"t": "toothbrushes", "k": true}, {"t": "medicines", "k": true}, {"t": "after-sun", "k": false}]}, {"n": "documents", "items": [{"t": "passports", "k": true}, {"t": "tickets", "k": true}, {"t": "travel insurance", "k": false}, {"t": "some yen in cash", "k": false}, {"t": "cards", "k": true}]}, {"n": "tech", "items": [{"t": "chargers", "k": false}, {"t": "plug adapter (type A)", "k": false}, {"t": "camera", "k": true}, {"t": "power bank", "k": false}]}, {"n": "beach", "items": [{"t": "snorkel", "k": false}, {"t": "sun hats", "k": true}, {"t": "sunglasses", "k": true}, {"t": "beach bag", "k": false}]}, {"n": "extras", "items": [{"t": "thank-you cards", "k": false}, {"t": "travel journal", "k": true}, {"t": "wedding photos", "k": false}]}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const D=s=>new Date(s+"T00:00");const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const dd=s=>{if(!s)return"";const d=D(s);return WD[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]};
+function demo(){return {v:1,who:"Giulia and Marco",dep:"2027-06-14",ret:"2027-06-28",budget:9000,cur:"€",stops:JSON.parse(JSON.stringify(RAW.stops)),plans:Object.assign({},RAW.plans),cats:JSON.parse(JSON.stringify(RAW.cats)),books:JSON.parse(JSON.stringify(RAW.books)),pack:JSON.parse(JSON.stringify(RAW.pack))}}
+function blank(){return {v:1,who:"",dep:"",ret:"",budget:null,cur:"€",stops:[],plans:{},cats:[{n:"flights",b:null},{n:"stays",b:null},{n:"transport",b:null},{n:"food",b:null},{n:"activities",b:null}],books:[],pack:["clothes","toiletries","documents","tech","beach","extras"].map(n=>({n,items:[]}))}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.stops))S=demo();
+let VIEW="trip";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const m=v=>S.cur+" "+Math.round(v||0).toLocaleString("en-GB");
+function where(d){const st=S.stops.filter(s=>s.a&&s.a<=d).sort((a,b)=>a.a<b.a?-1:1).pop();if(!st||(st.l&&d>=st.l))return null;return st}
+function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of budget booked"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">BOOKED</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+function render(){save();const nights=S.dep&&S.ret?Math.max(0,diff(S.dep,S.ret)):0,booked=S.books.reduce((a,b)=>a+(+b.v||0),0),paid=S.books.filter(b=>b.p).reduce((a,b)=>a+(+b.v||0),0),T=todayISO(),togo=S.dep?diff(T,S.dep):null,items=S.pack.reduce((a,l)=>a+l.items.length,0),packed=S.pack.reduce((a,l)=>a+l.items.filter(i=>i.k).length,0);
+ $("when").textContent=S.dep&&S.ret?dd(S.dep)+" → "+dd(S.ret):"add your dates in Settings";
+ $("hero").innerHTML=`<div><span class="k">${esc(S.who||"your honeymoon")} · nights away</span><div class="big num">${nights}</div><span class="sub">${S.stops.length} stops</span></div>
+  <div class="hstats"><div><span class="k">days to go</span><b class="num">${togo==null?"–":togo>0?togo:"0"}</b><small>${togo==null?"add your dates":togo>0?dd(S.dep):(S.ret&&T>S.ret?"welcome home!":"you're away!")}</small></div><div><span class="k">budget left</span><b class="num">${S.budget?m(S.budget-booked):"–"}</b><small>${m(booked)} booked · ${m(booked-paid)} to pay</small></div><div><span class="k">packed</span><b class="num">${packed}</b><small>of ${items} things</small></div></div>${ring(S.budget?booked/S.budget:0)}`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["trip","money","pack"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const st=S.stops.map((s,i)=>({...s,_i:i})).sort((a,b)=>(a.a||"")<(b.a||"")?-1:1),sn=st.reduce((a,s)=>a+(s.a&&s.l?Math.max(0,diff(s.a,s.l)):0),0);
+ $("snote").textContent=nights?sn+" of "+nights+" nights planned":"";
+ $("stops").innerHTML=st.map(s=>`<div class="stop"><span class="p"><input data-sk="p" data-i="${s._i}" value="${esc(s.p)}" aria-label="place"><span class="hn"><input data-sk="h" data-i="${s._i}" value="${esc(s.h||"")}" placeholder="where you sleep" aria-label="where you sleep" style="font-size:12.5px;border:0"></span></span>
+  <input type="date" data-sk="a" data-i="${s._i}" value="${s.a||""}" aria-label="arrive"><input type="date" data-sk="l" data-i="${s._i}" value="${s.l||""}" aria-label="leave">
+  <span class="nt ${s.b?"okc":""}" title="${s.b?"booked":"not booked"}">${s.a&&s.l?diff(s.a,s.l)+"n":""}<br><label style="font-size:10px;font-weight:400;color:var(--mute)"><input type="checkbox" data-sb="${s._i}" ${s.b?"checked":""} style="width:13px;height:13px;accent-color:#788991"> booked</label></span>
+  <button class="x" data-sx="${s._i}" aria-label="delete ${esc(s.p)}">×</button></div>`).join("")||`<p class="lab">Add your first stop.</p>`;
+ let html="",prev=null;if(S.dep&&S.ret){for(let k=0,d=D(S.dep);iso(d)<=S.ret&&k<60;k++,d.setDate(d.getDate()+1)){const ds=iso(d),w=where(ds),name=w?w.p:"on the way";html+=`<div class="day ${prev!==null&&name!==prev?"new":""} ${w?"":"away"} ${ds==T?"today":""}"><span class="dn">${k+1}</span><span class="dt">${dd(ds)}<br><b class="wh">${esc(name)}</b></span><input data-pl="${ds}" value="${esc(S.plans[ds]||"")}" placeholder="free day" aria-label="plan for ${dd(ds)}"></div>`;prev=name}}
+ $("days").innerHTML=html||`<p class="lab">Add your dates in Settings.</p>`;
+ const nd=S.dep&&S.ret?diff(S.dep,S.ret)+1:0,pl=Object.keys(S.plans).filter(k=>S.plans[k]&&S.dep&&k>=S.dep&&k<=S.ret).length;$("dnote").textContent=nd?pl+" of "+nd+" days planned":"";
+ $("cats").innerHTML=S.cats.map((c,i)=>{const b=S.books.filter(x=>x.c==c.n).reduce((a,x)=>a+(+x.v||0),0),over=c.b&&b>c.b,p=c.b?Math.min(1,b/c.b):0;return `<div class="bc"><span>${esc(c.n)}</span><input data-cb="${i}" value="${c.b??""}" inputmode="decimal" aria-label="budget for ${esc(c.n)}"><span class="track"><i class="${over?"over":""}" style="width:${(p*100).toFixed(0)}%"></i></span><b class="num ${over?"late":""}">${m(b)}</b></div>`}).join("")+`<p class="foot">${S.budget?"Categories add up to "+m(S.cats.reduce((a,c)=>a+(+c.b||0),0))+" of your "+m(S.budget)+" budget.":"Set your budget in Settings."}</p>`;
+ $("b-c").innerHTML=S.cats.map(c=>`<option>${esc(c.n)}</option>`).join("");
+ $("bnote").textContent=`${m(paid)} paid · ${m(booked-paid)} to pay`;
+ $("books").innerHTML=S.books.map((b,i)=>`<div class="bk"><input type="checkbox" data-bp="${i}" ${b.p?"checked":""} aria-label="paid"><span>${esc(b.w)}<br><span class="lab">${esc(b.c)}${b.d?" · "+dd(b.d):""}${b.r?" · "+esc(b.r):""} · <span class="${b.p?"okc":""}">${b.p?"paid ✓":"to pay"}</span></span></span><b class="num">${m(b.v)}</b><button class="x" data-bx="${i}" aria-label="delete ${esc(b.w)}">×</button></div>`).join("")||`<p class="lab">No bookings yet.</p>`;
+ $("pnote").textContent=items?Math.round(packed/items*100)+"% packed":"";
+ $("pack").innerHTML=S.pack.map((l,j)=>`<div class="plist"><h3>${esc(l.n)}<small>${l.items.filter(i=>i.k).length}/${l.items.length}</small></h3>${l.items.map((it,k)=>`<label class="pk ${it.k?"done":""}"><input type="checkbox" data-pj="${j}" data-pk="${k}" ${it.k?"checked":""}><span>${esc(it.t)}</span><button data-px="${j}" data-pk="${k}" aria-label="remove ${esc(it.t)}">×</button></label>`).join("")}<div class="padd"><input data-pa="${j}" placeholder="add a thing" aria-label="add to ${esc(l.n)}"><button data-pb="${j}">Add</button></div></div>`).join("")}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("stops").addEventListener("change",e=>{const d=e.target.dataset;if(d.sk!=null){S.stops[+d.i][d.sk]=e.target.value;render()}else if(d.sb!=null){S.stops[+d.sb].b=e.target.checked;render()}});
+$("stops").addEventListener("click",e=>{const x=e.target.closest("[data-sx]");if(x&&confirm("Delete this stop?")){S.stops.splice(+x.dataset.sx,1);render()}});
+$("s-add").onclick=()=>{const p=$("s-p").value.trim();if(!p)return;S.stops.push({p,a:$("s-a").value,l:$("s-l").value,h:"",b:false});$("s-p").value="";render()};
+$("days").addEventListener("change",e=>{const k=e.target.dataset.pl;if(k){S.plans[k]=e.target.value.trim();save();render()}});
+$("cats").addEventListener("change",e=>{const i=e.target.dataset.cb;if(i!=null){S.cats[+i].b=num(e.target.value);render()}});
+$("books").addEventListener("change",e=>{const i=e.target.dataset.bp;if(i!=null){S.books[+i].p=e.target.checked;render()}});
+$("books").addEventListener("click",e=>{const x=e.target.closest("[data-bx]");if(x&&confirm("Delete this booking?")){S.books.splice(+x.dataset.bx,1);render()}});
+$("b-add").onclick=()=>{const w=$("b-w").value.trim();if(!w)return;S.books.push({w,c:$("b-c").value,d:"",p:false,v:num($("b-v").value)||0,r:""});$("b-w").value="";$("b-v").value="";render()};
+$("pack").addEventListener("change",e=>{const d=e.target.dataset;if(d.pj!=null&&e.target.type=="checkbox"){S.pack[+d.pj].items[+d.pk].k=e.target.checked;render()}});
+$("pack").addEventListener("click",e=>{const x=e.target.closest("[data-px]");if(x){e.preventDefault();S.pack[+x.dataset.px].items.splice(+x.dataset.pk,1);render();return}const b=e.target.closest("[data-pb]");if(b){const j=+b.dataset.pb,inp=document.querySelector(`[data-pa="${j}"]`),t=inp.value.trim();if(t){S.pack[j].items.push({t,k:false});render()}}});
+$("pack").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset.pa!=null){const j=+e.target.dataset.pa,t=e.target.value.trim();if(t){S.pack[j].items.push({t,k:false});render()}}});
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("st-who").value=S.who||"";$("st-cur").value=S.cur||"€";$("st-dep").value=S.dep||"";$("st-ret").value=S.ret||"";$("st-bud").value=S.budget||"";$("sh").classList.add("on")};
+$("st-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("st-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("st-cur").addEventListener("input",e=>{S.cur=e.target.value.trim()||"€";save()});
+$("st-dep").onchange=e=>{S.dep=e.target.value;save()};$("st-ret").onchange=e=>{S.ret=e.target.value;save()};$("st-bud").addEventListener("input",e=>{S.budget=num(e.target.value);save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.stops))throw 0;S=o;close()}catch(e){alert("That doesn't look like Honeymoon Planner data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own honeymoon plan?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>
