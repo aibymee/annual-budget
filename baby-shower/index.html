@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baby Shower Planner · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+</style>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+</style></head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/baby-shower/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Baby <span class="sig">shower</span></h1><span class="lab" id="when"></span></div>
+ <section class="hero" id="hero"></section>
+ <div class="seg" id="seg"><button data-v="guests" class="on">Guests</button><button data-v="budget">Budget</button><button data-v="gifts">Gifts</button><button data-v="wish">Wishlist</button></div>
+ <div class="view on" id="v-guests"><div class="panel"><div class="sec"><h2>Families <span class="sig">and friends</span></h2><span class="lab" id="gnote"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.6fr) 70px 70px auto"><label class="lab">name<input id="g-n" maxlength="40"></label><label class="lab">adults<input id="g-a" inputmode="numeric" value="1"></label><label class="lab">children<input id="g-k" inputmode="numeric" value="0"></label><button class="solid" id="g-add">Add</button></div>
+  <div class="row gu" style="font-size:11px;color:var(--mute);border:0;padding-bottom:0"><span>name</span><span>adults</span><span>children</span><span>reply</span><span></span></div>
+  <div id="guests"></div></div></div>
+ <div class="view" id="v-budget"><div class="duo">
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">expense</span></h2><span class="lab" id="enote"></span></div>
+   <div class="adds"><label class="lab">item<input id="e-w" maxlength="40"></label><label class="lab">category<select id="e-c"></select></label><label class="lab">cost<input id="e-v" inputmode="decimal"></label><button class="solid" id="e-add">Add</button></div>
+   <div id="exps"></div></div>
+  <div class="panel"><div class="sec"><h2>By <span class="sig">category</span></h2></div><div id="cats"></div><p class="foot">Change what you plan for each category in Settings.</p></div>
+ </div></div>
+ <div class="view" id="v-gifts"><div class="panel"><div class="sec"><h2>Gifts <span class="sig">and thank-yous</span></h2><span class="lab" id="fnote"></span></div>
+  <div class="adds"><label class="lab">gift<input id="f-w" maxlength="40"></label><label class="lab">from<select id="f-from"></select></label><label class="lab">arrived<input id="f-d" type="date"></label><button class="solid" id="f-add">Add</button></div>
+  <div class="cards" id="gifts"></div></div></div>
+ <div class="view" id="v-wish"><div class="panel"><div class="sec"><h2>The <span class="sig">wishlist</span></h2><span class="lab" id="wnote"></span></div>
+  <div class="adds"><label class="lab">item<input id="w-w" maxlength="40"></label><label class="lab">priority<select id="w-p"><option>must</option><option>nice</option></select></label><label class="lab">price<input id="w-v" inputmode="decimal"></label><button class="solid" id="w-add">Add</button></div>
+  <div id="wish"></div><p class="foot">An item turns <b>received</b> when a gift with the same name is added in Gifts.</p></div></div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Parents</span><input id="s-who" maxlength="40" autocomplete="off"></label>
+  <label><span class="lab">Due date</span><input id="s-due" type="date"></label>
+  <label><span class="lab">Party date</span><input id="s-date" type="date"></label>
+  <label><span class="lab">Start time</span><input id="s-time" type="time"></label>
+  <label><span class="lab">Budget</span><input id="s-bud" inputmode="decimal"></label>
+  <label><span class="lab">Currency</span><input id="s-cur" maxlength="4"></label>
+  <label style="grid-column:1/-1"><span class="lab">Place</span><input id="s-place" maxlength="60"></label>
+  <label style="grid-column:1/-1"><span class="lab">Categories with planned amount (e.g. food 140, cake 60)</span><input id="s-cats" maxlength="300"></label>
+ </div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. Thank-you cards are due two weeks after a gift arrives.</p>
+</div></div>
+<script>
+const KEY="planbymee-baby-shower";
+const RAW={"g": [{"n": "Nonna Rita & Nonno Gino", "ad": 2, "k": 0, "r": "yes", "a": "Via Roma 12, Parma"}, {"n": "Zia Carla", "ad": 1, "k": 0, "r": "yes", "a": "Via Verdi 4, Parma"}, {"n": "Giulia & Andrea", "ad": 2, "k": 1, "r": "yes", "a": "Via Mazzini 30, Bologna"}, {"n": "Sara", "ad": 1, "k": 0, "r": "yes", "a": "Corso Italia 8, Milano"}, {"n": "Francesca & Luca", "ad": 2, "k": 2, "r": "yes", "a": "Via Garibaldi 15, Modena"}, {"n": "Chiara", "ad": 1, "k": 0, "r": "maybe", "a": ""}, {"n": "Elena & Paolo", "ad": 2, "k": 1, "r": "yes", "a": "Via Dante 2, Reggio Emilia"}, {"n": "Marta", "ad": 1, "k": 0, "r": "no", "a": "Via Po 21, Torino"}, {"n": "Office team", "ad": 4, "k": 0, "r": "yes", "a": "Via Emilia 100, Parma"}, {"n": "Anna", "ad": 1, "k": 1, "r": "", "a": ""}, {"n": "Valentina", "ad": 1, "k": 0, "r": "yes", "a": "Via Cavour 9, Parma"}, {"n": "Zio Franco & Zia Lucia", "ad": 2, "k": 0, "r": "yes", "a": "Via Manzoni 5, Piacenza"}, {"n": "Roberta", "ad": 1, "k": 0, "r": "", "a": ""}, {"n": "Silvia & Marco B.", "ad": 2, "k": 1, "r": "yes", "a": "Via Leopardi 7, Parma"}], "cats": [["food", 140], ["cake", 60], ["decor", 80], ["drinks", 40], ["games", 25], ["favours", 35], ["invitations", 20]], "e": [{"w": "Savoury buffet", "c": "food", "v": 120, "p": true, "sh": "Bakery Rossi"}, {"w": "Nappy cake", "c": "cake", "v": 55, "p": true, "sh": "Dolce Vita"}, {"w": "Balloons, sage and cream", "c": "decor", "v": 38, "p": true, "sh": "Party shop"}, {"w": "Bunting and table runner", "c": "decor", "v": 26, "p": true, "sh": "online"}, {"w": "Lemonade and prosecco", "c": "drinks", "v": 32, "p": false, "sh": "supermarket"}, {"w": "Guess-the-date cards", "c": "games", "v": 9, "p": true, "sh": "printed at home"}, {"w": "Mini honey jars", "c": "favours", "v": 42, "p": false, "sh": "Apicoltura Bassi"}, {"w": "Printed invitations", "c": "invitations", "v": 18, "p": true, "sh": "online"}], "f": [{"w": "Baby monitor", "from": "Nonna Rita & Nonno Gino", "c": "nursery", "d": "2027-03-14", "t": true}, {"w": "Knitted blanket", "from": "Zia Carla", "c": "nursery", "d": "2027-03-14", "t": true}, {"w": "Bodysuits 0–3 months", "from": "Giulia & Andrea", "c": "clothes", "d": "2027-03-14", "t": false}, {"w": "Bath set", "from": "Sara", "c": "bath", "d": "2027-03-14", "t": false}, {"w": "Baby carrier", "from": "Office team", "c": "outings", "d": "2027-03-10", "t": true}, {"w": "Picture books", "from": "Francesca & Luca", "c": "books", "d": "2027-03-14", "t": false}, {"w": "Bottle steriliser", "from": "Elena & Paolo", "c": "feeding", "d": "2027-03-14", "t": false}, {"w": "Soft rabbit", "from": "Valentina", "c": "toys", "d": "2027-03-14", "t": false}, {"w": "Sleeping bag", "from": "Marta", "c": "nursery", "d": "2027-03-02", "t": true}, {"w": "Baby bouncer", "from": "Zio Franco & Zia Lucia", "c": "nursery", "d": "2027-03-14", "t": false}], "w": [{"w": "Baby monitor", "pr": "must", "v": 89, "sh": "Prénatal", "by": "Nonna Rita & Nonno Gino"}, {"w": "Baby carrier", "pr": "must", "v": 99, "sh": "Ergobaby", "by": "Office team"}, {"w": "Bottle steriliser", "pr": "must", "v": 65, "sh": "Chicco", "by": "Elena & Paolo"}, {"w": "Baby bouncer", "pr": "nice", "v": 79, "sh": "BabyBjörn", "by": "Zio Franco & Zia Lucia"}, {"w": "Changing bag", "pr": "must", "v": 55, "sh": "online", "by": "Chiara"}, {"w": "Car seat mirror", "pr": "nice", "v": 15, "sh": "Prénatal", "by": ""}, {"w": "Bath thermometer", "pr": "nice", "v": 12, "sh": "Chicco", "by": "Sara"}, {"w": "Play mat", "pr": "nice", "v": 60, "sh": "online", "by": ""}, {"w": "Muslin squares × 6", "pr": "must", "v": 24, "sh": "online", "by": ""}, {"w": "Night light", "pr": "nice", "v": 30, "sh": "IKEA", "by": "Silvia & Marco B."}, {"w": "Swaddle wraps", "pr": "must", "v": 28, "sh": "online", "by": ""}, {"w": "Bath set", "pr": "nice", "v": 25, "sh": "Prénatal", "by": "Sara"}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const addD=(s,k)=>{const d=new Date(s+"T00:00");d.setDate(d.getDate()+k);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const days=s=>Math.round((new Date(s+"T00:00")-new Date(todayISO()+"T00:00"))/864e5);
+const dd=s=>{if(!s)return"";const d=new Date(s+"T00:00");return WD[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]};
+const ds=s=>{if(!s)return"";const d=new Date(s+"T00:00");return d.getDate()+" "+MS[d.getMonth()]};
+const C=o=>JSON.parse(JSON.stringify(o));
+function demo(){return {v:1,who:"Laura & Marco",due:"2027-04-20",date:"2027-03-14",time:"15:00",budget:400,cur:"€",place:"Nonna's garden",cats:C(RAW.cats),g:C(RAW.g),e:C(RAW.e),f:C(RAW.f),w:C(RAW.w)}}
+function blank(){return {v:1,who:"",due:"",date:"",time:"15:00",budget:null,cur:"€",place:"",cats:[["food",null],["cake",null],["decor",null],["favours",null]],g:[],e:[],f:[],w:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.g))S=demo();
+let VIEW="guests";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const m=v=>S.cur+" "+Math.round(v||0).toLocaleString("en-GB");
+function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="thank-you cards sent"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">THANKED</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+const fst=f=>f.t?["thanked ✓","okc"]:!f.d?["to thank","mistb"]:days(addD(f.d,14))<0?["late","late"]:["card by "+ds(addD(f.d,14)),"mistb"];
+function render(){save();const G=S.g,yes=G.filter(g=>g.r=="yes"),people=yes.reduce((a,g)=>a+(+g.ad||0)+(+g.k||0),0),spent=S.e.reduce((a,e)=>a+(+e.v||0),0),thanked=S.f.filter(f=>f.t).length,names=new Set(S.f.map(f=>f.w.trim().toLowerCase()));
+ $("when").textContent=[S.date?dd(S.date)+(S.time?" · "+S.time:""):"",S.place].filter(Boolean).join(" · ")||"add the party date in Settings";
+ $("hero").innerHTML=`<div><span class="k">${esc(S.who||"the parents")} · coming</span><div class="big num">${people}</div><span class="sub">people from ${yes.length} families</span></div>
+  <div class="hstats"><div><span class="k">spent</span><b class="num">${m(spent)}</b><small>${S.budget?m(S.budget-spent)+" left":"set a budget"}</small></div><div><span class="k">gifts</span><b class="num">${S.f.length}</b><small>${S.f.length-thanked} to thank</small></div><div><span class="k">${S.due?"baby due":"party"}</span><b class="num">${S.due?Math.max(0,days(S.due)):S.date?Math.max(0,days(S.date)):"–"}</b><small>${S.due?"days · "+ds(S.due):"days to go"}</small></div></div>${ring(S.f.length?thanked/S.f.length:0)}`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["guests","budget","gifts","wish"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ $("gnote").textContent=`${people} coming · ${G.filter(g=>!g.r||g.r=="maybe").length} to answer`;
+ $("guests").innerHTML=G.map((g,i)=>`<div class="row gu ${g.r=="no"?"off":""}"><span class="nm">${esc(g.n)}<small>${esc(g.a||"no address yet")}</small></span><input data-ga="${i}" value="${g.ad??""}" inputmode="numeric" style="text-align:right" aria-label="adults"><input data-gk="${i}" value="${g.k??""}" inputmode="numeric" style="text-align:right" aria-label="children">
+  <select data-gr="${i}" aria-label="reply">${["","yes","no","maybe"].map(o=>`<option value="${o}" ${g.r==o?"selected":""}>${o||"no reply"}</option>`).join("")}</select><button class="x" data-gx="${i}" aria-label="delete ${esc(g.n)}">×</button></div>`).join("")||`<p class="lab">Add the first family.</p>`;
+ $("e-c").innerHTML=S.cats.map(c=>`<option>${esc(c[0])}</option>`).join("");
+ $("enote").textContent=`${m(S.e.filter(e=>!e.p).reduce((a,e)=>a+(+e.v||0),0))} still to pay`;
+ $("exps").innerHTML=S.e.map((e,i)=>`<div class="row tk"><input type="checkbox" data-ep="${i}" ${e.p?"checked":""} aria-label="paid" title="paid"><span class="nm">${esc(e.w)}<small>${esc(e.c)}${e.sh?" · "+esc(e.sh):""}</small></span><input data-ev="${i}" value="${e.v??""}" inputmode="decimal" style="text-align:right" aria-label="cost"><button class="x" data-ex="${i}" aria-label="delete ${esc(e.w)}">×</button></div>`).join("")||`<p class="lab">No expenses yet.</p>`;
+ $("cats").innerHTML=S.cats.map(c=>{const sp=S.e.filter(e=>e.c==c[0]).reduce((a,e)=>a+(+e.v||0),0),pl=+c[1]||0;return `<div style="padding:8px 0;border-bottom:1px solid #f0ece8"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span class="nm" style="font:400 15px 'Playfair Display',serif">${esc(c[0])}</span><span class="num">${m(sp)}${pl?` <span class="lab">of ${m(pl)}</span>`:""}</span></div><div class="bar2"><i class="${pl&&sp>pl?"over":""}" style="width:${pl?Math.min(100,sp/pl*100):0}%"></i></div></div>`}).join("");
+ $("f-from").innerHTML=`<option value="">from…</option>`+G.map(g=>`<option>${esc(g.n)}</option>`).join("");
+ $("fnote").textContent=`${thanked} of ${S.f.length} thanked`;
+ $("gifts").innerHTML=S.f.map((f,i)=>({...f,_i:i})).sort((a,b)=>a.t-b.t).map(f=>{const s=fst(f);return `<div class="gc ${f.t?"ok":""}"><div class="top"><h3>${esc(f.w)}</h3><button class="x" data-fx="${f._i}" aria-label="delete ${esc(f.w)}">×</button></div><span class="fr">from ${esc(f.from||"–")}${f.d?" · "+ds(f.d):""}</span><span class="st ${s[1]}" style="align-self:start">${s[0]}</span><label><input type="checkbox" data-ft="${f._i}" ${f.t?"checked":""}> thank-you sent</label></div>`}).join("")||`<p class="lab">No gifts yet.</p>`;
+ const rec=w=>names.has(w.w.trim().toLowerCase());
+ $("wnote").textContent=`${S.w.filter(rec).length} received · ${m(S.w.filter(w=>!rec(w)&&!w.by).reduce((a,w)=>a+(+w.v||0),0))} still open`;
+ $("wish").innerHTML=S.w.map((w,i)=>({...w,_i:i})).sort((a,b)=>rec(a)-rec(b)).map(w=>{const r=rec(w);return `<div class="row wi ${r?"done":""}"><span class="nm">${esc(w.w)}<small>${esc(w.pr)}${w.sh?" · "+esc(w.sh):""} · <span class="st ${r?"okc":w.by?"":w.pr=="must"?"mistb":""}">${r?"received ✓":w.by?"reserved":"open"}</span></small></span><span class="num" style="text-align:right">${w.v?m(w.v):""}</span>
+  <select data-wb="${w._i}" aria-label="who's getting it"><option value="">nobody yet</option>${G.map(g=>`<option ${w.by==g.n?"selected":""}>${esc(g.n)}</option>`).join("")}</select><button class="x" data-wx="${w._i}" aria-label="delete ${esc(w.w)}">×</button></div>`}).join("")||`<p class="lab">Add the first item.</p>`}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("guests").addEventListener("change",e=>{const d=e.target.dataset;if(d.gr!=null)S.g[+d.gr].r=e.target.value;else if(d.ga!=null)S.g[+d.ga].ad=num(e.target.value)||0;else if(d.gk!=null)S.g[+d.gk].k=num(e.target.value)||0;else return;render()});
+$("guests").addEventListener("click",e=>{const x=e.target.closest("[data-gx]");if(x&&confirm("Remove this guest?")){S.g.splice(+x.dataset.gx,1);render()}});
+$("g-add").onclick=()=>{const n=$("g-n").value.trim();if(!n)return;S.g.push({n,ad:num($("g-a").value)||1,k:num($("g-k").value)||0,r:"",a:""});$("g-n").value="";render()};
+$("exps").addEventListener("change",e=>{const d=e.target.dataset;if(d.ep!=null)S.e[+d.ep].p=e.target.checked;else if(d.ev!=null)S.e[+d.ev].v=num(e.target.value);else return;render()});
+$("exps").addEventListener("click",e=>{const x=e.target.closest("[data-ex]");if(x){S.e.splice(+x.dataset.ex,1);render()}});
+$("e-add").onclick=()=>{const w=$("e-w").value.trim();if(!w)return;S.e.push({w,c:$("e-c").value,v:num($("e-v").value),p:false,sh:""});$("e-w").value="";$("e-v").value="";render()};
+$("gifts").addEventListener("change",e=>{const i=e.target.dataset.ft;if(i!=null){S.f[+i].t=e.target.checked;render()}});
+$("gifts").addEventListener("click",e=>{const x=e.target.closest("[data-fx]");if(x&&confirm("Delete this gift?")){S.f.splice(+x.dataset.fx,1);render()}});
+$("f-add").onclick=()=>{const w=$("f-w").value.trim();if(!w)return;S.f.push({w,from:$("f-from").value,c:"",d:$("f-d").value||todayISO(),t:false});$("f-w").value="";render()};
+$("wish").addEventListener("change",e=>{const i=e.target.dataset.wb;if(i!=null){S.w[+i].by=e.target.value;render()}});
+$("wish").addEventListener("click",e=>{const x=e.target.closest("[data-wx]");if(x){S.w.splice(+x.dataset.wx,1);render()}});
+$("w-add").onclick=()=>{const w=$("w-w").value.trim();if(!w)return;S.w.push({w,pr:$("w-p").value,v:num($("w-v").value),sh:"",by:""});$("w-w").value="";$("w-v").value="";render()};
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-due").value=S.due||"";$("s-date").value=S.date||"";$("s-time").value=S.time||"";$("s-bud").value=S.budget||"";$("s-cur").value=S.cur||"€";$("s-place").value=S.place||"";$("s-cats").value=S.cats.map(c=>c[0]+(c[1]?" "+c[1]:"")).join(", ");$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("s-due").onchange=e=>{S.due=e.target.value;save()};$("s-date").onchange=e=>{S.date=e.target.value;save()};$("s-time").onchange=e=>{S.time=e.target.value;save()};
+$("s-bud").addEventListener("input",e=>{S.budget=num(e.target.value);save()});$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim()||"€";save()});$("s-place").addEventListener("input",e=>{S.place=e.target.value.trim();save()});
+$("s-cats").addEventListener("change",e=>{const p=e.target.value.split(",").map(x=>x.trim()).filter(Boolean).map(x=>{const mm=x.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)$/);return mm?[mm[1],num(mm[2])]:[x,null]});if(p.length)S.cats=p;save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.g))throw 0;S=o;close()}catch(e){alert("That doesn't look like Baby Shower data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own baby shower?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>
