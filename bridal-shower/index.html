@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridal Shower Planner · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+</style>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.ln{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.ln.g{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) 24px 26px}.ln.e{grid-template-columns:24px minmax(0,1fr) 84px 110px 26px}
+.ln.a{grid-template-columns:52px 64px minmax(0,1fr) 26px}.ln.m{grid-template-columns:24px minmax(0,1fr) 60px 26px}.ln.h{grid-template-columns:minmax(0,1fr) auto auto}
+.ln .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2}.ln .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.ln input[type=text],.ln input:not([type]),.ln select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.ln select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.ln input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.ln.off .nm{color:var(--mute);font-style:italic}.ln.done .nm{color:var(--mute);text-decoration:line-through}
+.tm{font:700 13px Aileron;color:var(--plum)}.tm small{display:block;font:400 11px Aileron;color:var(--mute)}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.two{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.ln.g{grid-template-columns:minmax(0,1fr) 86px 24px 26px}.ln.g .gf{grid-column:1/-1;order:9}.ln.e{grid-template-columns:24px minmax(0,1fr) 76px 26px}.ln.e select{grid-column:2/-1;order:9}}
+</style></head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/bridal-shower/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Bridal <span class="sig">shower</span></h1><span class="lab" id="when"></span></div>
+ <section class="hero" id="hero"></section>
+ <div class="seg" id="seg"><button data-v="guests" class="on">Guests</button><button data-v="money">Budget</button><button data-v="day">The day</button><button data-v="food">Menu</button></div>
+ <div class="view on" id="v-guests"><div class="panel"><div class="sec"><h2>Every <span class="sig">guest</span></h2><span class="lab" id="gnote"></span></div>
+  <div class="adds"><label class="lab">name<input id="g-n" maxlength="40"></label><label class="lab">group<select id="g-g"></select></label><label class="lab">reply<select id="g-r"><option value="">no reply</option><option>yes</option><option>no</option><option>maybe</option></select></label><button class="solid" id="g-add">Add</button></div>
+  <div class="chips" id="chips"></div><div id="guests"></div></div></div>
+ <div class="view" id="v-money"><div class="two">
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">expense</span></h2><span class="lab" id="enote"></span></div>
+   <div class="adds"><label class="lab">item<input id="e-w" maxlength="40"></label><label class="lab">category<select id="e-c"></select></label><label class="lab">cost<input id="e-v" inputmode="decimal"></label><button class="solid" id="e-add">Add</button></div>
+   <div id="exps"></div></div>
+  <div><div class="panel"><div class="sec"><h2>The <span class="sig">hosts</span></h2></div><div id="hosts"></div><p class="foot">Paid expenses split evenly between the hosts.</p></div>
+   <div class="panel"><div class="sec"><h2>By <span class="sig">category</span></h2></div><div id="cats"></div></div></div>
+ </div></div>
+ <div class="view" id="v-day"><div class="two">
+  <div class="panel"><div class="sec"><h2>Run <span class="sig">of the day</span></h2><span class="lab" id="anote"></span></div>
+   <div class="adds"><label class="lab">activity<input id="a-w" maxlength="40"></label><label class="lab">minutes<input id="a-m" inputmode="numeric" value="30"></label><label class="lab">who<input id="a-who" maxlength="20"></label><button class="solid" id="a-add">Add</button></div>
+   <div id="acts"></div></div>
+  <div class="panel"><div class="sec"><h2>The <span class="sig">games</span></h2></div><div id="games"></div>
+   <div class="adds" style="grid-template-columns:minmax(0,1fr) auto;margin-top:10px"><label class="lab">game<input id="gm-w" maxlength="40"></label><button class="solid" id="gm-add">Add</button></div></div>
+ </div></div>
+ <div class="view" id="v-food"><div class="panel"><div class="sec"><h2>The <span class="sig">menu</span></h2><span class="lab" id="mnote"></span></div>
+  <div class="adds"><label class="lab">dish<input id="m-w" maxlength="40"></label><label class="lab">course<select id="m-c"><option>starter</option><option>main</option><option>sweet</option><option>drinks</option></select></label><label class="lab">who brings it<input id="m-who" maxlength="20"></label><button class="solid" id="m-add">Add</button></div>
+  <div id="menu"></div></div></div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">The bride</span><input id="s-who" maxlength="40" autocomplete="off"></label>
+  <label><span class="lab">Date</span><input id="s-date" type="date"></label>
+  <label><span class="lab">Start time</span><input id="s-time" type="time"></label>
+  <label><span class="lab">Budget</span><input id="s-bud" inputmode="decimal"></label>
+  <label><span class="lab">Currency</span><input id="s-cur" maxlength="4"></label>
+  <label><span class="lab">Place</span><input id="s-place" maxlength="40"></label>
+  <label style="grid-column:1/-1"><span class="lab">Hosts (comma separated)</span><input id="s-hosts" maxlength="160"></label>
+  <label style="grid-column:1/-1"><span class="lab">Groups (comma separated)</span><input id="s-groups" maxlength="160"></label>
+ </div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Times in the run of the day add up from the start time. Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-bridal-shower";
+const RAW={"groups": ["family", "friends", "work", "Marco's side"], "g": [{"n": "Mamma Laura", "gr": "family", "r": "yes", "gift": "Recipe book", "t": true, "no": ""}, {"n": "Nonna Ada", "gr": "family", "r": "yes", "gift": "Linen apron", "t": true, "no": "soft food"}, {"n": "Zia Paola", "gr": "family", "r": "yes", "gift": "Cocktail set", "t": false, "no": ""}, {"n": "Cousin Irene", "gr": "family", "r": "yes", "gift": "Candles", "t": false, "no": "vegetarian"}, {"n": "Chiara", "gr": "friends", "r": "yes", "gift": "", "t": false, "no": "host"}, {"n": "Elena", "gr": "friends", "r": "yes", "gift": "", "t": false, "no": "host"}, {"n": "Marta", "gr": "friends", "r": "yes", "gift": "", "t": false, "no": "host"}, {"n": "Giulia", "gr": "friends", "r": "yes", "gift": "", "t": false, "no": "host"}, {"n": "Sara", "gr": "friends", "r": "yes", "gift": "Silk robe", "t": false, "no": ""}, {"n": "Beatrice", "gr": "friends", "r": "maybe", "gift": "", "t": false, "no": ""}, {"n": "Federica", "gr": "friends", "r": "no", "gift": "Flowers (sent)", "t": true, "no": ""}, {"n": "Anna", "gr": "friends", "r": "yes", "gift": "Photo frame", "t": false, "no": "gluten free"}, {"n": "Valentina", "gr": "work", "r": "yes", "gift": "Gift card", "t": false, "no": ""}, {"n": "Silvia", "gr": "work", "r": "", "gift": "", "t": false, "no": ""}, {"n": "Roberta", "gr": "work", "r": "yes", "gift": "Wine", "t": false, "no": ""}, {"n": "Teresa Bianchi", "gr": "Marco's side", "r": "yes", "gift": "Vase", "t": false, "no": ""}, {"n": "Emma Bianchi", "gr": "Marco's side", "r": "", "gift": "", "t": false, "no": ""}, {"n": "Rosa", "gr": "Marco's side", "r": "no", "gift": "", "t": false, "no": ""}], "cats": ["decor", "food", "drinks", "cake", "games", "favours", "other"], "hosts": ["Chiara", "Elena", "Marta", "Giulia"], "e": [{"w": "Flowers and greenery", "c": "decor", "est": 90, "v": 85, "p": true, "by": "Chiara"}, {"w": "Balloon arch", "c": "decor", "est": 70, "v": 60, "p": true, "by": "Elena"}, {"w": "Cake", "c": "cake", "est": 80, "v": 75, "p": true, "by": "Marta"}, {"w": "Prosecco × 6", "c": "drinks", "est": 60, "v": 54, "p": true, "by": "Chiara"}, {"w": "Finger food", "c": "food", "est": 150, "v": 140, "p": true, "by": "Giulia"}, {"w": "Games supplies", "c": "games", "est": 25, "v": 25, "p": true, "by": "Elena"}, {"w": "Favours (mini jams)", "c": "favours", "est": 50, "v": 48, "p": false, "by": ""}, {"w": "Photo booth props", "c": "decor", "est": 20, "v": 22, "p": true, "by": "Marta"}, {"w": "Lemonade and juices", "c": "drinks", "est": 20, "v": null, "p": false, "by": ""}], "a": [{"w": "Welcome drinks", "m": 30, "who": "Chiara", "no": "prosecco on the terrace"}, {"w": "Games", "m": 45, "who": "Elena", "no": "bingo and the quiz"}, {"w": "Food", "m": 45, "who": "Giulia", "no": ""}, {"w": "Opening gifts", "m": 45, "who": "Sofia", "no": "Marta writes the list"}, {"w": "Cake and toast", "m": 30, "who": "Marta", "no": "speech by Chiara"}, {"w": "Photos", "m": 30, "who": "all", "no": "photo booth corner"}], "games": [{"w": "Bridal shower bingo", "need": "bingo cards, pens", "prize": "candle", "ok": true}, {"w": "How well do you know the bride?", "need": "question cards", "prize": "chocolate box", "ok": true}, {"w": "Toilet-paper wedding dress", "need": "12 rolls, tape", "prize": "flowers", "ok": false}, {"w": "Advice for the couple", "need": "cards, jar", "prize": "", "ok": false}], "d": [{"w": "Mini caprese skewers", "c": "starter", "s": 30, "who": "Giulia", "diet": "vegetarian", "ok": true}, {"w": "Smoked salmon blinis", "c": "starter", "s": 30, "who": "Giulia", "diet": "", "ok": true}, {"w": "Focaccia squares", "c": "starter", "s": 40, "who": "Nonna Ada", "diet": "vegetarian", "ok": false}, {"w": "Quiche lorraine", "c": "main", "s": 16, "who": "Zia Paola", "diet": "", "ok": false}, {"w": "Pasta salad", "c": "main", "s": 20, "who": "Chiara", "diet": "vegetarian", "ok": false}, {"w": "Gluten-free tartlets", "c": "main", "s": 12, "who": "Anna", "diet": "gluten free", "ok": false}, {"w": "Fruit platter", "c": "sweet", "s": 25, "who": "Elena", "diet": "vegan", "ok": false}, {"w": "Wedding cake", "c": "sweet", "s": 25, "who": "Marta", "diet": "", "ok": true}, {"w": "Prosecco", "c": "drinks", "s": 36, "who": "Chiara", "diet": "", "ok": true}, {"w": "Pink lemonade", "c": "drinks", "s": 30, "who": "Elena", "diet": "", "ok": false}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const days=s=>Math.round((new Date(s+"T00:00")-new Date(todayISO()+"T00:00"))/864e5);
+const dd=s=>{if(!s)return"";const d=new Date(s+"T00:00");return WD[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]+" "+d.getFullYear()};
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function demo(){return {v:1,who:"Sofia",date:"2027-05-15",time:"15:00",budget:600,cur:"€",place:"Chiara's garden",groups:RAW.groups.slice(),hosts:RAW.hosts.slice(),cats:RAW.cats.slice(),g:JSON.parse(JSON.stringify(RAW.g)),e:JSON.parse(JSON.stringify(RAW.e)),a:JSON.parse(JSON.stringify(RAW.a)),games:JSON.parse(JSON.stringify(RAW.games)),d:JSON.parse(JSON.stringify(RAW.d))}}
+function blank(){return {v:1,who:"",date:"",time:"15:00",budget:null,cur:"€",place:"",groups:["family","friends","work"],hosts:[],cats:["decor","food","drinks","cake","games","favours"],g:[],e:[],a:[],games:[],d:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.g))S=demo();
+let VIEW="guests",FIL="all";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const m=v=>S.cur+" "+Math.round(v||0).toLocaleString("en-GB");
+const gst=g=>g.gift?(g.t?["thanked ✓","okc"]:["to thank","mistb"]):g.r=="yes"?["coming","okc"]:g.r=="no"?["can't come",""]:g.r=="maybe"?["maybe",""]:["waiting",""];
+function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of budget spent"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">SPENT</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+function render(){save();const G=S.g,coming=G.filter(g=>g.r=="yes").length,spent=S.e.reduce((a,e)=>a+(+e.v||0),0),paid=S.e.filter(e=>e.p).reduce((a,e)=>a+(+e.v||0),0),share=S.hosts.length?paid/S.hosts.length:0,[h0,m0]=(S.time||"15:00").split(":").map(Number);let t=h0*60+m0;const times=S.a.map(a=>{const s=t;t+=(+a.m||0);return [s,t]});
+ $("when").textContent=[S.date?dd(S.date):"",S.place||""].filter(Boolean).join(" · ")||"add the date in Settings";
+ $("hero").innerHTML=`<div><span class="k">${esc(S.who||"the bride")} · coming</span><div class="big num">${coming}</div><span class="sub">of ${G.length} invited</span></div>
+  <div class="hstats"><div><span class="k">spent</span><b class="num">${m(spent)}</b><small>${S.budget?m(S.budget-spent)+" left":"set a budget"}</small></div><div><span class="k">party ends</span><b class="num">${S.a.length?hm(t):"–"}</b><small>${S.a.length+" activities"}</small></div><div><span class="k">to thank</span><b class="num">${G.filter(g=>g.gift&&!g.t).length}</b><small>${S.date?(days(S.date)<0?"what a day!":days(S.date)+" days to go"):"gifts"}</small></div></div>${ring(S.budget?spent/S.budget:0)}`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["guests","money","day","food"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ $("g-g").innerHTML=S.groups.map(g=>`<option>${esc(g)}</option>`).join("");
+ $("chips").innerHTML=["all","coming","waiting","to thank"].map(c=>`<button class="${FIL==c?"on":""}" data-f="${c}">${c}</button>`).join("");
+ const pass=g=>FIL=="all"||(FIL=="coming"&&g.r=="yes")||(FIL=="waiting"&&(!g.r||g.r=="maybe"))||(FIL=="to thank"&&g.gift&&!g.t);
+ $("gnote").textContent=`${coming} coming · ${G.filter(g=>!g.r||g.r=="maybe").length} waiting`;
+ $("guests").innerHTML=G.map((g,i)=>({...g,_i:i})).filter(pass).map(g=>{const s=gst(g);return `<div class="ln g ${g.r=="no"?"off":""}"><span class="nm">${esc(g.n)}<small>${esc(g.gr||"")}${g.no?" · "+esc(g.no):""} · <span class="st ${s[1]}">${s[0]}</span></small></span>
+  <select data-gr="${g._i}" aria-label="reply">${["","yes","no","maybe"].map(o=>`<option value="${o}" ${g.r==o?"selected":""}>${o||"no reply"}</option>`).join("")}</select>
+  <input class="gf" data-gift="${g._i}" value="${esc(g.gift||"")}" placeholder="gift" aria-label="gift from ${esc(g.n)}"><input type="checkbox" data-gt="${g._i}" ${g.t?"checked":""} title="thank-you sent" aria-label="thank-you sent"><button class="x" data-gx="${g._i}" aria-label="delete ${esc(g.n)}">×</button></div>`}).join("")||`<p class="lab">Nobody here.</p>`;
+ $("e-c").innerHTML=S.cats.map(c=>`<option>${esc(c)}</option>`).join("");
+ $("enote").textContent=`${m(paid)} paid · ${m(spent-paid)} unpaid`;
+ $("exps").innerHTML=S.e.map((e,i)=>`<div class="ln e"><input type="checkbox" data-ep="${i}" ${e.p?"checked":""} aria-label="paid"><span class="nm">${esc(e.w)}<small>${esc(e.c)}${e.est?" · estimate "+m(e.est):""}</small></span><input data-ev="${i}" value="${e.v??""}" inputmode="decimal" style="text-align:right" aria-label="cost">
+  <select data-eb="${i}" aria-label="paid by"><option value="">paid by…</option>${S.hosts.map(h=>`<option ${e.by==h?"selected":""}>${esc(h)}</option>`).join("")}</select><button class="x" data-ex="${i}" aria-label="delete ${esc(e.w)}">×</button></div>`).join("")||`<p class="lab">No expenses yet.</p>`;
+ $("hosts").innerHTML=S.hosts.map(h=>{const p=S.e.filter(e=>e.p&&e.by==h).reduce((a,e)=>a+(+e.v||0),0),d=p-share;return `<div class="ln h"><span class="nm">${esc(h)}<small>paid ${m(p)}</small></span><span></span><b class="st ${Math.abs(d)<0.5?"okc":d>0?"okc":"late"}">${Math.abs(d)<0.5?"settled ✓":d>0?"gets back "+m(d):"owes "+m(-d)}</b></div>`}).join("")+(S.hosts.length?`<p class="lab">Each host's share: ${m(share)}</p>`:`<p class="lab">Add the hosts in Settings.</p>`);
+ $("cats").innerHTML=S.cats.map(c=>`<div class="ln h"><span>${esc(c)}</span><span></span><b class="num">${m(S.e.filter(e=>e.c==c).reduce((a,e)=>a+(+e.v||0),0))}</b></div>`).join("");
+ $("anote").textContent=S.a.length?hm(h0*60+m0)+" → "+hm(t):"";
+ $("acts").innerHTML=S.a.map((a,i)=>`<div class="ln a"><span class="tm">${hm(times[i][0])}<small>to ${hm(times[i][1])}</small></span><input data-am="${i}" value="${a.m??""}" inputmode="numeric" aria-label="minutes" style="text-align:right"><span class="nm">${esc(a.w)}<small>${esc(a.who||"")}${a.no?" · "+esc(a.no):""}</small></span><button class="x" data-ax="${i}" aria-label="delete ${esc(a.w)}">×</button></div>`).join("")||`<p class="lab">Add the first activity.</p>`;
+ $("games").innerHTML=S.games.map((g,i)=>`<div class="ln m ${g.ok?"done":""}"><input type="checkbox" data-gmo="${i}" ${g.ok?"checked":""} aria-label="ready"><span class="nm">${esc(g.w)}<small>${esc(g.need||"")}${g.prize?" · prize: "+esc(g.prize):""}</small></span><span></span><button class="x" data-gmx="${i}" aria-label="delete ${esc(g.w)}">×</button></div>`).join("")||`<p class="lab">No games yet.</p>`;
+ const sv=S.d.reduce((a,d)=>a+(+d.s||0),0);$("mnote").textContent=`${S.d.filter(d=>d.ok).length} of ${S.d.length} ready · ${sv} servings`;
+ $("menu").innerHTML=["starter","main","sweet","drinks"].map(c=>{const L=S.d.map((d,i)=>({...d,_i:i})).filter(d=>d.c==c);return L.length?`<div class="lab" style="margin:10px 0 2px;text-transform:uppercase;letter-spacing:.12em;font-weight:700">${c}</div>`+L.map(d=>`<div class="ln m ${d.ok?"done":""}"><input type="checkbox" data-mo="${d._i}" ${d.ok?"checked":""} aria-label="ready"><span class="nm">${esc(d.w)}<small>${esc(d.who||"")}${d.diet?" · "+esc(d.diet):""}</small></span><input data-ms="${d._i}" value="${d.s??""}" inputmode="numeric" style="text-align:right" aria-label="servings"><button class="x" data-mx="${d._i}" aria-label="delete ${esc(d.w)}">×</button></div>`).join(""):""}).join("")||`<p class="lab">No dishes yet.</p>`}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){FIL=b.dataset.f;render()}});
+$("guests").addEventListener("change",e=>{const d=e.target.dataset;if(d.gr!=null)S.g[+d.gr].r=e.target.value;else if(d.gift!=null)S.g[+d.gift].gift=e.target.value.trim();else if(d.gt!=null)S.g[+d.gt].t=e.target.checked;else return;render()});
+$("guests").addEventListener("click",e=>{const x=e.target.closest("[data-gx]");if(x&&confirm("Delete this guest?")){S.g.splice(+x.dataset.gx,1);render()}});
+$("g-add").onclick=()=>{const n=$("g-n").value.trim();if(!n)return;S.g.push({n,gr:$("g-g").value,r:$("g-r").value,gift:"",t:false,no:""});$("g-n").value="";render()};
+$("exps").addEventListener("change",e=>{const d=e.target.dataset;if(d.ep!=null)S.e[+d.ep].p=e.target.checked;else if(d.ev!=null)S.e[+d.ev].v=num(e.target.value);else if(d.eb!=null)S.e[+d.eb].by=e.target.value;else return;render()});
+$("exps").addEventListener("click",e=>{const x=e.target.closest("[data-ex]");if(x&&confirm("Delete this expense?")){S.e.splice(+x.dataset.ex,1);render()}});
+$("e-add").onclick=()=>{const w=$("e-w").value.trim();if(!w)return;S.e.push({w,c:$("e-c").value,est:null,v:num($("e-v").value),p:false,by:""});$("e-w").value="";$("e-v").value="";render()};
+$("acts").addEventListener("change",e=>{const i=e.target.dataset.am;if(i!=null){S.a[+i].m=num(e.target.value)||0;render()}});
+$("acts").addEventListener("click",e=>{const x=e.target.closest("[data-ax]");if(x){S.a.splice(+x.dataset.ax,1);render()}});
+$("a-add").onclick=()=>{const w=$("a-w").value.trim();if(!w)return;S.a.push({w,m:num($("a-m").value)||30,who:$("a-who").value.trim(),no:""});$("a-w").value="";$("a-who").value="";render()};
+$("games").addEventListener("change",e=>{const i=e.target.dataset.gmo;if(i!=null){S.games[+i].ok=e.target.checked;render()}});
+$("games").addEventListener("click",e=>{const x=e.target.closest("[data-gmx]");if(x){S.games.splice(+x.dataset.gmx,1);render()}});
+$("gm-add").onclick=()=>{const w=$("gm-w").value.trim();if(!w)return;S.games.push({w,need:"",prize:"",ok:false});$("gm-w").value="";render()};
+$("menu").addEventListener("change",e=>{const d=e.target.dataset;if(d.mo!=null)S.d[+d.mo].ok=e.target.checked;else if(d.ms!=null)S.d[+d.ms].s=num(e.target.value);else return;render()});
+$("menu").addEventListener("click",e=>{const x=e.target.closest("[data-mx]");if(x){S.d.splice(+x.dataset.mx,1);render()}});
+$("m-add").onclick=()=>{const w=$("m-w").value.trim();if(!w)return;S.d.push({w,c:$("m-c").value,s:null,who:$("m-who").value.trim(),diet:"",ok:false});$("m-w").value="";$("m-who").value="";render()};
+const close=()=>{$("sh").classList.remove("on");render()};
+const list=v=>v.split(",").map(x=>x.trim()).filter(Boolean);
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-date").value=S.date||"";$("s-time").value=S.time||"";$("s-bud").value=S.budget||"";$("s-cur").value=S.cur||"€";$("s-place").value=S.place||"";$("s-hosts").value=S.hosts.join(", ");$("s-groups").value=S.groups.join(", ");$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("s-date").onchange=e=>{S.date=e.target.value;save()};$("s-time").onchange=e=>{S.time=e.target.value||"15:00";save()};
+$("s-bud").addEventListener("input",e=>{S.budget=num(e.target.value);save()});$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim()||"€";save()});$("s-place").addEventListener("input",e=>{S.place=e.target.value.trim();save()});
+$("s-hosts").addEventListener("change",e=>{S.hosts=list(e.target.value);save()});$("s-groups").addEventListener("change",e=>{const p=list(e.target.value);if(p.length)S.groups=p;save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.g))throw 0;S=o;close()}catch(e){alert("That doesn't look like Bridal Shower data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own shower plan?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>
