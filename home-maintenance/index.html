@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -152,7 +152,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .nextl b small{display:block;font:700 9px Aileron;letter-spacing:.12em;color:#c9d4da}
 .nextl span{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nextl em{font-style:normal;font-size:11.5px;border-radius:99px;padding:2px 8px;background:#c9d4da;color:#3f3632;font-weight:700}
-.nextl em.od{background:#a07b66;color:#fff}
+.nextl em.od{background:#e3d9ce;color:#3f3632}
 .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .jb{border:1px solid var(--soft);border-radius:18px;padding:14px 14px 12px;background:#fff;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
 .jb:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
@@ -185,11 +185,11 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .bat .body i{flex:1;border-radius:3px;background:#efe9e3}
 .bat .body i.on{background:#7a8b93}
 .bat.lo .body i.on{background:#a9b6bd}
-.bat.ex .body{border-color:#a07b66}
+.bat.ex .body{border-color:#60524b}
 .bat .tip{width:6px;height:12px;border-radius:0 3px 3px 0;background:#60524b}
-.bat.ex .tip{background:#a07b66}
+.bat.ex .tip{background:#60524b}
 .bt .st{font:400 16px "Playfair Display",serif}
-.bt .st.ex{color:#a07b66}
+.bt .st.ex{color:#60524b}
 .bt .st.lo{color:#7a8b93}
 .adds{display:grid;gap:8px;align-items:end;margin-bottom:14px}
 .adds input,.adds select{width:100%;border:1px solid var(--soft);border-radius:10px;padding:8px 10px;background:var(--bg);min-height:40px}
@@ -237,7 +237,7 @@ const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffse
 const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
 const ago=n=>{const d=today();d.setDate(d.getDate()-n);return iso(d)};
 const ROOMS=["roof","bedrooms","bathroom","living room","kitchen","laundry","garage","garden","heating","safety"];
-const RC={"roof":"#a07b66","bedrooms":"#8e9ba2","bathroom":"#7a8b93","living room":"#b8a99c","kitchen":"#60524b","laundry":"#a9b6bd","garage":"#8f8a85","garden":"#7f6f66","heating":"#a07b66","safety":"#60524b"};
+const RC={"roof":"#8f8a85","bedrooms":"#8e9ba2","bathroom":"#7a8b93","living room":"#b8b4b0","kitchen":"#60524b","laundry":"#a9b6bd","garage":"#8f8a85","garden":"#7a8b93","heating":"#60524b","safety":"#8e9ba2"};
 function demo(){const J=[["Service the boiler","heating",12,"pro",90,400],["Bleed the radiators","heating",12,"DIY",0,40],["Clean the gutters","roof",6,"pro",60,220],["Check the roof tiles","roof",12,"pro",80,300],["Test smoke alarms","safety",3,"DIY",0,95],["Replace smoke alarm batteries","safety",12,"DIY",8,350],["Descale the shower head","bathroom",3,"DIY",0,60],["Reseal the bath","bathroom",24,"DIY",12,500],["Clean the oven","kitchen",3,"DIY",5,110],["Clean the fridge coils","kitchen",12,"DIY",0,200],["Clean the washing machine filter","laundry",3,"DIY",0,30],["Clean the dryer vent","laundry",12,"DIY",0,330],["Service the garage door","garage",12,"pro",70,380],["Prune the hedge","garden",6,"DIY",0,150],["Service the lawnmower","garden",12,"pro",45,250],["Clean the chimney","living room",12,"pro",75,340],["Check window seals","bedrooms",12,"DIY",0,410],["Test the CO alarm","safety",12,"DIY",0,null]];
  const A=[["Boiler","Vaillant ecoTEC","heating",1300,5,"Termo Service · 02 555 0101"],["Fridge","Bosch Serie 4","kitchen",700,2,"Bosch service · 800 555 222"],["Washing machine","Miele W1","laundry",1000,10,"Miele · 800 555 333"],["Dishwasher","Beko DFN","kitchen",2400,2,""],["Oven","Smeg SF6","kitchen",650,2,"Smeg · 800 555 444"],["Air conditioner","Daikin Sensira","bedrooms",400,3,"Clima Pro · 02 555 0199"],["Garage door","Hörmann","garage",2000,5,"DoorFix · 02 555 0177"],["Lawnmower","Honda HRG","garden",1500,3,"Garden Centre"]];
  return {v:1,home:"Casa Rossi",cur:"€",jobs:J.map(j=>({n:j[0],a:j[1],ev:j[2],w:j[3],c:j[4],last:j[5]==null?"":ago(j[5])})),assets:A.map(a=>({n:a[0],m:a[1],a:a[2],b:ago(a[3]),y:a[4],s:a[5]})),log:[]}}
@@ -250,22 +250,22 @@ const addM=(d,m)=>{const x=new Date(d+"T12:00:00");const day=x.getDate();x.setDa
 const due=j=>j.last?addM(j.last,+j.ev||12):null;
 const left=j=>{const d=due(j);return d?Math.round((d-today())/864e5):null};
 const st=j=>{if(!j.last)return "never";const l=left(j);return l<0?"over":l<=30?"soon":"ok"};
-const SC={over:"#a07b66",soon:"#7a8b93",ok:"#c9d4da",never:"#d7cfc7"};
+const SC={over:"#60524b",soon:"#7a8b93",ok:"#c9d4da",never:"#e6e0d9"};
 function roomStat(r){const js=S.jobs.filter(j=>j.a==r);return {n:js.length,over:js.filter(j=>st(j)=="over"||st(j)=="never").length,soon:js.filter(j=>st(j)=="soon").length}}
 function houseSVG(){const R={};ROOMS.forEach(r=>R[r]=roomStat(r));const sel=r=>ROOM==r?" sel":"";
- const room=(r,x,y,w,h,lab)=>{const s=R[r],f=s.over?"#f6ece6":s.soon?"#eef2f4":"#fbfaf9";let dots="";const all=S.jobs.filter(j=>j.a==r).sort((a,b)=>({over:0,never:1,soon:2,ok:3})[st(a)]-({over:0,never:1,soon:2,ok:3})[st(b)]);all.slice(0,8).forEach((j,i)=>{dots+=`<circle cx="${h<60?x+w-20-i*15:x+16+i*15}" cy="${h<60?y+h/2:y+h-16}" r="5.5" fill="${SC[st(j)]}"/>`});
-  return `<g class="rm${sel(r)}" data-room="${r}"><rect class="bg" x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#b8b4b0" stroke-width="1.5"/><text x="${x+12}" y="${y+24}" font-family="Playfair Display,serif" font-size="17" fill="#60524b">${lab}</text>${s.over?`<text x="${x+12}" y="${y+42}" font-family="Aileron,Arial" font-weight="700" font-size="12" fill="#a07b66">${s.over} to do</text>`:s.soon?`<text x="${x+12}" y="${y+42}" font-family="Aileron,Arial" font-weight="700" font-size="12" fill="#7a8b93">${s.soon} soon</text>`:""}${dots}</g>`};
+ const room=(r,x,y,w,h,lab)=>{const s=R[r],f=s.over?"#e3d9ce":s.soon?"#eef2f4":"#fbfaf9";let dots="";const all=S.jobs.filter(j=>j.a==r).sort((a,b)=>({over:0,never:1,soon:2,ok:3})[st(a)]-({over:0,never:1,soon:2,ok:3})[st(b)]);all.slice(0,8).forEach((j,i)=>{dots+=`<circle cx="${h<60?x+w-20-i*15:x+16+i*15}" cy="${h<60?y+h/2:y+h-16}" r="5.5" fill="${SC[st(j)]}"/>`});
+  return `<g class="rm${sel(r)}" data-room="${r}"><rect class="bg" x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#b8b4b0" stroke-width="1.5"/><text x="${x+12}" y="${y+24}" font-family="Playfair Display,serif" font-size="17" fill="#60524b">${lab}</text>${s.over?`<text x="${x+12}" y="${y+42}" font-family="Aileron,Arial" font-weight="700" font-size="12" fill="#60524b">${s.over} to do</text>`:s.soon?`<text x="${x+12}" y="${y+42}" font-family="Aileron,Arial" font-weight="700" font-size="12" fill="#7a8b93">${s.soon} soon</text>`:""}${dots}</g>`};
  const rs=R.roof,heat=R.heating,saf=R.safety;
  return `<svg viewBox="0 0 640 430" role="img" aria-label="House">
- <g class="rm${sel("roof")}" data-room="roof"><polygon class="bg" points="40,150 250,30 460,150" fill="${rs.over?"#f6ece6":"#fbfaf9"}" stroke="#60524b" stroke-width="2.5" stroke-linejoin="round"/><rect x="360" y="62" width="30" height="58" fill="#fbfaf9" stroke="#60524b" stroke-width="2"/><text x="250" y="115" text-anchor="middle" font-family="Playfair Display,serif" font-size="18" fill="#60524b">roof</text>${S.jobs.filter(j=>j.a=="roof").map((j,i)=>`<circle cx="${236+i*15}" cy="134" r="5.5" fill="${SC[st(j)]}"/>`).join("")}${rs.over?`<text x="250" y="92" text-anchor="middle" font-family="Aileron,Arial" font-weight="700" font-size="12" fill="#a07b66">${rs.over} to do</text>`:""}</g>
+ <g class="rm${sel("roof")}" data-room="roof"><polygon class="bg" points="40,150 250,30 460,150" fill="${rs.over?"#e3d9ce":"#fbfaf9"}" stroke="#60524b" stroke-width="2.5" stroke-linejoin="round"/><rect x="360" y="62" width="30" height="58" fill="#fbfaf9" stroke="#60524b" stroke-width="2"/><text x="250" y="115" text-anchor="middle" font-family="Playfair Display,serif" font-size="18" fill="#60524b">roof</text>${S.jobs.filter(j=>j.a=="roof").map((j,i)=>`<circle cx="${236+i*15}" cy="134" r="5.5" fill="${SC[st(j)]}"/>`).join("")}${rs.over?`<text x="250" y="92" text-anchor="middle" font-family="Aileron,Arial" font-weight="700" font-size="12" fill="#60524b">${rs.over} to do</text>`:""}</g>
  ${room("bedrooms",60,150,210,110,"bedrooms")}${room("bathroom",270,150,170,110,"bathroom")}
  ${room("living room",60,260,150,110,"living room")}${room("kitchen",210,260,140,110,"kitchen")}${room("laundry",350,260,90,110,"laundry")}
  ${room("garage",440,220,160,150,"garage")}
  <polygon points="440,220 520,175 600,220" fill="#f1ede9" stroke="#b8b4b0" stroke-width="1.5"/>
  <rect x="40" y="370" width="580" height="4" fill="#60524b"/>
  ${room("garden",20,378,600,46,"garden")}
- <g class="rm${sel("heating")}" data-room="heating"><rect class="bg" x="478" y="40" width="140" height="44" rx="22" fill="${heat.over?"#f6ece6":"#fff"}" stroke="#b8b4b0"/><text x="548" y="67" text-anchor="middle" font-family="Aileron,Arial" font-size="13" fill="#60524b">♨ heating${heat.over?" · "+heat.over:""}</text></g>
- <g class="rm${sel("safety")}" data-room="safety"><rect class="bg" x="478" y="96" width="140" height="44" rx="22" fill="${saf.over?"#f6ece6":"#fff"}" stroke="#b8b4b0"/><text x="548" y="123" text-anchor="middle" font-family="Aileron,Arial" font-size="13" fill="#60524b">⚠ safety${saf.over?" · "+saf.over:""}</text></g>
+ <g class="rm${sel("heating")}" data-room="heating"><rect class="bg" x="478" y="40" width="140" height="44" rx="22" fill="${heat.over?"#e3d9ce":"#fff"}" stroke="#b8b4b0"/><text x="548" y="67" text-anchor="middle" font-family="Aileron,Arial" font-size="13" fill="#60524b">♨ heating${heat.over?" · "+heat.over:""}</text></g>
+ <g class="rm${sel("safety")}" data-room="safety"><rect class="bg" x="478" y="96" width="140" height="44" rx="22" fill="${saf.over?"#e3d9ce":"#fff"}" stroke="#b8b4b0"/><text x="548" y="123" text-anchor="middle" font-family="Aileron,Arial" font-size="13" fill="#60524b">⚠ safety${saf.over?" · "+saf.over:""}</text></g>
  </svg>`}
 function render(){save();const T=today();
  $("when").textContent=(S.home?S.home+" · ":"")+T.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
@@ -274,7 +274,7 @@ function render(){save();const T=today();
  $("hnote").textContent=ROOM?"showing "+ROOM+" · tap again for all":S.jobs.length+" jobs in "+new Set(S.jobs.map(j=>j.a)).size+" places";
  const up=S.jobs.filter(j=>j.last).sort((a,b)=>left(a)-left(b)).slice(0,5);
  const yr=S.jobs.reduce((a,j)=>a+(+j.c||0)*12/(+j.ev||12),0);
- $("side").innerHTML=`<span class="k2">needs doing</span><div class="big num">${over.length}<small>overdue · ${soon.length} in the next 30 days</small></div><div class="lg"><span><i style="background:#a07b66"></i>overdue</span><span><i style="background:#7a8b93"></i>soon</span><span><i style="background:#c9d4da"></i>ok</span><span><i style="background:#d7cfc7"></i>never done</span></div>
+ $("side").innerHTML=`<span class="k2">needs doing</span><div class="big num">${over.length}<small>overdue · ${soon.length} in the next 30 days</small></div><div class="lg"><span><i style="background:#60524b;box-shadow:0 0 0 1.5px #e3d9ce"></i>overdue</span><span><i style="background:#7a8b93"></i>soon</span><span><i style="background:#c9d4da"></i>ok</span><span><i style="background:#e6e0d9"></i>never done</span></div>
  <div class="nextl">${up.map(j=>{const d=due(j),l=left(j);return `<div><b>${d.getDate()}<small>${d.toLocaleDateString("en-GB",{month:"short"}).toUpperCase()}</small></b><span>${esc(j.n)}</span><em class="${l<0?"od":""}">${l<0?(-l)+"d late":l==0?"today":"in "+l+"d"}</em></div>`}).join("")}</div>
  <span class="lab" style="color:#c9d4da">about ${S.cur||"€"}${Math.round(yr)} a year in upkeep</span>`;
  // selects
@@ -283,7 +283,7 @@ function render(){save();const T=today();
  $("jt").innerHTML=ROOM?esc(ROOM)+' <span class="sig">jobs</span>':'Every <span class="sig">job</span>';
  const ord={over:0,never:1,soon:2,ok:3};
  const js=S.jobs.map((j,i)=>({j,i})).filter(x=>!ROOM||x.j.a==ROOM).sort((a,b)=>ord[st(a.j)]-ord[st(b.j)]||(left(a.j)??-9e9)-(left(b.j)??-9e9));
- $("jobs").innerHTML=js.map(({j,i})=>{const s=st(j),l=left(j),d=due(j),c=s=="over"?"#a07b66":s=="soon"?"#7a8b93":s=="never"?"#d7cfc7":"#a9b6bd";const days=(+j.ev||12)*30.4,f=j.last?Math.min(1,Math.max(0,1-(l/days))):1;
+ $("jobs").innerHTML=js.map(({j,i})=>{const s=st(j),l=left(j),d=due(j),c=s=="over"?"#60524b":s=="soon"?"#7a8b93":s=="never"?"#e6e0d9":"#a9b6bd";const days=(+j.ev||12)*30.4,f=j.last?Math.min(1,Math.max(0,1-(l/days))):1;
   return `<div class="jb" style="--c:${c}"><button class="x" data-del="${i}" aria-label="Remove">×</button><h3>${esc(j.n)}</h3><div class="meta">${esc(j.a)} · every ${j.ev} month${j.ev==1?"":"s"} · ${esc(j.w||"")}${+j.c?" · "+(S.cur||"€")+j.c:""}</div><div class="cyc"><u style="width:${Math.round(f*100)}%"></u></div>
   <div class="rw"><div class="when">${s=="never"?"never done":l<0?(-l)+" days late":l==0?"due today":"in "+l+" days"}<small>${d?"next "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"add when it's done"}${j.last?" · last "+new Date(j.last+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""}</small></div><button class="${s=="over"||s=="never"||s=="soon"?"solid":""}" data-done="${i}">Done today</button></div></div>`}).join("")||'<p class="lab">No jobs here yet. Add one above.</p>';
  // calendar
@@ -295,7 +295,7 @@ function render(){save();const T=today();
  S.jobs.filter(j=>st(j)=="over"||st(j)=="never").forEach(j=>{const key=iso(T);(ev[key]=ev[key]||[]).unshift({j,late:true})});
  (S.log||[]).forEach(l=>{(ev[l.d]=ev[l.d]||[]).push({j:{n:l.n,a:l.a},done:true})});
  for(let k=0;k<42;k++){const d=new Date(start);d.setDate(start.getDate()+k);const key=iso(d),out=d.getMonth()!=MO.getMonth(),td=key==iso(T);const es=(ev[key]||[]).filter(e=>!ROOM||e.j.a==ROOM);
-  html+=`<div class="cd${out?" out":""}${td?" td":""}"><span class="dn">${d.getDate()}</span>${es.map(e=>`<span class="pl2${e.done?" done":""}" style="background:${e.late?"#f3e6df;color:#a07b66":RC[e.j.a]||"#8f8a85"}" title="${esc(e.j.n)}">${e.late?"late · ":""}${esc(e.j.n)}</span>`).join("")}</div>`}
+  html+=`<div class="cd${out?" out":""}${td?" td":""}"><span class="dn">${d.getDate()}</span>${es.map(e=>`<span class="pl2${e.done?" done":""}" style="background:${e.late?"#e3d9ce;color:#60524b":RC[e.j.a]||"#8f8a85"}" title="${esc(e.j.n)}">${e.late?"late · ":""}${esc(e.j.n)}</span>`).join("")}</div>`}
  $("cal").innerHTML=html;
  // batteries
  $("bats").innerHTML=S.assets.map((a,i)=>{const b=new Date(a.b+"T12:00:00"),e=addM(a.b,(+a.y||0)*12),tot=(e-b)/864e5||1,rem=(e-T)/864e5,f=Math.max(0,Math.min(1,rem/tot)),cells=10,on=Math.ceil(f*cells),ex=rem<0,lo=!ex&&rem<=90;
