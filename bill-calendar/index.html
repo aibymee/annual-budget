@@ -37,7 +37,7 @@ aside{background:#efebe6;padding:26px 24px;position:sticky;top:0;height:100vh;ov
 .next li{list-style:none;display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--soft);font-size:14px}
 .next ul{margin:0;padding:0}
 .next .d{font:400 18px "Playfair Display",serif;text-align:center;line-height:1}.next .d small{display:block;font:11px Aileron;color:var(--mute)}
-.late{color:#a07b66;font-weight:700}
+.late{color:#60524b;font-weight:700}
 .set{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
 .howto{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;align-self:flex-start;background:#fff}
 main{padding:26px clamp(16px,3vw,40px) 40px}
@@ -59,7 +59,7 @@ main{padding:26px clamp(16px,3vw,40px) 40px}
 .chip em{font-style:normal;font-variant-numeric:tabular-nums;opacity:.8}
 .chip.paid{background:var(--check);color:#fff}
 .chip.paid span::before{content:"✓ "}
-.chip.late{background:#ead9cc}
+.chip.late{background:#e6e0d9}
 .list{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:8px 18px}
 .li{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f1ede9}
 .li:last-child{border:0}
@@ -113,7 +113,7 @@ const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","de
 const MONTHS=["january","february","march","april","may","june","july","august","september","october","november","december"];
 const DOW=["sun","mon","tue","wed","thu","fri","sat"];
 const CATS=["Housing","Utilities","Phone & internet","Insurance","Transport","Subscriptions","Loans","Kids","Health","Other"];
-const CCOL=["#60524b","#7a8b93","#a9b6bd","#c3b5aa","#8e9ba2","#d9a98f","#9c8e86","#b8c4a8","#c9d4da","#b8b4b0"];
+const CCOL=["#60524b","#7a8b93","#a9b6bd","#c3b5aa","#8e9ba2","#b8b4b0","#9c8e86","#a9b6bd","#c9d4da","#b8b4b0"];
 const OFTEN=[["monthly",1],["every 2 months",2],["quarterly",3],["twice a year",6],["yearly",12]];
 let uid=1;const nid=()=>"b"+Date.now().toString(36)+(uid++);
 const stepOf=b=>(OFTEN.find(o=>o[0]==b.often)||OFTEN[0])[1];

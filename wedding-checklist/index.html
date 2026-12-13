@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -148,7 +148,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wcc .ft{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute)}
 .wcc .ck{width:26px;height:26px;border-radius:50%;border:1.5px solid #b8b4b0;display:grid;place-items:center;color:#fff;font-size:13px}
 .wcc.ok{background:var(--mist);border-color:var(--mist)}.wcc.ok b{text-decoration:line-through;color:var(--mute)}.wcc.ok .ck{background:#7a8b93;border-color:#7a8b93}
-.wcc.late{border-color:#e7c9b8;background:#fbf3ee}
+.wcc.late{border-color:#e3d9ce;background:#f7f5f4}
 .wcup{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:16px}
 .wcup h4,.wcp h4{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .wcu{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f1ede9}
@@ -172,7 +172,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wcp .hd svg{flex:none}
 .wcp .hd b{font:400 22px "Playfair Display",serif;display:block;line-height:1}.wcp .hd small{font-size:11.5px;color:var(--mute)}
 .wcp .tg{display:flex;flex-wrap:wrap;gap:6px}
-.wcp .tg span{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--bg)}.wcp .tg span.l{background:#f3e6df;color:var(--late)}
+.wcp .tg span{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--bg)}.wcp .tg span.l{background:#e3d9ce;color:var(--late)}
 .wcrd{overflow-x:auto}
 @media (max-width:860px){.wcnow{grid-template-columns:1fr}.wcrd svg{min-width:780px}}
 </style>
@@ -226,7 +226,7 @@ function road(T,np){const n=PER.length,W=920,H=190,pts=PER.map((p,j)=>{const x=6
  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let j=1;j<n;j++){const [x0,y0]=pts[j-1],[x1,y1]=pts[j],cx=(x0+x1)/2;d+=` C${cx} ${y0} ${cx} ${y1} ${x1} ${y1}`}
  const ni=PER.findIndex(p=>p.n==np);
  const st=PER.map((p,j)=>{const L=T.filter(t=>t.p==p.n),dn=L.filter(t=>t.ok).length,f=L.length?dn/L.length:0,[x,y]=pts[j],r=14,C=2*Math.PI*r,late=L.some(t=>!t.ok&&due(t)&&due(t)<todayISO()),below=j%2==0;
-  return `<g><circle cx="${x}" cy="${y}" r="${r+5}" fill="#60524b"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${late?"#e7c9b8":"#c9d4da"}" stroke-width="5" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>
+  return `<g><circle cx="${x}" cy="${y}" r="${r+5}" fill="#60524b"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${late?"#e3d9ce":"#c9d4da"}" stroke-width="5" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>
   ${f==1?`<path d="M${x-5} ${y} l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`:`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="#fff" font-family="Aileron">${dn}/${L.length}</text>`}
   <text x="${x}" y="${below?y+38:y-30}" text-anchor="middle" font-size="11" fill="${j==ni?"#fff":"#e6e0d9"}" font-family="Playfair Display,serif">${esc(p.n)}</text>
   ${j==ni?`<g transform="translate(${x} ${below?y-26:y+26})"><rect x="-50" y="-10" width="100" height="20" rx="10" fill="#c9d4da"/><text y="4" text-anchor="middle" font-size="9.5" font-family="Aileron" font-weight="700" fill="#60524b" letter-spacing="1">YOU ARE HERE</text></g>`:""}</g>`}).join("");
@@ -237,7 +237,7 @@ function render(){save();const T=S.tasks,done=T.filter(t=>t.ok).length,late=T.fi
  $("when").textContent=S.date?dd(S.date):"add your date in Settings";
  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["now","all","ppl"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
  $("road").innerHTML=`<div class="top"><div><span class="k">${esc(S.who||"your wedding")} · the road to the day</span><div class="cd num">${dl==null?"–":dl<0?"♡":dl}<span>${dl==null?"set your date":dl<0?"just married":"days to go"}</span></div></div>
-  <div class="st"><div><b class="num">${done}/${T.length}</b>done</div><div><b class="num" style="${late?"color:#e7c9b8":""}">${late}</b>late</div><div><b class="num">${soon}</b>in 30 days</div></div></div><div class="wcrd">${road(T,np)}</div>`;
+  <div class="st"><div><b class="num">${done}/${T.length}</b>done</div><div><b class="num" style="${late?"color:#e3d9ce":""}">${late}</b>late</div><div><b class="num">${soon}</b>in 30 days</div></div></div><div class="wcrd">${road(T,np)}</div>`;
  const IT=T.map((t,k)=>({...t,k}));
  const cur=np||PER[0].n,CL=IT.filter(t=>t.p==cur||(!t.ok&&due(t)&&due(t)<todayISO()));
  const curP=PER.find(p=>p.n==cur);

@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -166,7 +166,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .bsho{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:18px;padding:10px 14px}
 .bsho .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 20px "Playfair Display",serif;background:var(--mist)}
 .bsho b{font:400 17px "Playfair Display",serif}.bsho small{font-size:11.5px;color:var(--mute)}
-.bsho .ar{font:700 12px Aileron;padding:6px 12px;border-radius:999px}.bsho .ar.g{background:var(--mist);color:#5f7a83}.bsho .ar.o{background:#f3e6df;color:var(--late)}.bsho .ar.s{background:var(--bg);color:var(--mute)}
+.bsho .ar{font:700 12px Aileron;padding:6px 12px;border-radius:999px}.bsho .ar.g{background:var(--mist);color:#5f7a83}.bsho .ar.o{background:#e3d9ce;color:var(--late)}.bsho .ar.s{background:var(--bg);color:var(--mute)}
 .bscat{display:grid;gap:6px;margin-top:12px}
 .bscat div{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:12.5px}
 .bscat i{display:block;height:12px;border-radius:9px;background:#c9d4da}.bscat b{font:400 14px "Playfair Display",serif;text-align:right}
@@ -261,7 +261,7 @@ const m=v=>S.cur+" "+Math.round(v||0).toLocaleString("en-GB");
 const gst=g=>g.gift?(g.t?["thanked ✓","okc"]:["to thank","mistb"]):g.r=="yes"?["coming","okc"]:g.r=="no"?["can't come",""]:g.r=="maybe"?["maybe",""]:["waiting",""];
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of budget spent"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">SPENT</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
 
-const AC=["#c9d4da","#e3d9ce","#a9b6bd","#b8a99c","#dde4e8","#a07b66","#8e9ba2","#e6e0d9"];
+const AC=["#c9d4da","#e3d9ce","#a9b6bd","#b8a99c","#dde4e8","#60524b","#8e9ba2","#e6e0d9"];
 function clock(start,times){const cx=160,cy=160,R=118,arc=(a0,a1,r,w,c)=>{const p=(a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1),lg=a1-a0>Math.PI?1:0;return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="butt"/>`};
  const ang=min=>((min%720)/720)*2*Math.PI-Math.PI/2;
  const ticks=Array.from({length:12},(_,h)=>{const a=h/12*2*Math.PI-Math.PI/2;return `<line x1="${cx+(R+22)*Math.cos(a)}" y1="${cy+(R+22)*Math.sin(a)}" x2="${cx+(R+30)*Math.cos(a)}" y2="${cy+(R+30)*Math.sin(a)}" stroke="rgba(255,255,255,.5)" stroke-width="2"/><text x="${cx+(R+44)*Math.cos(a)}" y="${cy+(R+44)*Math.sin(a)+4}" text-anchor="middle" font-size="11" fill="#e6e0d9" font-family="Aileron">${h==0?12:h}</text>`}).join("");

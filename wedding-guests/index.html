@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -142,7 +142,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wgdots .pp{width:24px;height:36px}.wgdots .pp.k{width:17px;height:25px}
 .wgdots i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.16)}
 .wgdots i.y{background:#c9d4da}.wgdots i.w{background:#e3d9ce}.wgdots i.m{background:#e3d9ce;opacity:.6}.wgdots i.n{background:transparent;border:1.5px solid rgba(255,255,255,.35)}.wgdots i.k{transform:scale(.72)}
-.wgdots i.ch{background:#a07b66}
+.wgdots i.ch{background:#60524b}
 .wgf{background:#fff;border:1px solid var(--soft);border-radius:28px;padding:20px 22px;display:flex;flex-direction:column}
 .wgf .k{color:var(--mute)}
 .wgfun{display:grid;gap:8px;margin-top:14px}
@@ -154,13 +154,13 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wgr{display:grid;grid-template-columns:44px minmax(0,1.3fr) auto minmax(0,1.6fr) 26px;gap:12px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:18px;padding:10px 12px}
 .wgr.off{opacity:.6;background:var(--bg)}
 .wgr .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 18px "Playfair Display",serif;background:var(--bg)}
-.wgr.yes .av{background:#c9d4da}.wgr.no .av{background:#f3e6df}.wgr.chase .av{background:#efe2d7}
+.wgr.yes .av{background:#c9d4da}.wgr.no .av{background:#e3d9ce}.wgr.chase .av{background:#efebe6}
 .wgr .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.wgr .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
 .wgr .st{font-weight:700}.wgr .st.chase{color:var(--late)}.wgr .st.chk{color:var(--late)}.wgr .st.ok{color:#5f7a83}
 .wgseg{display:flex;border:1px solid var(--soft);border-radius:999px;overflow:hidden}
 .wgseg button{border:0;border-radius:0;min-height:32px;padding:0 11px;font:700 11px Aileron;background:#fff;color:var(--mute)}
 .wgseg button+button{border-left:1px solid var(--soft)}
-.wgseg button.on.yes{background:#7a8b93;color:#fff}.wgseg button.on.maybe{background:#e3d9ce;color:var(--plum)}.wgseg button.on.no{background:#e7c9b8;color:var(--plum)}
+.wgseg button.on.yes{background:#7a8b93;color:#fff}.wgseg button.on.maybe{background:#e3d9ce;color:var(--plum)}.wgseg button.on.no{background:#e3d9ce;color:var(--plum)}
 .wgr .ml{display:flex;flex-wrap:wrap;gap:6px}
 .wgr .ml label{display:flex;flex-direction:column;font:700 9.5px Aileron;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);gap:2px}
 .wgr .ml input{width:46px;border:1px solid var(--soft);border-radius:8px;padding:5px 6px;font:400 14px Aileron;background:var(--bg);color:var(--plum)}
@@ -170,7 +170,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wgm{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:16px}
 .wgm b{font:400 44px "Playfair Display",serif;line-height:1;display:block}.wgm span{font-size:12px;color:var(--mute)}
 .wgm .pl{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.wgm .pl i{width:14px;height:14px;border-radius:50%;border:3px double #b8b4b0}
-.wgchk{margin:12px 0 18px;padding:12px 16px;border-radius:16px;background:var(--mist);font-size:13px}.wgchk.bad{background:#f3e6df;color:var(--late)}
+.wgchk{margin:12px 0 18px;padding:12px 16px;border-radius:16px;background:var(--mist);font-size:13px}.wgchk.bad{background:#e3d9ce;color:var(--late)}
 .wggr{display:grid;gap:10px}
 .wgg{display:grid;grid-template-columns:160px minmax(0,1fr) 110px;gap:12px;align-items:center}
 .wgg b{font:400 16px "Playfair Display",serif}
@@ -199,7 +199,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
   <div class="adds" style="grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 90px 90px auto"><label class="lab">name<input id="a-n" maxlength="40"></label><label class="lab">group<select id="a-g"></select></label><label class="lab">adults<input id="a-a" inputmode="numeric" value="2"></label><label class="lab">children<input id="a-k" inputmode="numeric" value="0"></label><button class="solid" id="a-add">Add</button></div>
   <div class="chips" id="chips" style="margin:6px 0 12px"></div><div class="wgl" id="list"></div></div></div>
  <div class="wgv" id="v-meal"><div class="panel"><div class="sec"><h2>Meal <span class="sig">count</span></h2><span class="lab">from the guests who said yes</span></div><div id="meals"></div>
-  <div class="sec" style="margin-top:8px"><h2>By <span class="sig">group</span></h2><span class="lab"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#7a8b93"></i> coming <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e3d9ce;margin-left:8px"></i> waiting <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e7c9b8;margin-left:8px"></i> can't come</span></div><div class="wggr" id="groups"></div></div></div>
+  <div class="sec" style="margin-top:8px"><h2>By <span class="sig">group</span></h2><span class="lab"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#7a8b93"></i> coming <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e3d9ce;margin-left:8px"></i> waiting <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e3d9ce;margin-left:8px"></i> can't come</span></div><div class="wggr" id="groups"></div></div></div>
  <div class="wgv" id="v-gift"><div class="panel"><div class="sec"><h2>Gifts <span class="sig">and thank-yous</span></h2><span class="lab" id="fnote"></span></div>
   <div class="adds" style="grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 110px auto"><label class="lab">from<select id="f-f"></select></label><label class="lab">gift<input id="f-g" maxlength="40"></label><label class="lab">value<input id="f-v" inputmode="decimal"></label><button class="solid" id="f-add">Add</button></div>
   <div class="wggf" id="gifts"></div></div></div>
@@ -244,9 +244,9 @@ function render(){save();const G=S.guests,inv=G.filter(g=>g.i),invP=inv.reduce((
  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["inv","meal","gift"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
  const chase=S.rsvp&&todayISO()>S.rsvp;
  const fig=(c,k)=>`<svg class="pp ${k?"k":""}" viewBox="0 0 20 30" style="color:${c}"><use href="#wgp"/></svg>`,O=[];
- inv.forEach(g=>{if(g.r=="yes"){for(let j=0;j<(+g.ca||0);j++)O.push([0,"#e6e0d9",0]);for(let j=0;j<(+g.ck||0);j++)O.push([0,"#e6e0d9",1])}else{const o=g.r=="no"?[4,"rgba(255,255,255,.22)"]:g.r=="maybe"?[2,"#8a7c73"]:chase?[3,"#a07b66"]:[1,"#a2948b"];for(let j=0;j<(+g.a||0);j++)O.push([o[0],o[1],0]);for(let j=0;j<(+g.k||0);j++)O.push([o[0],o[1],1])}});
+ inv.forEach(g=>{if(g.r=="yes"){for(let j=0;j<(+g.ca||0);j++)O.push([0,"#e6e0d9",0]);for(let j=0;j<(+g.ck||0);j++)O.push([0,"#e6e0d9",1])}else{const o=g.r=="no"?[4,"rgba(255,255,255,.22)"]:g.r=="maybe"?[2,"#8a7c73"]:chase?[3,"#60524b"]:[1,"#a2948b"];for(let j=0;j<(+g.a||0);j++)O.push([o[0],o[1],0]);for(let j=0;j<(+g.k||0);j++)O.push([o[0],o[1],1])}});
  O.sort((a,b)=>a[0]-b[0]);const dots=`<svg width="0" height="0" style="position:absolute"><symbol id="wgp" viewBox="0 0 20 30"><circle cx="10" cy="7" r="6" fill="currentColor"/><path d="M1 30 v-7 a9 9 0 0 1 18 0 v7z" fill="currentColor"/></symbol></svg>`+O.map(o=>fig(o[1],o[2])).join("");
- $("crowd").innerHTML=`<div class="top"><div><span class="k">${esc(S.who||"your wedding")} · coming</span><div class="big num">${coming}<small>of ${invP} invited</small></div></div><div class="lg"><span><i style="background:#e6e0d9"></i>coming</span><span><i style="background:#a2948b"></i>waiting</span>${chase?'<span><i style="background:#a07b66"></i>to chase</span>':""}<span><i style="background:rgba(255,255,255,.22)"></i>can't come</span></div></div>
+ $("crowd").innerHTML=`<div class="top"><div><span class="k">${esc(S.who||"your wedding")} · coming</span><div class="big num">${coming}<small>of ${invP} invited</small></div></div><div class="lg"><span><i style="background:#e6e0d9"></i>coming</span><span><i style="background:#a2948b"></i>waiting</span>${chase?'<span><i style="background:#60524b"></i>to chase</span>':""}<span><i style="background:rgba(255,255,255,.22)"></i>can't come</span></div></div>
   <div class="wgdots" title="one dot per person, smaller dots are children">${dots}</div>`;
  const rows=[["invited",invP,"#e6e0d9"],["replied",inv.filter(g=>g.r&&g.r!="maybe").reduce((a,g)=>a+people(g),0),"#dde4e8"],["coming",coming,"#c9d4da"]],mx=Math.max(1,invP);
  $("funnel").innerHTML=`<span class="k">from invitation to yes</span><div class="wgfun">${rows.map(([l,v,c])=>`<div style="width:${Math.max(45,v/mx*100).toFixed(0)}%;background:${c}"><span>${l}</span><b class="num">${v}</b></div>`).join("")}</div>
@@ -264,7 +264,7 @@ function render(){save();const G=S.guests,inv=G.filter(g=>g.i),invP=inv.reduce((
  const mt=S.meals.map((m,j)=>yes.reduce((a,g)=>a+(+g.m[j]||0),0)),ms=mt.reduce((a,b)=>a+b,0);
  $("meals").innerHTML=`<div class="wgms">${S.meals.map((m,j)=>`<div class="wgm"><span>${esc(m)}</span><b class="num">${mt[j]}</b><div class="pl">${"<i></i>".repeat(Math.min(mt[j],60))}</div></div>`).join("")}</div><div class="wgchk ${ms==coming?"":"bad"}">${ms==coming?"✓ Meals match the "+coming+" guests coming.":"Meals ("+ms+") and guests coming ("+coming+") don't match yet: check the invitations marked check meals."}</div>`;
  $("groups").innerHTML=S.groups.map(gr=>{const L=inv.filter(g=>g.g==gr),p=L.reduce((a,g)=>a+people(g),0),c=L.filter(g=>g.r=="yes").reduce((a,g)=>a+(+g.ca||0)+(+g.ck||0),0),n=L.filter(g=>g.r=="no").reduce((a,g)=>a+people(g),0),w=Math.max(0,p-c-n),t=Math.max(1,p);
-  return `<div class="wgg"><b>${esc(gr)}</b><span class="sb"><i style="width:${c/t*100}%;background:#7a8b93"></i><i style="width:${w/t*100}%;background:#e3d9ce"></i><i style="width:${n/t*100}%;background:#e7c9b8"></i></span><span>${c} of ${p} coming</span></div>`}).join("");
+  return `<div class="wgg"><b>${esc(gr)}</b><span class="sb"><i style="width:${c/t*100}%;background:#7a8b93"></i><i style="width:${w/t*100}%;background:#e3d9ce"></i><i style="width:${n/t*100}%;background:#e3d9ce"></i></span><span>${c} of ${p} coming</span></div>`}).join("");
  const th=S.gifts.filter(f=>f.t).length;$("fnote").textContent=`${S.gifts.length} gifts · ${th} thanked`;
  $("gifts").innerHTML=S.gifts.map((f,k)=>{const late=!f.t&&f.d&&days(f.d)<-14;return `<div class="wgtc ${f.t?"ok":late?"late":""}"><b>${esc(f.g)}</b><small>from ${esc(f.f)}${f.d?" · arrived "+dd(f.d):""}</small><small class="${late?"neg":""}">${f.t?"thanked ✓":late?"thank-you overdue":"to thank"}</small>
   <div class="ac"><label><input type="checkbox" data-t="${k}" ${f.t?"checked":""} aria-label="thank-you sent"> thank-you sent</label><span><span class="num">${f.v?Math.round(f.v).toLocaleString("en-GB"):""}</span><button class="x" data-xf="${k}" aria-label="delete gift">×</button></span></div></div>`}).join("")||`<p class="lab">No gifts yet.</p>`}

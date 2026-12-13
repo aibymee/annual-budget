@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -172,7 +172,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wvnl{display:grid;gap:8px}
 .wvn{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:16px;padding:10px 14px}
 .wvn .d{text-align:center;line-height:1}.wvn .d b{display:block;font:400 24px "Playfair Display",serif}.wvn .d small{font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.wvn.late{border-color:#e7c9b8;background:#fbf3ee}.wvn.late .d b{color:var(--late)}
+.wvn.late{border-color:#e3d9ce;background:#f7f5f4}.wvn.late .d b{color:var(--late)}
 .wvn b.a{font:400 18px "Playfair Display",serif}
 @media (max-width:900px){.wvh{grid-template-columns:1fr}.wvgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.wvr{grid-template-columns:minmax(0,1fr) 90px 26px}.wvr .qb{grid-column:1/-1;grid-row:2}.wvr select{grid-column:1/-1}}
 </style>
@@ -229,7 +229,7 @@ function ribbon(N){const W=420,H=70,t0=todayISO(),end=S.date&&S.date>t0?S.date:(
  const x=d=>20+((days(d)-st)/span)*(W-40),mx=Math.max(1,...N.map(x=>x.n.a));
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="payments between today and the wedding"><line x1="20" x2="${W-20}" y1="38" y2="38" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
   <line x1="${x(t0)}" x2="${x(t0)}" y1="24" y2="52" stroke="#c9d4da" stroke-width="2"/><text x="${x(t0)}" y="18" text-anchor="middle" font-size="9" fill="#c9d4da" font-family="Aileron" letter-spacing="1">TODAY</text>
-  ${N.map(o=>`<circle cx="${x(o.n.d).toFixed(1)}" cy="38" r="${(4+Math.sqrt(o.n.a/mx)*9).toFixed(1)}" fill="${days(o.n.d)<0?"#a07b66":"#e6e0d9"}" fill-opacity=".85"><title>${esc(o.v.n)} ${o.n.w}: ${m(o.n.a)} · ${dd(o.n.d)}</title></circle>`).join("")}
+  ${N.map(o=>`<circle cx="${x(o.n.d).toFixed(1)}" cy="38" r="${(4+Math.sqrt(o.n.a/mx)*9).toFixed(1)}" fill="${days(o.n.d)<0?"#60524b":"#e6e0d9"}" fill-opacity=".85"><title>${esc(o.v.n)} ${o.n.w}: ${m(o.n.a)} · ${dd(o.n.d)}</title></circle>`).join("")}
   ${S.date?`<text x="${W-20}" y="62" text-anchor="end" font-size="14" fill="#c9d4da">♡</text>`:""}</svg>`}
 function render(){save();const V=S.vendors,B=V.map((v,i)=>({...v,_i:i})).filter(v=>v.s=="booked"),tot=B.reduce((a,v)=>a+(+v.t||0),0),pd=B.reduce((a,v)=>a+paid(v),0),N=B.map(v=>({v,n:nxt(v)})).filter(x=>x.n).sort((a,b)=>a.n.d<b.n.d?-1:1),late=N.filter(x=>days(x.n.d)<0).length;
  $("when").textContent=S.date?dd(S.date)+(days(S.date)>=0?" · "+days(S.date)+" days to go":""):"add your date in Settings";
@@ -240,7 +240,7 @@ function render(){save();const V=S.vendors,B=V.map((v,i)=>({...v,_i:i})).filter(
  const todo=S.cats.filter(c=>!V.some(v=>v.c==c&&v.s=="booked"));$("todo").textContent=`${S.cats.length-todo.length} of ${S.cats.length} booked`;
  $("money").innerHTML=`<span class="k">${esc(S.who||"your wedding")} · contracted</span><div class="big num">${m(tot)||S.cur+" 0"}</div><span class="sg">${B.length} vendors booked</span>
   <div class="pb"><i style="width:${tot?(pd/tot*100).toFixed(0):0}%"></i></div>
-  <div class="row3"><div><b class="num">${m(pd)||S.cur+" 0"}</b>paid</div><div><b class="num">${m(tot-pd)||S.cur+" 0"}</b>to pay</div><div><b class="num" style="${late?"color:#e7c9b8":""}">${late}</b>late</div><div><b class="num">${N.length?m(N[0].n.a):"–"}</b>${N.length?"next · "+dd(N[0].n.d):"nothing next"}</div></div>${N.length?ribbon(N):""}`;
+  <div class="row3"><div><b class="num">${m(pd)||S.cur+" 0"}</b>paid</div><div><b class="num">${m(tot-pd)||S.cur+" 0"}</b>to pay</div><div><b class="num" style="${late?"color:#e3d9ce":""}">${late}</b>late</div><div><b class="num">${N.length?m(N[0].n.a):"–"}</b>${N.length?"next · "+dd(N[0].n.d):"nothing next"}</div></div>${N.length?ribbon(N):""}`;
  $("a-c").innerHTML=S.cats.map(c=>`<option>${esc(c)}</option>`).join("");
  $("chips").innerHTML=["all","to decide","booked","declined"].map(c=>`<button class="${FIL==c?"on":""}" data-f="${c}">${c}</button>`).join("");
  const pass=v=>FIL=="all"||(FIL=="booked"&&v.s=="booked")||(FIL=="declined"&&v.s=="declined")||(FIL=="to decide"&&!["booked","declined"].includes(v.s));

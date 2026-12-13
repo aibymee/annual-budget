@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -147,7 +147,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .door.past{background:var(--mist);border-color:var(--mist);color:#7a8b93}
 .door.today{background:var(--plum);border-color:var(--plum);color:#fff}.door.today small{color:#d8cfc8}
 .door.big{grid-column:span 2;grid-row:span 1;aspect-ratio:auto;background:#f3ece6;border-color:#e3d9ce}
-.door.mark:after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#a07b66}
+.door.mark:after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#60524b}
 .gauge{display:grid;place-items:center;margin-top:6px}
 .gauge svg{width:100%;max-width:240px;height:auto}
 .gl{display:grid;gap:6px;font-size:12.5px;margin-top:4px}
@@ -173,7 +173,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .menu-card:before{content:"";position:absolute;inset:8px;border:1px solid #e3d9ce;border-radius:2px;pointer-events:none}
 .menu-card h3{font:400 30px "Mrs Saint Delafield",cursive;color:#8e9ba2;margin:0}
 .menu-card .ml3{font:700 10px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:2px 0 14px}
-.menu-card .co{font:700 9.5px Aileron;letter-spacing:.18em;text-transform:uppercase;color:#a07b66;margin-top:12px}
+.menu-card .co{font:700 9.5px Aileron;letter-spacing:.18em;text-transform:uppercase;color:#60524b;margin-top:12px}
 .menu-card .dsh{font:400 17px "Playfair Display",serif;margin:2px 0 0;position:relative}
 .menu-card .dsh small{display:block;font:italic 400 12px "Playfair Display",serif;color:var(--mute)}
 .menu-card .dsh .xx{position:absolute;right:-6px;top:0;border:0;min-height:20px;padding:0 4px;color:var(--line)}
@@ -182,14 +182,14 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .ev{position:relative;background:#fff;border:1px solid var(--soft);border-radius:10px;padding:46px 14px 12px;overflow:hidden;min-height:132px}
 .ev:before{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(to bottom right,transparent 49.5%,#e3d9ce 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#e3d9ce 50%,transparent 51%) right/50% 100% no-repeat}
 .ev.sent:before{background:linear-gradient(to bottom right,transparent 49.5%,#7a8b93 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#7a8b93 50%,transparent 51%) right/50% 100% no-repeat}
-.ev .stamp{position:absolute;top:8px;right:10px;width:34px;height:40px;border:1.5px dashed #c9b9aa;border-radius:4px;display:grid;place-items:center;font:700 9px Aileron;color:#a07b66;background:#fff;text-transform:uppercase}
+.ev .stamp{position:absolute;top:8px;right:10px;width:34px;height:40px;border:1.5px dashed #c9b9aa;border-radius:4px;display:grid;place-items:center;font:700 9px Aileron;color:#60524b;background:#fff;text-transform:uppercase}
 .ev.sent .stamp{border-color:#7a8b93;color:#fff;background:#7a8b93}
 .ev b{display:block;font:400 17px "Playfair Display",serif}
 .ev small{font-size:11.5px;color:var(--mute)}
 .ev .bt{display:flex;gap:6px;margin-top:10px}
 .ev .bt button{min-height:28px;padding:0 10px;font-size:11.5px}
 .ev .bt button.on{background:var(--plum);color:#fff}
-.ev.back{border-color:#e7c9b8}
+.ev.back{border-color:#e3d9ce}
 .ev .xx{position:absolute;bottom:8px;right:8px;border:0;min-height:22px;padding:0 4px;color:var(--line)}
 .stack{display:grid;gap:14px}
 .ab{padding:10px 0;border-bottom:1px solid #f0ece8}

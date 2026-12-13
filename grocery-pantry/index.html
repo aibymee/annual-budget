@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -153,8 +153,8 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .ruler .pin{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
 .ruler .pin span{background:var(--mist);color:var(--plum);border-radius:99px;padding:3px 9px;font-size:11.5px;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.05)}
 .ruler .pin i{width:1px;background:#a9b6bd;display:block}
-.ruler .pin.ex span{background:#f3e6df;color:#a07b66;font-weight:700}
-.ruler .pin.ex i{background:#a07b66}
+.ruler .pin.ex span{background:#e3d9ce;color:#60524b;font-weight:700}
+.ruler .pin.ex i{background:#60524b}
 .ruler .zone{position:absolute;bottom:32px;height:130px;background:repeating-linear-gradient(135deg,#f6f1ec 0 6px,#fff 6px 12px);border-radius:8px}
 .ruler .nowl{position:absolute;bottom:30px;top:0;width:0;border-left:2px dashed var(--plum)}
 .rl .ok{font-size:13px;color:var(--mute)}
@@ -189,11 +189,11 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .zr .nm{font:400 16px "Playfair Display",serif;display:flex;align-items:center;gap:6px;min-width:0}
 .zr .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zr .st{display:inline-block;font:700 9.5px Aileron;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:2px 7px}
-.st.buy{background:#f3e6df;color:#a07b66}.st.soon{background:var(--mist);color:var(--plum)}.st.exp{background:#a07b66;color:#fff}
+.st.buy{background:#e3d9ce;color:#60524b}.st.soon{background:var(--mist);color:var(--plum)}.st.exp{background:#60524b;color:#fff}
 .gauge{display:flex;gap:3px;align-items:center;grid-column:1/2}
 .gauge u{width:14px;height:10px;border-radius:3px;background:#e6e0d9;display:block}
 .gauge u.on{background:#7a8b93}
-.gauge u.lo{background:#a07b66}
+.gauge u.lo{background:#60524b}
 .gauge em{width:2px;height:16px;background:var(--plum);border-radius:2px;margin:0 1px}
 .zr .lab2{font-size:11.5px;color:var(--mute);grid-column:1/2}
 .step{display:flex;align-items:center;gap:4px;grid-row:1/4;grid-column:2}
@@ -215,7 +215,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .track:before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:#e6e0d9;border-radius:2px}
 .track .dot{position:absolute;top:6px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11px Aileron;color:#fff;background:#b8b4b0;border:2px solid #fff;box-shadow:0 0 0 1px #e6e0d9}
 .track .dot.lo{background:#60524b;z-index:2}
-.track .dot.hi{background:#a07b66}
+.track .dot.hi{background:#60524b}
 .track .dot small{position:absolute;top:30px;font:400 10px Aileron;color:var(--mute);white-space:nowrap}
 .lad .bs{text-align:right;font-size:12px;color:var(--mute)}
 .lad .bs b{display:block;font:400 17px "Playfair Display",serif;color:var(--plum)}
@@ -267,7 +267,7 @@ const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<
 const C=o=>JSON.parse(JSON.stringify(o));
 const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
 const dplus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return iso(d)};
-const ACOL=["#7a8b93","#a07b66","#60524b","#8e9ba2","#b8a99c","#a9b6bd","#8f8a85","#7f6f66","#9aa7ad","#c0b2a6"];
+const ACOL=["#7a8b93","#60524b","#60524b","#8e9ba2","#b8a99c","#a9b6bd","#8f8a85","#7f6f66","#9aa7ad","#c0b2a6"];
 const RAWI=[["Milk","dairy","fridge",1,2,4,"carton",1.29,3,[1.49,1.29,1.09,null]],["Eggs","dairy","fridge",4,6,12,"eggs",0.32,9,[0.33,0.30,0.25,0.35]],["Butter","dairy","fridge",1,1,2,"pack",2.4,20,null],["Parmesan","dairy","fridge",1,1,1,"piece",4.9,25,[5.9,4.9,4.5,5.2]],["Yoghurt","dairy","fridge",2,4,8,"pot",0.65,2,[0.73,0.65,0.5,null]],["Mozzarella","dairy","fridge",0,1,2,"ball",1.1,null,null],
 ["Bread","bakery","cupboard",0,1,1,"loaf",2.2,null,[2.5,2.2,1.6,2.8]],["Apples","fruit and veg","fruit bowl",3,4,8,"pcs",0.45,6,[0.56,0.44,0.38,0.34]],["Bananas","fruit and veg","fruit bowl",2,3,6,"pcs",0.3,2,null],["Tomatoes","fruit and veg","fridge",6,4,8,"pcs",0.4,4,[0.48,0.4,0.33,0.3]],["Onions","fruit and veg","cupboard",5,2,6,"pcs",0.25,30,null],["Salad","fruit and veg","fridge",0,1,2,"bag",1.5,-1,null],
 ["Pasta","pasta and rice","cupboard",2,2,5,"pack",1.1,300,[1.4,1.1,0.79,null]],["Rice","pasta and rice","cupboard",1,1,2,"pack",1.9,280,null],["Passata","tins and jars","cupboard",1,2,4,"jar",0.95,200,null],["Olive oil","tins and jars","cupboard",1,1,2,"bottle",7.5,240,[8.9,7.5,6.9,8]],["Coffee","breakfast","cupboard",1,1,3,"pack",3.9,120,[4.5,3.9,3.4,null]],

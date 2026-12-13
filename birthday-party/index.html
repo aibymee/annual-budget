@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -259,9 +259,9 @@ const due=t=>{const w=WH.find(x=>x[0]==t.when);return S.date&&w?addD(S.date,-w[1
 const tst=t=>{if(t.ok)return["done ✓","okc"];const d=due(t);if(!d)return["to do",""];const k=days(d);return k<0?["late","late"]:k<=7?["this week","mistb"]:[dd(d),""]};
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="countdown done"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">READY</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
 
-const BC=["#c9d4da","#e3d9ce","#a9b6bd","#b8a99c","#dde4e8","#a07b66","#8e9ba2","#efe2d7"];
+const BC=["#c9d4da","#e3d9ce","#a9b6bd","#b8a99c","#dde4e8","#60524b","#8e9ba2","#efebe6"];
 function cakeSvg(n,lit){n=Math.max(1,Math.min(20,n||1));const W=320,cw=Math.min(22,240/n),x0=W/2-(n*cw)/2;
- const c=Array.from({length:n},(_,i)=>{const x=x0+i*cw+cw/2,on=i<lit;return `<rect x="${x-3}" y="62" width="6" height="34" rx="2" fill="${i%2?"#e3d9ce":"#c9d4da"}"/>${on?`<path d="M${x} 44 q6 9 0 16 q-6 -7 0 -16z" fill="#e7c9b8"/><circle cx="${x}" cy="56" r="2.5" fill="#fff"/>`:`<line x1="${x}" y1="56" x2="${x}" y2="62" stroke="#8f8a85" stroke-width="1.5"/>`}`}).join("");
+ const c=Array.from({length:n},(_,i)=>{const x=x0+i*cw+cw/2,on=i<lit;return `<rect x="${x-3}" y="62" width="6" height="34" rx="2" fill="${i%2?"#e3d9ce":"#c9d4da"}"/>${on?`<path d="M${x} 44 q6 9 0 16 q-6 -7 0 -16z" fill="#e3d9ce"/><circle cx="${x}" cy="56" r="2.5" fill="#fff"/>`:`<line x1="${x}" y1="56" x2="${x}" y2="62" stroke="#8f8a85" stroke-width="1.5"/>`}`}).join("");
  return `<svg viewBox="0 0 ${W} 200" role="img" aria-label="a cake with a candle for every year, lit as the countdown is done">${c}
   <rect x="70" y="96" width="180" height="40" rx="10" fill="#e6e0d9"/><path d="M70 110 q15 12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#fff" stroke-width="5"/>
   <rect x="50" y="134" width="220" height="48" rx="12" fill="#c9d4da"/><path d="M50 150 q18 12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" fill="none" stroke="#dde4e8" stroke-width="5"/>
@@ -271,7 +271,7 @@ function balloons(G){const P=G.filter(g=>g.r!="no").sort((a,b)=>(a.r=="yes"?0:1)
  let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
  const out=P.map((g,i)=>{const r=Math.floor(i/cols),c=i%cols,x=30+sx*(c+0.5)+(rnd()-.5)*sx*.4,y=30+r*sy+(rnd()-.5)*10,big=g.t=="child",rr=big?17:13,col=g.r=="yes"?BC[i%BC.length]:"#efeae6";
   return `<g><path d="M${x.toFixed(1)} ${(y+rr*1.15).toFixed(1)} Q ${(x+(rnd()-.5)*30).toFixed(1)} ${((y+H-20)/2).toFixed(1)} ${(W/2+(rnd()-.5)*40).toFixed(1)} ${H-14}" fill="none" stroke="#d8d2cc" stroke-width="1"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rr}" ry="${(rr*1.18).toFixed(1)}" fill="${col}" ${g.r=="yes"?"":'stroke="#c9c2bb" stroke-dasharray="3 3"'}/><path d="M${(x-3).toFixed(1)} ${(y+rr*1.18+4).toFixed(1)} l3 -4 l3 4z" fill="${col}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="${big?10:9}" font-family="Aileron" fill="#60524b">${esc((g.n||"?").slice(0,big?6:5))}</text></g>`}).join("");
- return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="a balloon for every guest">${out}<rect x="${W/2-14}" y="${H-16}" width="28" height="10" rx="4" fill="#a07b66"/></svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="a balloon for every guest">${out}<rect x="${W/2-14}" y="${H-16}" width="28" height="10" rx="4" fill="#60524b"/></svg>`}
 function render(){save();const G=S.g,yes=G.filter(g=>g.r=="yes"),coming=yes.length,kids=yes.filter(g=>g.t=="child").length,list=S.i.reduce((a,i)=>a+tot(i),0),left=S.i.filter(i=>!i.ok).reduce((a,i)=>a+tot(i),0),done=S.t.filter(t=>t.ok).length;
  $("when").textContent=[S.date?dd(S.date)+(S.time?" · "+S.time:""):"",S.place].filter(Boolean).join(" · ")||"add the date in Settings";
  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["guests","menu","shop","plan"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));

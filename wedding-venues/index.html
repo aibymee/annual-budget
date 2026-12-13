@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -156,7 +156,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wncard .est{display:flex;justify-content:space-between;align-items:baseline}.wncard .est b{font:400 24px "Playfair Display",serif}.wncard .est span{font-size:11.5px;font-weight:700}.wncard .est .ok{color:#5f7a83}.wncard .est .late{color:var(--late)}
 .wncard .vf{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .wncard .vf input,.wncard .vf select{border:1px solid var(--soft);border-radius:9px;padding:6px 8px;font:400 13px Aileron;background:var(--bg);color:var(--plum);min-width:0;text-align:right}
-.wncard .vf select.ok{background:var(--mist)}.wncard .vf select.late{background:#f3e6df}
+.wncard .vf select.ok{background:var(--mist)}.wncard .vf select.late{background:#e3d9ce}
 .wncard .ft{display:flex;flex-wrap:wrap;gap:5px}
 .wncard .ft label{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--soft);color:var(--mute);cursor:pointer}
 .wncard .ft label.on{background:var(--mist);border-color:var(--mist);color:var(--plum)}
@@ -165,7 +165,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .wnmk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:12px}
 .wnmk .st{display:flex;gap:2px}
 .wnmk .st button{border:0;background:none;min-height:22px;width:20px;padding:0;font-size:15px;color:#d8d2cc;line-height:1}
-.wnmk .st button.on{color:#a07b66}
+.wnmk .st button.on{color:#60524b}
 .wncard textarea{border:1px solid var(--soft);border-radius:10px;padding:7px 9px;font:400 12.5px Aileron;background:var(--bg);color:var(--plum);min-height:58px;resize:vertical}
 .wnpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;max-width:760px;margin:10px auto 20px}
 .wnpod div{border-radius:22px 22px 8px 8px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
@@ -227,13 +227,13 @@ function score(v){let a=0,w=0;S.crit.forEach((c,i)=>{const s=+(v.sc||[])[i];if(s
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of venues that fit your guests"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">FIT</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
 
 let VIEW="cards",HIDE={};
-const VC=["#7a8b93","#a07b66","#8e9ba2","#b8a99c","#60524b","#c9d4da","#e3d9ce","#a9b6bd"];
+const VC=["#7a8b93","#60524b","#8e9ba2","#b8a99c","#60524b","#c9d4da","#e3d9ce","#a9b6bd"];
 function scatter(V,E,SC){const W=520,H=330,P=[18,16,34,48],pts=V.map((v,i)=>({i,e:E[i],s:SC[i]})).filter(p=>p.s!=null&&p.e);if(!pts.length)return `<p class="lab" style="color:#e6e0d9;padding:30px 0">Give your marks and prices to see the chart.</p>`;
  const xs=pts.map(p=>p.e),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo||hi)*0.15,x0=lo-pad,x1=hi+pad,x=v=>P[3]+(v-x0)/(x1-x0)*(W-P[1]-P[3]),smin=Math.max(1,Math.floor((Math.min(...pts.map(p=>p.s))-0.6)*2)/2),y=s=>H-P[2]-((s-smin)/(5-smin))*(H-P[0]-P[2]);const ys=[];for(let q=smin;q<=5.001;q+=(5-smin)>2?1:0.5)ys.push(q);const mxv=(lo+hi)/2,myv=pts.reduce((a,p)=>a+p.s,0)/pts.length;
  const mx=Math.max(1,...V.map(v=>+v.seat||0)),G=+S.guests||0;
  const grid=ys.map(s=>`<line x1="${P[3]}" x2="${W-P[1]}" y1="${y(s)}" y2="${y(s)}" stroke="rgba(255,255,255,.1)"/><text x="${P[3]-8}" y="${y(s)+4}" text-anchor="end" font-size="10" fill="#c9d4da">${s%1?s.toFixed(1):s}</text>`).join("");
  const sweet=`<rect x="${P[3]}" y="${P[0]}" width="${(x(mxv)-P[3]).toFixed(1)}" height="${(y(myv)-P[0]).toFixed(1)}" fill="rgba(201,212,218,.08)" rx="10"/><text x="${P[3]+10}" y="${P[0]+18}" font-size="10" fill="#c9d4da" font-family="Aileron" letter-spacing="1.5">LESS SPENT · HIGHER MARKS</text>`;
- const dots=pts.map(p=>{const v=V[p.i],r=8+Math.sqrt((+v.seat||0)/mx)*14,fits=v.seat&&+v.seat>=G;return `<g><circle cx="${x(p.e).toFixed(1)}" cy="${y(p.s).toFixed(1)}" r="${r.toFixed(1)}" fill="${VC[p.i%VC.length]=="#60524b"?"#e6e0d9":VC[p.i%VC.length]}" fill-opacity=".9" stroke="${fits?"#fff":"#e7c9b8"}" stroke-width="${fits?1.5:2.5}" ${fits?"":'stroke-dasharray="3 3"'}><title>${esc(v.n)}: ${m(p.e)} · ${p.s.toFixed(1)}</title></circle><text x="${(x(p.e)+r+90>W?x(p.e)-r-6:x(p.e)+r+6).toFixed(1)}" y="${(y(p.s)+4).toFixed(1)}" text-anchor="${x(p.e)+r+90>W?"end":"start"}" font-size="11" font-family="Playfair Display,serif" fill="#fff">${esc(v.n)}</text></g>`}).join("");
+ const dots=pts.map(p=>{const v=V[p.i],r=8+Math.sqrt((+v.seat||0)/mx)*14,fits=v.seat&&+v.seat>=G;return `<g><circle cx="${x(p.e).toFixed(1)}" cy="${y(p.s).toFixed(1)}" r="${r.toFixed(1)}" fill="${VC[p.i%VC.length]=="#60524b"?"#e6e0d9":VC[p.i%VC.length]}" fill-opacity=".9" stroke="${fits?"#fff":"#e3d9ce"}" stroke-width="${fits?1.5:2.5}" ${fits?"":'stroke-dasharray="3 3"'}><title>${esc(v.n)}: ${m(p.e)} · ${p.s.toFixed(1)}</title></circle><text x="${(x(p.e)+r+90>W?x(p.e)-r-6:x(p.e)+r+6).toFixed(1)}" y="${(y(p.s)+4).toFixed(1)}" text-anchor="${x(p.e)+r+90>W?"end":"start"}" font-size="11" font-family="Playfair Display,serif" fill="#fff">${esc(v.n)}</text></g>`}).join("");
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="estimate against your score">${sweet}${grid}${dots}<text x="${P[3]}" y="${H-10}" font-size="10" fill="#c9d4da">${m(x0>0?x0:0)}</text><text x="${W-P[1]}" y="${H-10}" text-anchor="end" font-size="10" fill="#c9d4da">${m(x1)} · estimate →</text></svg>`}
 function radar(V){const C=S.crit,n=C.length;if(n<3)return `<p class="lab">Add at least three things that matter to see the web.</p>`;const W=360,cx=W/2,cy=W/2,R=128,ang=j=>-Math.PI/2+j*2*Math.PI/n,pt=(j,s)=>[cx+R*s/5*Math.cos(ang(j)),cy+R*s/5*Math.sin(ang(j))];
  const rings=[1,2,3,4,5].map(s=>`<polygon points="${C.map((c,j)=>pt(j,s).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#efeae6"/>`).join("");

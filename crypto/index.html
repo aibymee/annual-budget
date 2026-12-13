@@ -9,7 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
 .cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
 .it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
 .it .pay{min-height:26px;padding:0 10px;font-size:11px}
 .nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
@@ -179,7 +179,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .cxbars{display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:8px}
 .cxbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:var(--mute)}
 .cxbars span{width:100%;border-radius:8px 8px 3px 3px;background:#c9d4da;position:relative}
-.cxbars span.dn{background:#e7c9b8}
+.cxbars span.dn{background:#e3d9ce}
 @media (max-width:860px){.cxh{grid-template-columns:1fr}.cxtl:before{left:17px}.cxe{grid-template-columns:34px 1fr}.cxe .when{grid-column:2;text-align:left!important;padding:6px 0 0}.cxe .dot{grid-column:1;grid-row:2}.cxe .cd{grid-column:2}}
 </style>
 </head>
@@ -226,7 +226,7 @@ const qf=v=>(+(+v).toFixed(8)).toLocaleString("en-GB",{maximumFractionDigits:8})
 const pct=v=>(v>0?"+":"")+(v*100).toFixed(1)+"%";
 const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const dd=s=>{const p=(s||"").split("-");return p.length<3?"":(+p[2])+" "+MS[+p[1]-1]+" "+p[0].slice(2)};
-const COL=["#c9d4da","#7a8b93","#e3d9ce","#a07b66","#b8b4b0","#a9b6bd","#e6e0d9","#8e9ba2"];
+const COL=["#c9d4da","#7a8b93","#e3d9ce","#60524b","#b8b4b0","#a9b6bd","#e6e0d9","#8e9ba2"];
 const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 function demo(){return {v:1,who:"Alex",cur:"€",sample:true,coins:RAW.c.map(c=>({n:c[0],t:c[1],p:c[2],u:"2026-12-12"})),trades:RAW.t.map(t=>({d:t[0],c:t[1],y:t[2],q:t[3],p:t[4],f:t[5]})),log:RAW.l.map(l=>({d:l[0],v:l[1],i:l[2]}))}}
 function blank(){return {v:1,who:"",cur:"€",coins:[],trades:[],log:[]}}
@@ -248,7 +248,7 @@ function area(){const L=S.log.filter(l=>l.d).sort((a,b)=>a.d.localeCompare(b.d))
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="value and invested over time"><defs><linearGradient id="cxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d4da" stop-opacity=".55"/><stop offset="1" stop-color="#c9d4da" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#cxg)" points="0,${H} ${pv} ${W},${H}"/><polyline fill="none" stroke="#b8b4b0" stroke-width="2" stroke-dasharray="6 5" points="${pi}" vector-effect="non-scaling-stroke"/><polyline fill="none" stroke="#e6e0d9" stroke-width="2.5" points="${pv}" vector-effect="non-scaling-stroke"/></svg>`}
 function tmap(C,val){const A=C.filter(c=>c.val>0).sort((a,b)=>b.val-a.val);if(!A.length)return `<p class="lab">Type prices to see the split.</p>`;
  let acc=0,L=[],R=[];A.forEach(c=>{(acc<val*0.5?L:R).push(c);acc+=c.val});if(!R.length&&L.length>1)R.push(L.pop());
- const col=(arr)=>{const t=arr.reduce((a,c)=>a+c.val,0);return `<div style="display:grid;gap:6px;grid-template-rows:${arr.map(c=>Math.max(.35,c.val/t).toFixed(3)+"fr").join(" ")}">${arr.map(c=>{const k=A.indexOf(c),bg=COL[k%COL.length],dk=["#7a8b93","#a07b66","#8e9ba2"].includes(bg);return `<div class="cxb ${dk?"dk":""}" style="background:${bg}"><b>${esc(c.t||c.n)}</b><small>${Math.round(c.val/val*100)}% · ${money(c.val)}</small></div>`}).join("")}</div>`};
+ const col=(arr)=>{const t=arr.reduce((a,c)=>a+c.val,0);return `<div style="display:grid;gap:6px;grid-template-rows:${arr.map(c=>Math.max(.35,c.val/t).toFixed(3)+"fr").join(" ")}">${arr.map(c=>{const k=A.indexOf(c),bg=COL[k%COL.length],dk=["#7a8b93","#60524b","#8e9ba2"].includes(bg);return `<div class="cxb ${dk?"dk":""}" style="background:${bg}"><b>${esc(c.t||c.n)}</b><small>${Math.round(c.val/val*100)}% · ${money(c.val)}</small></div>`}).join("")}</div>`};
  const lt=L.reduce((a,c)=>a+c.val,0);return `<div style="display:grid;gap:6px;height:100%;grid-template-columns:${(lt/val).toFixed(3)}fr ${R.length?(1-lt/val).toFixed(3)+"fr":""}">${col(L)}${R.length?col(R):""}</div>`}
 function render(){save();const R=calc(),{C}=R;
  const last=S.coins.map(c=>c.u).filter(Boolean).sort().pop();$("upd").textContent=last?"prices updated "+dd(last):"type your prices below";
