@@ -82,41 +82,111 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 @media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
 </style>
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chips button{min-height:34px;border-radius:99px;padding:0 14px;font-size:13px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
-.per{background:#fff;border:1px solid var(--soft);border-radius:20px;margin-bottom:12px;overflow:hidden}
-.per>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 18px}
-.per>summary::-webkit-details-marker{display:none}
-.per h3{font-size:22px}.per .when{font-size:12px;color:var(--mute)}.per .cnt{font-size:13px;color:var(--mute);text-align:right}
-.per .pbar{grid-column:1/-1;height:5px;border-radius:99px;background:var(--soft);overflow:hidden}.per .pbar i{display:block;height:100%;background:var(--deep)}
-.per.now{border-color:var(--deep);box-shadow:0 0 0 2px var(--mist)}
-.per.now h3::after{content:"you are here";font:700 10px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-left:10px;vertical-align:middle}
-.tk{display:grid;grid-template-columns:30px minmax(0,1fr) auto 28px;gap:10px;align-items:center;padding:9px 18px;border-top:1px solid #f0ece8;font-size:14px}
-.tk input[type=checkbox]{width:20px;height:20px;accent-color:#788991}
-.tk.done .t{color:var(--mute);text-decoration:line-through}
-.tk .who{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft)}
-.tk .late{color:var(--late);font-weight:700;font-size:12px}
-.tk .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
-.nx{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.addt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:14px}
-.addt input,.addt select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
-.side{position:sticky;top:12px}
-@media(max-width:900px){.addt{grid-template-columns:1fr 1fr}.addt button{grid-column:1/-1}.side{position:static}}
-</style></head>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.wcj{background:var(--plum);color:#fff;border-radius:30px;padding:20px 22px 12px;margin-bottom:12px;position:relative;overflow:hidden}
+.wcj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.wcj .k{color:#e6e0d9;font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase}
+.wcj .cd{font:400 clamp(44px,6vw,64px)/1 "Playfair Display",serif;margin-top:6px}.wcj .cd span{font:400 28px "Mrs Saint Delafield",cursive;color:#c9d4da;margin-left:8px}
+.wcj .st{display:flex;gap:20px;font-size:12px;color:#e6e0d9}.wcj .st b{display:block;font:400 26px "Playfair Display",serif;color:#fff}
+.wcj svg{width:100%;height:auto;display:block;margin-top:6px}
+.wcv{display:none}.wcv.on{display:block}
+.wcnow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.wcfoc{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:18px}
+.wcfoc h3{font:400 30px "Playfair Display",serif;line-height:1}.wcfoc .sub{font-size:12px;color:var(--mute)}
+.wctg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.wcc{display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;background:var(--bg);border:1px solid var(--soft);border-radius:18px;padding:12px 14px;min-height:96px;color:var(--plum);width:100%}
+.wcc b{font:400 16px "Playfair Display",serif;line-height:1.2}
+.wcc .ft{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute)}
+.wcc .ck{width:26px;height:26px;border-radius:50%;border:1.5px solid #b8b4b0;display:grid;place-items:center;color:#fff;font-size:13px}
+.wcc.ok{background:var(--mist);border-color:var(--mist)}.wcc.ok b{text-decoration:line-through;color:var(--mute)}.wcc.ok .ck{background:#7a8b93;border-color:#7a8b93}
+.wcc.late{border-color:#e7c9b8;background:#fbf3ee}
+.wcup{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:16px}
+.wcup h4,.wcp h4{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.wcu{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f1ede9}
+.wcu .d{text-align:center;line-height:1}.wcu .d b{display:block;font:400 22px "Playfair Display",serif}.wcu .d small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.wcu .d.late b{color:var(--late)}
+.wcu span{font-size:13px}.wcu span small{display:block;color:var(--mute);font-size:11px}
+.wcks{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.wck{flex:0 0 250px;scroll-snap-align:start;background:var(--bg);border-radius:22px;padding:12px}
+.wck.now{background:var(--mist)}
+.wck h5{font:400 19px "Playfair Display",serif;display:flex;justify-content:space-between;align-items:baseline}.wck h5 small{font:400 11px Aileron;color:var(--mute)}
+.wck .w{font-size:11px;color:var(--mute);margin-bottom:8px}
+.wck .pb{height:5px;border-radius:9px;background:#fff;overflow:hidden;margin-bottom:10px}.wck .pb i{display:block;height:100%;background:#7a8b93}
+.wcr{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;gap:8px;align-items:start;background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:12.5px}
+.wcr input{width:18px;height:18px;margin:1px 0 0;accent-color:#7a8b93}
+.wcr.done span{text-decoration:line-through;color:var(--mute)}
+.wcr small{display:block;color:var(--mute);font-size:10.5px}.wcr .lt{color:var(--late);font-weight:700}
+.wcr .x{border:0;min-height:20px;width:20px;padding:0;color:var(--mute);font-size:12px}
+.wcps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.wcp{background:#fff;border:1px solid var(--soft);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.wcp .hd{display:flex;align-items:center;gap:12px}
+.wcp .hd svg{flex:none}
+.wcp .hd b{font:400 22px "Playfair Display",serif;display:block;line-height:1}.wcp .hd small{font-size:11.5px;color:var(--mute)}
+.wcp .tg{display:flex;flex-wrap:wrap;gap:6px}
+.wcp .tg span{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--bg)}.wcp .tg span.l{background:#f3e6df;color:var(--late)}
+.wcrd{overflow-x:auto}
+@media (max-width:860px){.wcnow{grid-template-columns:1fr}.wcrd svg{min-width:780px}}
+</style>
+</head>
 <body>
 <div class="wrap">
  <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/wedding-checklist/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
  <div class="head"><h1>Wedding <span class="sig">checklist</span></h1><span class="lab" id="when"></span></div>
- <section class="hero" id="hero"></section>
- <section class="cols">
-  <div>
-   <div class="panel"><div class="sec"><h2>Add a <span class="sig">task</span></h2></div>
-    <div class="addt"><label class="lab">period<select id="a-p"></select></label><label class="lab">task<input id="a-t" maxlength="60"></label><label class="lab">who<select id="a-w"></select></label><button class="solid" id="a-add">Add</button></div>
-    <div class="chips" id="chips"></div></div>
-   <div id="timeline"></div>
-  </div>
-  <div class="side"><div class="panel"><div class="sec"><h2>Next <span class="sig">up</span></h2><span class="lab" id="nnote"></span></div><div id="next"></div></div>
-   <div class="panel"><div class="sec"><h2>By <span class="sig">person</span></h2></div><div id="people"></div></div></div>
- </section>
+ <section class="wcj" id="road"></section>
+ <div class="seg" id="seg"><button data-v="now" class="on">Right now</button><button data-v="all">All tasks</button><button data-v="ppl">People</button></div>
+ <div class="wcv on" id="v-now"><div class="wcnow"><div class="wcfoc" id="focus"></div><div class="wcup" id="next"></div></div></div>
+ <div class="wcv" id="v-all"><div class="panel"><div class="sec"><h2>Every <span class="sig">task</span></h2><span class="chips" id="chips"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) auto"><label class="lab">period<select id="a-p"></select></label><label class="lab">task<input id="a-t" maxlength="60"></label><label class="lab">who<select id="a-w"></select></label><button class="solid" id="a-add">Add</button></div>
+  <div class="wcks" id="timeline"></div><p class="foot">Scroll sideways through the periods. Your current period is in blue.</p></div></div>
+ <div class="wcv" id="v-ppl"><div class="panel"><div class="sec"><h2>By <span class="sig">person</span></h2><span class="lab" id="nnote"></span></div><div class="wcps" id="people"></div></div></div>
 </div>
 <footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
 <div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
@@ -149,22 +219,43 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const due=t=>{const p=PER.find(x=>x.n==t.p);return S.date&&p?addDays(S.date,-p.d):""};
 function nowPer(){if(!S.date)return null;let cur=null;PER.forEach(p=>{if(addDays(S.date,-p.d)<=todayISO())cur=p.n});return cur}
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of tasks done"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">DONE</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+
+let VIEW="now";
+function road(T,np){const n=PER.length,W=920,H=190,pts=PER.map((p,j)=>{const x=60+j*(W-120)/(n-1),y=95+Math.sin(j*0.9)*42;return [x,y]});
+ let d=`M${pts[0][0]} ${pts[0][1]}`;for(let j=1;j<n;j++){const [x0,y0]=pts[j-1],[x1,y1]=pts[j],cx=(x0+x1)/2;d+=` C${cx} ${y0} ${cx} ${y1} ${x1} ${y1}`}
+ const ni=PER.findIndex(p=>p.n==np);
+ const st=PER.map((p,j)=>{const L=T.filter(t=>t.p==p.n),dn=L.filter(t=>t.ok).length,f=L.length?dn/L.length:0,[x,y]=pts[j],r=14,C=2*Math.PI*r,late=L.some(t=>!t.ok&&due(t)&&due(t)<todayISO()),below=j%2==0;
+  return `<g><circle cx="${x}" cy="${y}" r="${r+5}" fill="#60524b"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${late?"#e7c9b8":"#c9d4da"}" stroke-width="5" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>
+  ${f==1?`<path d="M${x-5} ${y} l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`:`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="#fff" font-family="Aileron">${dn}/${L.length}</text>`}
+  <text x="${x}" y="${below?y+38:y-30}" text-anchor="middle" font-size="11" fill="${j==ni?"#fff":"#e6e0d9"}" font-family="Playfair Display,serif">${esc(p.n)}</text>
+  ${j==ni?`<g transform="translate(${x} ${below?y-26:y+26})"><rect x="-50" y="-10" width="100" height="20" rx="10" fill="#c9d4da"/><text y="4" text-anchor="middle" font-size="9.5" font-family="Aileron" font-weight="700" fill="#60524b" letter-spacing="1">YOU ARE HERE</text></g>`:""}</g>`}).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the road to the wedding, period by period"><path d="${d}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>${st}<text x="${W-14}" y="${pts[n-1][1]-26}" text-anchor="end" font-size="20" fill="#c9d4da">♡</text></svg>`}
+function pring(f){const r=20,C=2*Math.PI*r;return `<svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="none" stroke="#e6e0d9" stroke-width="6"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="#7a8b93" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" font-size="11" font-family="Aileron" fill="#60524b">${Math.round(f*100)}%</text></svg>`}
 function render(){save();const T=S.tasks,done=T.filter(t=>t.ok).length,late=T.filter(t=>!t.ok&&due(t)&&due(t)<todayISO()).length,soon=T.filter(t=>!t.ok&&due(t)&&days(due(t))>=0&&days(due(t))<=30).length,np=nowPer();
  const dl=S.date?days(S.date):null;
  $("when").textContent=S.date?dd(S.date):"add your date in Settings";
- $("hero").innerHTML=`<div><span class="k">${esc(S.who||"your wedding")}</span><div class="big num">${dl==null?"–":dl<0?"♡":dl}</div><span class="sub">${dl==null?"set your date":dl<0?"just married":"days to go"}</span></div>
-  <div class="hstats"><div><span class="k">done</span><b class="num">${done}</b><small>of ${T.length} tasks</small></div><div><span class="k">late</span><b class="num">${late}</b><small>${late?"to catch up on":"all on time"}</small></div><div><span class="k">you are at</span><b>${esc(np||"–")}</b><small>${soon} due in 30 days</small></div></div>${ring(T.length?done/T.length:0)}`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["now","all","ppl"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ $("road").innerHTML=`<div class="top"><div><span class="k">${esc(S.who||"your wedding")} · the road to the day</span><div class="cd num">${dl==null?"–":dl<0?"♡":dl}<span>${dl==null?"set your date":dl<0?"just married":"days to go"}</span></div></div>
+  <div class="st"><div><b class="num">${done}/${T.length}</b>done</div><div><b class="num" style="${late?"color:#e7c9b8":""}">${late}</b>late</div><div><b class="num">${soon}</b>in 30 days</div></div></div><div class="wcrd">${road(T,np)}</div>`;
+ const IT=T.map((t,k)=>({...t,k}));
+ const cur=np||PER[0].n,CL=IT.filter(t=>t.p==cur||(!t.ok&&due(t)&&due(t)<todayISO()));
+ const curP=PER.find(p=>p.n==cur);
+ $("focus").innerHTML=`<span class="lab">right now · ${esc(cur)}${S.date?" · from "+dd(addDays(S.date,-curP.d)):""}</span><h3>${(n=>n==1?"1 thing":n+" things")(CL.filter(t=>!t.ok).length)} to do</h3><span class="sub">this period's tasks, plus anything late from before</span>
+  <div class="wctg">${CL.map(t=>{const lt=!t.ok&&due(t)&&due(t)<todayISO();return `<button class="wcc ${t.ok?"ok":""} ${lt?"late":""}" data-tg="${t.k}"><b>${esc(t.t)}</b><span class="ft"><span>${esc(t.w||"")}${lt?" · late":t.p!=cur?" · "+esc(t.p):""}</span><span class="ck">${t.ok?"✓":""}</span></span></button>`}).join("")||`<p class="lab">Nothing here.</p>`}</div>`;
+ const nx=T.filter(t=>!t.ok&&due(t)).sort((a,b)=>due(a).localeCompare(due(b))).slice(0,9);
+ $("next").innerHTML=`<h4>coming up</h4>`+(nx.map(t=>{const n=days(due(t)),p=due(t).split("-");return `<div class="wcu"><span class="d ${n<0?"late":""}"><b>${+p[2]}</b><small>${MS[+p[1]-1]}</small></span><span>${esc(t.t)}<small>${n<0?"late":n==0?"today":n==1?"tomorrow":"in "+n+" days"} · ${esc(t.w)}</small></span></div>`}).join("")||`<p class="lab">${S.date?"Everything is done.":"Add your wedding date to see what's next."}</p>`);
  $("a-p").innerHTML=PER.map(p=>`<option>${esc(p.n)}</option>`).join("");if(np)$("a-p").value=np;
  $("a-w").innerHTML=S.people.map(p=>`<option>${esc(p)}</option>`).join("");
  $("chips").innerHTML=["all","open",...S.people].map(c=>`<button class="${F==c?"on":""}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
  const show=t=>F=="all"||(F=="open"&&!t.ok)||t.w==F;
- $("timeline").innerHTML=PER.map(p=>{const list=T.map((t,k)=>({...t,k})).filter(t=>t.p==p.n),d=list.filter(t=>t.ok).length,vis=list.filter(show),open=p.n==np||list.some(t=>!t.ok&&due(t)&&due(t)<todayISO());
-  return `<details class="per ${p.n==np?"now":""}" ${open?"open":""}><summary><span><h3>${esc(p.n)}</h3><span class="when">${S.date?"from "+dd(addDays(S.date,-p.d)):p.d+" days before"}</span></span><span class="cnt">${d} of ${list.length} done</span><span class="pbar"><i style="width:${list.length?(d/list.length*100).toFixed(0):0}%"></i></span></summary>
-  ${vis.map(t=>{const lt=!t.ok&&due(t)&&due(t)<todayISO();return `<div class="tk ${t.ok?"done":""}"><input type="checkbox" data-ok="${t.k}" ${t.ok?"checked":""} aria-label="done"><span class="t">${esc(t.t)}${lt?' <span class="late">late</span>':""}</span><span class="who">${esc(t.w||"")}</span><button class="x" data-x="${t.k}" aria-label="delete task">×</button></div>`}).join("")||`<div class="tk"><span></span><span class="lab">nothing here for this filter</span></div>`}</details>`}).join("");
- const nx=T.filter(t=>!t.ok&&due(t)).sort((a,b)=>due(a).localeCompare(due(b))).slice(0,8);
- $("nnote").textContent=soon+" in 30 days";
- $("next").innerHTML=nx.map(t=>{const n=days(due(t));return `<div class="nx"><span class="lab ${n<0?"neg":""}">${n<0?"late":n==0?"today":n==1?"tomorrow":"in "+n+" d"}</span><span>${esc(t.t)}<br><span class="lab">${dd(due(t))} · ${esc(t.w)}</span></span></div>`}).join("")||`<p class="lab">${S.date?"Everything is done.":"Add your wedding date to see what's next."}</p>`;
- $("people").innerHTML=S.people.map(p=>{const L=T.filter(t=>t.w==p),d=L.filter(t=>t.ok).length;return `<div class="nx" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(p)}<span class="pbar" style="display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden"><i style="display:block;height:100%;background:var(--deep);width:${L.length?(d/L.length*100).toFixed(0):0}%"></i></span></span><span class="lab">${d} / ${L.length}</span></div>`}).join("")}
+ $("timeline").innerHTML=PER.map(p=>{const list=IT.filter(t=>t.p==p.n),d=list.filter(t=>t.ok).length,vis=list.filter(show);
+  return `<div class="wck ${p.n==np?"now":""}"><h5>${esc(p.n)}<small>${d}/${list.length}</small></h5><div class="w">${S.date?"from "+dd(addDays(S.date,-p.d)):p.d+" days before"}</div><div class="pb"><i style="width:${list.length?(d/list.length*100).toFixed(0):0}%"></i></div>
+  ${vis.map(t=>{const lt=!t.ok&&due(t)&&due(t)<todayISO();return `<div class="wcr ${t.ok?"done":""}"><input type="checkbox" data-ok="${t.k}" ${t.ok?"checked":""} aria-label="done"><span>${esc(t.t)}<small>${esc(t.w||"")}${lt?' · <b class="lt">late</b>':""}</small></span><button class="x" data-x="${t.k}" aria-label="delete task">×</button></div>`}).join("")||`<p class="lab">–</p>`}</div>`}).join("");
+ $("nnote").textContent=`${S.people.length} people`;
+ $("people").innerHTML=S.people.map(p=>{const L=IT.filter(t=>t.w==p),d=L.filter(t=>t.ok).length,op=L.filter(t=>!t.ok).sort((a,b)=>(due(a)||"9").localeCompare(due(b)||"9"));
+  return `<div class="wcp"><div class="hd">${pring(L.length?d/L.length:0)}<span><b>${esc(p)}</b><small>${d} of ${L.length} done · ${op.length} open</small></span></div><h4>next for ${esc(p)}</h4><div class="tg">${op.slice(0,6).map(t=>`<span class="${due(t)&&due(t)<todayISO()?"l":""}">${esc(t.t)}</span>`).join("")||"<span>all done ✓</span>"}</div></div>`}).join("")}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("focus").addEventListener("click",e=>{const b=e.target.closest("[data-tg]");if(b){const t=S.tasks[+b.dataset.tg];t.ok=!t.ok;render()}});
 $("timeline").addEventListener("change",e=>{const k=e.target.dataset.ok;if(k==null)return;S.tasks[+k].ok=e.target.checked;render()});
 $("timeline").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){e.preventDefault();if(confirm("Delete this task?")){S.tasks.splice(+x.dataset.x,1);render()}}});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){F=b.dataset.f;render()}});
