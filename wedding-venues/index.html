@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Venue Comparison · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#f3e6df;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+</style>
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.vcard{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.vcard .vh{background:var(--plum);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vcard .vh input{background:transparent;border:0;color:#fff;font:400 18px "Playfair Display",serif;width:100%;min-width:0}
+.vcard .vh .rk{font:700 11px Aileron;letter-spacing:.1em;color:#e6e0d9;white-space:nowrap}
+.vcard .vh button{border:0;background:transparent;color:#e6e0d9;min-height:24px;padding:0 4px;font-size:16px}
+.vest{background:var(--mist);padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.vest b{font:400 22px "Playfair Display",serif}.vest span{font-size:12px;font-weight:700}
+.vb{padding:8px 12px 12px;display:grid;gap:6px}
+.vf{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:12.5px;color:var(--mute)}
+.vf input,.vf select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right;min-height:28px}
+.vf select{text-align:left}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.feat label{display:flex;gap:5px;align-items:center;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;cursor:pointer}
+.feat input{accent-color:#788991;width:14px;height:14px}.feat label.on{background:var(--mist);border-color:var(--mist)}
+.vnote{width:100%;min-width:0;border:1px solid #f0ece8;border-radius:8px;padding:6px 8px;font:400 13px "Playfair Display",serif;color:var(--plum);resize:vertical;min-height:58px;background:#fff}
+.vlab{font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.marks{display:grid;gap:4px}.mk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;font-size:12px}
+.dots{display:flex;gap:3px}.dots button{width:22px;min-height:22px;height:22px;border-radius:50%;border:1px solid var(--line);padding:0;font-size:10px;background:#fff;color:var(--mute)}
+.dots button.on{background:#788991;border-color:#788991;color:#fff}
+.ok{color:#788991}.late{color:var(--late)}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 90px 26px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8}
+.crit input{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 15px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.crit select{width:100%;border:1px solid var(--line);border-radius:99px;background:#fff;min-height:32px;padding:0 8px;font-size:12px}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.rkrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px;align-items:baseline}
+.rkrow b{font:400 16px "Playfair Display",serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/wedding-venues/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Venue <span class="sig">comparison</span></h1><span class="lab" id="when"></span></div>
+ <section class="hero" id="hero"></section>
+ <div class="panel"><div class="sec"><h2>Side <span class="sig">by side</span></h2><span class="lab" id="vnote"></span><button class="solid" id="add">Add venue</button></div><div class="vgrid" id="grid"></div></div>
+ <div class="two">
+  <div class="panel"><div class="sec"><h2>Your <span class="sig">order</span></h2></div><div id="rank"></div><p class="foot">The order follows your own marks. The choice is always yours.</p></div>
+  <div class="panel"><div class="sec"><h2>What <span class="sig">matters</span></h2><button class="pill" id="addc">Add</button></div><div id="crit"></div><p class="foot">Weight 1 to 5: the higher, the more it counts in the score.</p></div>
+ </div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your names</span><input id="s-who" maxlength="40" autocomplete="off"></label>
+  <label><span class="lab">Wedding date</span><input id="s-date" type="date"></label>
+  <label><span class="lab">Guests (about)</span><input id="s-g" inputmode="numeric"></label>
+  <label><span class="lab">Currency</span><input id="s-cur" maxlength="4"></label>
+ </div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">The estimate is venue hire plus price per guest × your guests, or the minimum spend if higher. Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-wedding-venues";
+const RAW={"c": [{"n": "location", "w": 4}, {"n": "food", "w": 5}, {"n": "the look", "w": 5}, {"n": "flexibility", "w": 3}, {"n": "rooms for guests", "w": 2}, {"n": "getting there", "w": 3}, {"n": "rain plan", "w": 4}], "v": [{"n": "Villa Ortensia", "pl": "Lake Como", "av": "yes", "seat": 120, "hire": 6000, "pg": 95, "min": 12000, "f": [true, true, true, false, true], "sc": [5, 4, 5, 4, 2, 5, 5], "pros": "lake view terrace\ngarden ceremony\nown catering\neasy to reach", "cons": "minimum spend\nno rooms"}, {"n": "Castello Bianco", "pl": "Piedmont hills", "av": "yes", "seat": 150, "hire": 9000, "pg": 110, "min": 18000, "f": [true, true, true, true, true], "sc": [4, 5, 5, 2, 5, 3, 5], "pros": "castle setting\nrooms on site\nparty until 2am\nbig rain hall", "cons": "highest estimate\n90 min drive"}, {"n": "Cascina del Sole", "pl": "Lombardy farmland", "av": "ask", "seat": 100, "hire": 3500, "pg": 80, "min": null, "f": [false, true, false, false, true], "sc": [3, 3, 4, 5, 1, 4, 2], "pros": "lowest venue hire\nany caterer we like\nrustic barn", "cons": "no rain plan\nwe organise catering\ndate not confirmed"}, {"n": "Hotel Belvedere", "pl": "Bellagio", "av": "yes", "seat": 85, "hire": null, "pg": 120, "min": 10000, "f": [true, false, true, true, false], "sc": [5, 4, 3, 3, 5, 3, 4], "pros": "rooms on site\nlake front\neverything in one place", "cons": "85 seats only\nno ceremony space\nno parking"}, {"n": "Le Viti", "pl": "Franciacorta vineyards", "av": "no", "seat": 110, "hire": 2500, "pg": 85, "min": 9000, "f": [true, false, true, true, true], "sc": [4, 5, 4, 4, 4, 3, 4], "pros": "vineyard views\nwine included\nrooms on site", "cons": "not free on our date\nno ceremony space\nmusic ends 23:30"}]};
+const FEAT=["catering","ceremony","rain plan","rooms","parking"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const days=s=>Math.round((new Date(s+"T00:00")-new Date(todayISO()+"T00:00"))/864e5);
+const dd=s=>{const p=(s||"").split("-");return p.length<3?"":(+p[2])+" "+MS[+p[1]-1]+" "+p[0]};
+function demo(){return {v:1,who:"Giulia and Marco",date:"2027-06-12",guests:90,cur:"€",crit:JSON.parse(JSON.stringify(RAW.c)),venues:JSON.parse(JSON.stringify(RAW.v))}}
+function blank(){return {v:1,who:"",date:"",guests:null,cur:"€",crit:[{n:"location",w:3},{n:"food",w:3},{n:"the look",w:3},{n:"price",w:3},{n:"flexibility",w:3}],venues:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.venues))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const m=v=>v==null||v===""?"":S.cur+" "+Math.round(v).toLocaleString("en-GB");
+const est=v=>Math.max((+v.hire||0)+(+v.pg||0)*(+S.guests||0),+v.min||0);
+function score(v){let a=0,w=0;S.crit.forEach((c,i)=>{const s=+(v.sc||[])[i];if(s){a+=s*(+c.w||0);w+=(+c.w||0)}});return w?a/w:null}
+function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of venues that fit your guests"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">FIT</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+function render(){save();const V=S.venues,G=+S.guests||0,E=V.map(est),low=V.length?Math.min(...E):0,SC=V.map(score),order=V.map((v,i)=>i).filter(i=>SC[i]!=null).sort((a,b)=>SC[b]-SC[a]),fit=V.filter(v=>v.seat&&+v.seat>=G).length;
+ $("when").textContent=(S.date?dd(S.date)+" · ":"")+(G?G+" guests":"add your guests in Settings");
+ const li=E.indexOf(low);
+ $("hero").innerHTML=`<div><span class="k">${esc(S.who||"your wedding")} · venues</span><div class="big num">${V.length}</div><span class="sub">compared side by side</span></div>
+  <div class="hstats"><div><span class="k">lowest estimate</span><b class="num">${V.length?m(low):"–"}</b><small>${V.length?esc(V[li].n):""}</small></div><div><span class="k">your top score</span><b class="num">${order.length?SC[order[0]].toFixed(1):"–"}</b><small>${order.length?esc(V[order[0]].n):"give your marks"}</small></div><div><span class="k">free on your date</span><b class="num">${V.filter(v=>v.av=="yes").length}</b><small>${V.filter(v=>v.av=="ask").length} still to ask</small></div></div>${ring(V.length?fit/V.length:0)}`;
+ $("vnote").textContent=V.length?`${fit} of ${V.length} fit ${G} guests`:"";
+ $("grid").innerHTML=V.map((v,i)=>{const e=E[i],ok=v.seat?(+v.seat>=G?["fits ✓","ok"]:["short by "+(G-v.seat),"late"]):["add capacity",""],r=order.indexOf(i);
+  return `<div class="vcard"><div class="vh"><input data-k="n" data-i="${i}" value="${esc(v.n)}" aria-label="venue name"><span class="rk">${r>=0?"#"+(r+1)+" · "+SC[i].toFixed(1):""}</span><button data-x="${i}" aria-label="delete ${esc(v.n)}">×</button></div>
+  <div class="vest"><b class="num">${m(e)}</b><span class="${ok[1]}">${ok[0]}</span></div>
+  <div class="vb"><div class="lab">${G&&e?m(e/G)+" per guest all-in":""}${e>low&&V.length>1?" · +"+m(e-low).replace(S.cur+" ",S.cur+" "):V.length>1?" · lowest":""}</div>
+  <label class="vf">place<input data-k="pl" data-i="${i}" value="${esc(v.pl||"")}" style="text-align:right"></label>
+  <label class="vf">free on your date<select data-k="av" data-i="${i}" class="${v.av=="no"?"late":v.av=="yes"?"ok":""}">${["yes","no","ask"].map(o=>`<option ${v.av==o?"selected":""}>${o}</option>`).join("")}</select></label>
+  <label class="vf">seated capacity<input data-n="seat" data-i="${i}" value="${v.seat??""}" inputmode="numeric"></label>
+  <label class="vf">venue hire<input data-n="hire" data-i="${i}" value="${v.hire??""}" inputmode="decimal"></label>
+  <label class="vf">price per guest<input data-n="pg" data-i="${i}" value="${v.pg??""}" inputmode="decimal"></label>
+  <label class="vf">minimum spend<input data-n="min" data-i="${i}" value="${v.min??""}" inputmode="decimal"></label>
+  <div class="feat">${FEAT.map((f,j)=>`<label class="${v.f&&v.f[j]?"on":""}"><input type="checkbox" data-f="${j}" data-i="${i}" ${v.f&&v.f[j]?"checked":""}>${f}</label>`).join("")}</div>
+  <div class="vlab">your marks</div><div class="marks">${S.crit.map((c,j)=>`<div class="mk"><span>${esc(c.n)}</span><span class="dots">${[1,2,3,4,5].map(s=>`<button class="${(v.sc||[])[j]>=s?"on":""}" data-s="${s}" data-j="${j}" data-i="${i}" aria-label="${esc(c.n)} ${s}">${s}</button>`).join("")}</span></div>`).join("")}</div>
+  <div class="vlab">pros</div><textarea class="vnote" data-k="pros" data-i="${i}" aria-label="pros">${esc(v.pros||"")}</textarea>
+  <div class="vlab">cons</div><textarea class="vnote" data-k="cons" data-i="${i}" aria-label="cons">${esc(v.cons||"")}</textarea></div></div>`}).join("")||`<p class="lab">Add your first venue.</p>`;
+ $("rank").innerHTML=order.map((i,k)=>`<div class="rkrow"><span class="lab">#${k+1}</span><b>${esc(V[i].n)}</b><span class="lab">${m(E[i])}</span><b class="num">${SC[i].toFixed(1)}</b></div>`).join("")||`<p class="lab">Give your marks on each venue card.</p>`;
+ $("crit").innerHTML=S.crit.map((c,j)=>`<div class="crit"><input data-cn="${j}" value="${esc(c.n)}" aria-label="criterion"><select data-cw="${j}" aria-label="weight">${[1,2,3,4,5].map(w=>`<option value="${w}" ${+c.w==w?"selected":""}>weight ${w}</option>`).join("")}</select><button class="x" data-cx="${j}" aria-label="delete ${esc(c.n)}">×</button></div>`).join("")}
+$("grid").addEventListener("change",e=>{const d=e.target.dataset;if(d.i==null)return;const v=S.venues[+d.i];if(d.k)v[d.k]=e.target.value;else if(d.n)v[d.n]=num(e.target.value);else if(d.f!=null){v.f=v.f||[false,false,false,false,false];v.f[+d.f]=e.target.checked}render()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){const v=S.venues[+b.dataset.i];v.sc=v.sc||[];const j=+b.dataset.j,s=+b.dataset.s;v.sc[j]=v.sc[j]==s?null:s;render();return}const x=e.target.closest("[data-x]");if(x&&confirm("Delete this venue?")){S.venues.splice(+x.dataset.x,1);render()}});
+$("add").onclick=()=>{S.venues.push({n:"Venue "+(S.venues.length+1),pl:"",av:"ask",seat:null,hire:null,pg:null,min:null,f:[false,false,false,false,false],sc:[],pros:"",cons:""});render()};
+$("crit").addEventListener("change",e=>{const d=e.target.dataset;if(d.cn!=null)S.crit[+d.cn].n=e.target.value.trim()||"criterion";if(d.cw!=null)S.crit[+d.cw].w=+e.target.value;render()});
+$("crit").addEventListener("click",e=>{const x=e.target.closest("[data-cx]");if(x&&confirm("Delete this criterion and its marks?")){const j=+x.dataset.cx;S.crit.splice(j,1);S.venues.forEach(v=>{if(v.sc)v.sc.splice(j,1)});render()}});
+$("addc").onclick=()=>{S.crit.push({n:"new criterion",w:3});render()};
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-date").value=S.date||"";$("s-g").value=S.guests||"";$("s-cur").value=S.cur||"€";$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("s-date").onchange=e=>{S.date=e.target.value;save()};$("s-g").addEventListener("input",e=>{S.guests=num(e.target.value);save()});$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim()||"€";save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.venues))throw 0;S=o;close()}catch(e){alert("That doesn't look like Venue Comparison data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own comparison?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>
