@@ -117,29 +117,99 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
 .row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
 @media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
-</style></head>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.byh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.byt{background:var(--plum);color:#fff;border-radius:28px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.byt .k,.bysh .k{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#e6e0d9}
+.byt .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.byt .nm{font:400 34px/1.05 "Playfair Display",serif}
+.byt .bigs{display:flex;gap:22px}.byt .bigs div b{display:block;font:400 clamp(40px,5.5vw,58px)/1 "Playfair Display",serif}.byt .bigs div span{font-size:11.5px;color:#e6e0d9}
+.byt svg{width:100%;height:auto;display:block}
+.byt .st{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#e6e0d9;margin-top:auto}.byt .st b{display:block;font:400 20px "Playfair Display",serif;color:#fff}
+.bysh{background:#fff;border:1px solid var(--soft);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column}
+.bysh .k{color:var(--mute)}
+.byshelf{display:flex;flex-direction:column;gap:14px;margin-top:12px;flex:1;justify-content:flex-end}
+.byrow{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;border-bottom:6px solid #e6e0d9;padding:0 6px;border-radius:0 0 4px 4px;min-height:58px}
+.byrow i{display:block;border-radius:6px 6px 2px 2px;font-style:normal;font-size:9.5px;color:var(--plum);padding:3px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;align-items:flex-end}
+.byrow i.o{background:#fff;border:1.5px dashed #c9c2bb}.byrow i.r{background:#e3d9ce}.byrow i.d{background:#7a8b93;color:#fff}
+.byleg{display:flex;gap:12px;font-size:11px;color:var(--mute);margin-top:10px;flex-wrap:wrap}.byleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.byfam{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.byf{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.byf.off{opacity:.5}.byf.yes{border-color:#c9d4da;background:#fbfcfc}
+.byf b{font:400 17px "Playfair Display",serif;padding-right:22px}.byf small{font-size:11px;color:var(--mute)}
+.byf .ppl{display:flex;gap:3px;align-items:flex-end;min-height:24px}
+.byf .ppl i{display:block;border-radius:50% 50% 4px 4px;background:#c9d4da}.byf .ppl i.a{width:14px;height:22px}.byf .ppl i.k{width:10px;height:15px;background:#e3d9ce}
+.byf .ct{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
+.byf label{display:flex;flex-direction:column;gap:2px;font:700 9.5px Aileron;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.byf input,.byf select{border:1px solid var(--soft);border-radius:8px;padding:5px 7px;font:400 13px Aileron;background:var(--bg);color:var(--plum);min-width:0;width:100%;text-transform:none;letter-spacing:0}
+.byf .x{position:absolute;top:8px;right:8px;border:0;min-height:22px;width:22px;padding:0;color:var(--mute);background:none}
+.bybud{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.bye{display:grid;grid-template-columns:22px minmax(0,1fr) 90px 22px;gap:8px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:14px;padding:8px 12px;margin-bottom:6px}
+.bye input[type=checkbox]{width:17px;height:17px;accent-color:#7a8b93}.bye b{font:400 15px "Playfair Display",serif}.bye small{display:block;font-size:11px;color:var(--mute)}
+.bye input:not([type]){border:1px solid var(--soft);border-radius:8px;padding:5px 7px;font:400 12.5px Aileron;background:var(--bg);color:var(--plum);min-width:0;width:100%;text-align:right}
+.bye .x{border:0;min-height:22px;width:22px;padding:0;color:var(--mute)}
+.byjars{display:flex;gap:12px;align-items:flex-end;justify-content:space-around;padding:10px 0;flex-wrap:wrap}
+.byjar{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;text-align:center}
+.byjar .j{width:62px;height:110px;border:2px solid #d8d2cc;border-radius:14px 14px 20px 20px;position:relative;overflow:hidden;background:#fff}
+.byjar .j:before{content:"";position:absolute;top:-2px;left:12px;right:12px;height:8px;background:#e6e0d9;border-radius:0 0 6px 6px;z-index:2}
+.byjar .j i{position:absolute;left:0;right:0;bottom:0;background:#c9d4da}.byjar .j i.o{background:#e7c9b8}
+.byjar b{font:400 14px "Playfair Display",serif}.byjar small{font-size:10.5px;color:var(--mute)}
+.bypol{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.byp{background:#fff;padding:10px 10px 14px;box-shadow:0 2px 10px rgba(96,82,75,.12);border-radius:4px;display:flex;flex-direction:column;gap:6px;position:relative}
+.byp:nth-child(odd){transform:rotate(-1.2deg)}.byp:nth-child(even){transform:rotate(1deg)}
+.byp .ph{height:92px;border-radius:2px;background:var(--mist);display:grid;place-items:center;font:400 34px "Playfair Display",serif;color:#fff}
+.byp.ok .ph{background:#a9b6bd}
+.byp b{font:400 26px/1 "Mrs Saint Delafield",cursive;text-align:center}
+.byp small{font-size:11px;color:var(--mute);text-align:center}
+.byp .st{font-size:11px;font-weight:700;text-align:center}.byp .st.late{color:var(--late)}.byp .st.okc{color:#5f7a83}.byp .st.mistb{color:var(--plum)}
+.byp label{display:flex;justify-content:center;gap:6px;font-size:11.5px;align-items:center}.byp input{width:16px;height:16px;accent-color:#7a8b93}
+.byp .x{position:absolute;top:2px;right:4px;border:0;min-height:20px;width:20px;padding:0;color:var(--mute);background:none;font-size:12px}
+.bywl{display:grid;gap:6px}
+.byw{display:grid;grid-template-columns:22px minmax(0,1fr) 80px 170px 22px;gap:10px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:14px;padding:8px 12px}
+.byw .ck{width:20px;height:20px;border-radius:50%;border:1.5px solid #c9c2bb;display:grid;place-items:center;font-size:11px;color:#fff}
+.byw.d{background:var(--mist);border-color:var(--mist)}.byw.d .ck{background:#7a8b93;border-color:#7a8b93}.byw.r .ck{background:#e3d9ce;border-color:#e3d9ce}
+.byw b{font:400 15px "Playfair Display",serif}.byw small{display:block;font-size:11px;color:var(--mute)}
+.byw .pr{display:inline-block;font:700 9.5px Aileron;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--bg);margin-right:4px}.byw .pr.must{background:#f3e6df;color:var(--late)}
+.byw select{border:1px solid var(--soft);border-radius:8px;padding:5px 7px;font:400 12.5px Aileron;background:#fff;color:var(--plum);min-width:0;width:100%}
+.byw .x{border:0;min-height:22px;width:22px;padding:0;color:var(--mute)}
+@media (max-width:900px){.byh,.bybud{grid-template-columns:1fr}.byw{grid-template-columns:22px minmax(0,1fr) 70px 22px}.byw select{grid-column:2/4}}
+</style>
+</head>
 <body>
 <div class="wrap">
  <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/baby-shower/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
  <div class="head"><h1>Baby <span class="sig">shower</span></h1><span class="lab" id="when"></span></div>
- <section class="hero" id="hero"></section>
+ <section class="byh"><div class="byt" id="road"></div><div class="bysh" id="shelf"></div></section>
  <div class="seg" id="seg"><button data-v="guests" class="on">Guests</button><button data-v="budget">Budget</button><button data-v="gifts">Gifts</button><button data-v="wish">Wishlist</button></div>
  <div class="view on" id="v-guests"><div class="panel"><div class="sec"><h2>Families <span class="sig">and friends</span></h2><span class="lab" id="gnote"></span></div>
   <div class="adds" style="grid-template-columns:minmax(0,1.6fr) 70px 70px auto"><label class="lab">name<input id="g-n" maxlength="40"></label><label class="lab">adults<input id="g-a" inputmode="numeric" value="1"></label><label class="lab">children<input id="g-k" inputmode="numeric" value="0"></label><button class="solid" id="g-add">Add</button></div>
-  <div class="row gu" style="font-size:11px;color:var(--mute);border:0;padding-bottom:0"><span>name</span><span>adults</span><span>children</span><span>reply</span><span></span></div>
-  <div id="guests"></div></div></div>
- <div class="view" id="v-budget"><div class="duo">
+  <div class="byfam" id="guests"></div></div></div>
+ <div class="view" id="v-budget"><div class="bybud">
   <div class="panel"><div class="sec"><h2>Every <span class="sig">expense</span></h2><span class="lab" id="enote"></span></div>
    <div class="adds"><label class="lab">item<input id="e-w" maxlength="40"></label><label class="lab">category<select id="e-c"></select></label><label class="lab">cost<input id="e-v" inputmode="decimal"></label><button class="solid" id="e-add">Add</button></div>
    <div id="exps"></div></div>
-  <div class="panel"><div class="sec"><h2>By <span class="sig">category</span></h2></div><div id="cats"></div><p class="foot">Change what you plan for each category in Settings.</p></div>
+  <div class="panel"><div class="sec"><h2>By <span class="sig">category</span></h2></div><div class="byjars" id="cats"></div><p class="foot">Each jar fills with what you've spent against what you plan. Change the plan in Settings.</p></div>
  </div></div>
  <div class="view" id="v-gifts"><div class="panel"><div class="sec"><h2>Gifts <span class="sig">and thank-yous</span></h2><span class="lab" id="fnote"></span></div>
   <div class="adds"><label class="lab">gift<input id="f-w" maxlength="40"></label><label class="lab">from<select id="f-from"></select></label><label class="lab">arrived<input id="f-d" type="date"></label><button class="solid" id="f-add">Add</button></div>
-  <div class="cards" id="gifts"></div></div></div>
+  <div class="bypol" id="gifts"></div></div></div>
  <div class="view" id="v-wish"><div class="panel"><div class="sec"><h2>The <span class="sig">wishlist</span></h2><span class="lab" id="wnote"></span></div>
   <div class="adds"><label class="lab">item<input id="w-w" maxlength="40"></label><label class="lab">priority<select id="w-p"><option>must</option><option>nice</option></select></label><label class="lab">price<input id="w-v" inputmode="decimal"></label><button class="solid" id="w-add">Add</button></div>
-  <div id="wish"></div><p class="foot">An item turns <b>received</b> when a gift with the same name is added in Gifts.</p></div></div>
+  <div class="bywl" id="wish"></div><p class="foot">An item turns <b>received</b> when a gift with the same name is added in Gifts.</p></div></div>
 </div>
 <footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
 <div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
@@ -179,24 +249,32 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const m=v=>S.cur+" "+Math.round(v||0).toLocaleString("en-GB");
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="thank-you cards sent"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">THANKED</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
 const fst=f=>f.t?["thanked ✓","okc"]:!f.d?["to thank","mistb"]:days(addD(f.d,14))<0?["late","late"]:["card by "+ds(addD(f.d,14)),"mistb"];
+
+function road(){const T=todayISO(),pts=[["today",T]];if(S.date)pts.push(["shower",S.date]);if(S.due)pts.push(["baby due",S.due]);pts.sort((a,b)=>a[1]<b[1]?-1:1);
+ if(pts.length<2)return "";const W=520,H=78,a=pts[0][1],z=pts[pts.length-1][1],span=Math.max(1,days(z)-days(a)),x=d=>24+((days(d)-days(a))/span)*(W-48);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="from today to the shower and the due date"><line x1="24" x2="${W-24}" y1="34" y2="34" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-linecap="round"/><line x1="24" x2="${x(T).toFixed(1)}" y1="34" y2="34" stroke="#c9d4da" stroke-width="3" stroke-linecap="round"/>
+  ${pts.map(([l,d])=>{const X=x(d).toFixed(1),big=l!="today";return `<circle cx="${X}" cy="34" r="${big?11:6}" fill="${l=="baby due"?"#e3d9ce":l=="shower"?"#c9d4da":"#fff"}" stroke="#60524b" stroke-width="3"/>${l=="baby due"?`<text x="${X}" y="38" text-anchor="middle" font-size="11" fill="#60524b">♡</text>`:""}<text x="${X}" y="${big?66:16}" text-anchor="middle" font-size="10.5" fill="#e6e0d9" font-family="Aileron">${l}${big?" · "+ds(d):""}</text>`}).join("")}</svg>`}
 function render(){save();const G=S.g,yes=G.filter(g=>g.r=="yes"),people=yes.reduce((a,g)=>a+(+g.ad||0)+(+g.k||0),0),spent=S.e.reduce((a,e)=>a+(+e.v||0),0),thanked=S.f.filter(f=>f.t).length,names=new Set(S.f.map(f=>f.w.trim().toLowerCase()));
  $("when").textContent=[S.date?dd(S.date)+(S.time?" · "+S.time:""):"",S.place].filter(Boolean).join(" · ")||"add the party date in Settings";
- $("hero").innerHTML=`<div><span class="k">${esc(S.who||"the parents")} · coming</span><div class="big num">${people}</div><span class="sub">people from ${yes.length} families</span></div>
-  <div class="hstats"><div><span class="k">spent</span><b class="num">${m(spent)}</b><small>${S.budget?m(S.budget-spent)+" left":"set a budget"}</small></div><div><span class="k">gifts</span><b class="num">${S.f.length}</b><small>${S.f.length-thanked} to thank</small></div><div><span class="k">${S.due?"baby due":"party"}</span><b class="num">${S.due?Math.max(0,days(S.due)):S.date?Math.max(0,days(S.date)):"–"}</b><small>${S.due?"days · "+ds(S.due):"days to go"}</small></div></div>${ring(S.f.length?thanked/S.f.length:0)}`;
  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["guests","budget","gifts","wish"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ $("road").innerHTML=`<div class="top"><div><span class="k">a baby shower for</span><div class="nm">${esc(S.who||"the parents")}</div></div><div class="bigs"><div><b class="num">${S.date?Math.max(0,days(S.date)):"–"}</b><span>days to the shower</span></div><div><b class="num">${S.due?Math.max(0,days(S.due)):"–"}</b><span>days to the due date</span></div></div></div>${road()}
+  <div class="st"><div><b class="num">${people}</b>coming · ${yes.length} families</div><div><b class="num">${m(spent)}</b>${S.budget?m(S.budget-spent)+" left":"spent"}</div><div><b class="num">${thanked}/${S.f.length}</b>gifts thanked</div></div>`;
+ const rec=w=>names.has(w.w.trim().toLowerCase());
+ const WL=S.w.map(w=>({...w,st:rec(w)?"d":w.by?"r":"o"})),mxv=Math.max(1,...WL.map(w=>+w.v||0)),rows=[],per=Math.ceil(WL.length/Math.max(1,Math.ceil(WL.length/5)));WL.forEach((w,i)=>{const r=Math.floor(i/per);(rows[r]=rows[r]||[]).push(w)});
+ $("shelf").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">the wishlist shelf</span><span class="lab">${WL.filter(w=>w.st=="d").length} of ${WL.length} received</span></div><div class="byshelf">${rows.map(r=>`<div class="byrow">${r.map(w=>`<i class="${w.st}" style="height:${(22+(+w.v||0)/mxv*46).toFixed(0)}px;flex:${(1+w.w.length/14).toFixed(2)} 1 0" title="${esc(w.w)}">${esc(w.w)}</i>`).join("")}</div>`).join("")}</div>
+  <div class="byleg"><span><i style="background:#7a8b93"></i>received</span><span><i style="background:#e3d9ce"></i>reserved</span><span><i style="border:1.5px dashed #c9c2bb"></i>still open</span><span>· taller = pricier</span></div>`;
  $("gnote").textContent=`${people} coming · ${G.filter(g=>!g.r||g.r=="maybe").length} to answer`;
- $("guests").innerHTML=G.map((g,i)=>`<div class="row gu ${g.r=="no"?"off":""}"><span class="nm">${esc(g.n)}<small>${esc(g.a||"no address yet")}</small></span><input data-ga="${i}" value="${g.ad??""}" inputmode="numeric" style="text-align:right" aria-label="adults"><input data-gk="${i}" value="${g.k??""}" inputmode="numeric" style="text-align:right" aria-label="children">
-  <select data-gr="${i}" aria-label="reply">${["","yes","no","maybe"].map(o=>`<option value="${o}" ${g.r==o?"selected":""}>${o||"no reply"}</option>`).join("")}</select><button class="x" data-gx="${i}" aria-label="delete ${esc(g.n)}">×</button></div>`).join("")||`<p class="lab">Add the first family.</p>`;
+ $("guests").innerHTML=G.map((g,i)=>`<div class="byf ${g.r=="no"?"off":g.r=="yes"?"yes":""}"><b>${esc(g.n)}</b><small>${esc(g.a||"no address yet")}</small><span class="ppl">${'<i class="a"></i>'.repeat(Math.min(10,+g.ad||0))}${'<i class="k"></i>'.repeat(Math.min(10,+g.k||0))}</span>
+  <span class="ct"><label>adults<input data-ga="${i}" value="${g.ad??""}" inputmode="numeric" aria-label="adults"></label><label>children<input data-gk="${i}" value="${g.k??""}" inputmode="numeric" aria-label="children"></label><label>reply<select data-gr="${i}" aria-label="reply">${["","yes","no","maybe"].map(o=>`<option value="${o}" ${g.r==o?"selected":""}>${o||"no reply"}</option>`).join("")}</select></label></span><button class="x" data-gx="${i}" aria-label="delete ${esc(g.n)}">×</button></div>`).join("")||`<p class="lab">Add the first family.</p>`;
  $("e-c").innerHTML=S.cats.map(c=>`<option>${esc(c[0])}</option>`).join("");
  $("enote").textContent=`${m(S.e.filter(e=>!e.p).reduce((a,e)=>a+(+e.v||0),0))} still to pay`;
- $("exps").innerHTML=S.e.map((e,i)=>`<div class="row tk"><input type="checkbox" data-ep="${i}" ${e.p?"checked":""} aria-label="paid" title="paid"><span class="nm">${esc(e.w)}<small>${esc(e.c)}${e.sh?" · "+esc(e.sh):""}</small></span><input data-ev="${i}" value="${e.v??""}" inputmode="decimal" style="text-align:right" aria-label="cost"><button class="x" data-ex="${i}" aria-label="delete ${esc(e.w)}">×</button></div>`).join("")||`<p class="lab">No expenses yet.</p>`;
- $("cats").innerHTML=S.cats.map(c=>{const sp=S.e.filter(e=>e.c==c[0]).reduce((a,e)=>a+(+e.v||0),0),pl=+c[1]||0;return `<div style="padding:8px 0;border-bottom:1px solid #f0ece8"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span class="nm" style="font:400 15px 'Playfair Display',serif">${esc(c[0])}</span><span class="num">${m(sp)}${pl?` <span class="lab">of ${m(pl)}</span>`:""}</span></div><div class="bar2"><i class="${pl&&sp>pl?"over":""}" style="width:${pl?Math.min(100,sp/pl*100):0}%"></i></div></div>`}).join("");
+ $("exps").innerHTML=S.e.map((e,i)=>`<div class="bye"><input type="checkbox" data-ep="${i}" ${e.p?"checked":""} aria-label="paid" title="paid"><span><b>${esc(e.w)}</b><small>${esc(e.c)}${e.sh?" · "+esc(e.sh):""}${e.p?" · paid":""}</small></span><input data-ev="${i}" value="${e.v??""}" inputmode="decimal" aria-label="cost"><button class="x" data-ex="${i}" aria-label="delete ${esc(e.w)}">×</button></div>`).join("")||`<p class="lab">No expenses yet.</p>`;
+ $("cats").innerHTML=S.cats.map(c=>{const sp=S.e.filter(e=>e.c==c[0]).reduce((a,e)=>a+(+e.v||0),0),pl=+c[1]||0,f=pl?Math.min(1,sp/pl):(sp?1:0);return `<div class="byjar"><span class="j"><i class="${pl&&sp>pl?"o":""}" style="height:${(f*100).toFixed(0)}%"></i></span><b>${esc(c[0])}</b><small>${m(sp)}${pl?" of "+m(pl):""}</small></div>`}).join("");
  $("f-from").innerHTML=`<option value="">from…</option>`+G.map(g=>`<option>${esc(g.n)}</option>`).join("");
  $("fnote").textContent=`${thanked} of ${S.f.length} thanked`;
- $("gifts").innerHTML=S.f.map((f,i)=>({...f,_i:i})).sort((a,b)=>a.t-b.t).map(f=>{const s=fst(f);return `<div class="gc ${f.t?"ok":""}"><div class="top"><h3>${esc(f.w)}</h3><button class="x" data-fx="${f._i}" aria-label="delete ${esc(f.w)}">×</button></div><span class="fr">from ${esc(f.from||"–")}${f.d?" · "+ds(f.d):""}</span><span class="st ${s[1]}" style="align-self:start">${s[0]}</span><label><input type="checkbox" data-ft="${f._i}" ${f.t?"checked":""}> thank-you sent</label></div>`}).join("")||`<p class="lab">No gifts yet.</p>`;
- const rec=w=>names.has(w.w.trim().toLowerCase());
+ $("gifts").innerHTML=S.f.map((f,i)=>({...f,_i:i})).sort((a,b)=>a.t-b.t).map(f=>{const s=fst(f);return `<div class="byp ${f.t?"ok":""}"><span class="ph">${f.t?"♡":esc((f.w||"?")[0])}</span><b>${esc(f.w)}</b><small>from ${esc(f.from||"–")}${f.d?" · "+ds(f.d):""}</small><span class="st ${s[1]}">${s[0]}</span><label><input type="checkbox" data-ft="${f._i}" ${f.t?"checked":""}> thank-you sent</label><button class="x" data-fx="${f._i}" aria-label="delete ${esc(f.w)}">×</button></div>`}).join("")||`<p class="lab">No gifts yet.</p>`;
  $("wnote").textContent=`${S.w.filter(rec).length} received · ${m(S.w.filter(w=>!rec(w)&&!w.by).reduce((a,w)=>a+(+w.v||0),0))} still open`;
- $("wish").innerHTML=S.w.map((w,i)=>({...w,_i:i})).sort((a,b)=>rec(a)-rec(b)).map(w=>{const r=rec(w);return `<div class="row wi ${r?"done":""}"><span class="nm">${esc(w.w)}<small>${esc(w.pr)}${w.sh?" · "+esc(w.sh):""} · <span class="st ${r?"okc":w.by?"":w.pr=="must"?"mistb":""}">${r?"received ✓":w.by?"reserved":"open"}</span></small></span><span class="num" style="text-align:right">${w.v?m(w.v):""}</span>
+ $("wish").innerHTML=S.w.map((w,i)=>({...w,_i:i})).sort((a,b)=>rec(a)-rec(b)).map(w=>{const r=rec(w);return `<div class="byw ${r?"d":w.by?"r":""}"><span class="ck">${r?"✓":""}</span><span><b>${esc(w.w)}</b><small><span class="pr ${w.pr=="must"?"must":""}">${esc(w.pr)}</span>${w.sh?esc(w.sh)+" · ":""}${r?"received ✓":w.by?"reserved by "+esc(w.by):"open"}</small></span><span class="num" style="text-align:right;font:400 15px 'Playfair Display',serif">${w.v?m(w.v):""}</span>
   <select data-wb="${w._i}" aria-label="who's getting it"><option value="">nobody yet</option>${G.map(g=>`<option ${w.by==g.n?"selected":""}>${esc(g.n)}</option>`).join("")}</select><button class="x" data-wx="${w._i}" aria-label="delete ${esc(w.w)}">×</button></div>`}).join("")||`<p class="lab">Add the first item.</p>`}
 $("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
 $("guests").addEventListener("change",e=>{const d=e.target.dataset;if(d.gr!=null)S.g[+d.gr].r=e.target.value;else if(d.ga!=null)S.g[+d.ga].ad=num(e.target.value)||0;else if(d.gk!=null)S.g[+d.gk].k=num(e.target.value)||0;else return;render()});
