@@ -80,43 +80,129 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
 .ring{width:150px;height:150px}
 @media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
 </style>
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chips button{min-height:34px;border-radius:99px;padding:0 14px;font-size:13px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
-.gst{display:grid;grid-template-columns:minmax(0,1.4fr) 104px minmax(0,1.6fr) 26px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0ece8}
-.gst .nm{font:400 17px "Playfair Display",serif;line-height:1.2}.gst .nm small{display:block;font:400 12px Aileron;color:var(--mute)}
-.gst.off .nm{color:var(--mute);font-style:italic}
-.gst select{width:100%;border:1px solid var(--line);border-radius:99px;background:#fff;min-height:34px;padding:0 10px;font-size:13px}
-.gst select.yes{background:var(--mist)}.gst select.no{background:#f3e6df}
-.meals{display:flex;flex-wrap:wrap;gap:6px}.meals label{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mute)}
-.meals input{width:38px;text-align:center;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 15px "Playfair Display",serif;color:var(--plum);min-height:30px}
-.gst .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
-.gst .st{font-size:11px;font-weight:700}.st.chase,.st.chk{color:var(--late)}
-.addg,.addf{display:grid;gap:8px;align-items:end;margin-bottom:12px}
-.addg{grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) 70px 70px auto}.addf{grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) 80px auto}
-.addg input,.addg select,.addf input,.addf select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.gift{display:grid;grid-template-columns:28px minmax(0,1fr) auto 26px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.gift input[type=checkbox]{width:20px;height:20px;accent-color:#788991}
-@media(max-width:900px){.gst{grid-template-columns:minmax(0,1fr) 96px 26px}.gst .meals{grid-column:1/-1}.addg,.addf{grid-template-columns:1fr 1fr}.addg button,.addf button{grid-column:1/-1}}
-</style></head>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.wgh{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.wgc{background:var(--plum);color:#fff;border-radius:28px;padding:20px 22px}
+.wgc .k,.wgf .k{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:#e6e0d9}
+.wgc .top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.wgc .big{font:400 clamp(46px,6.5vw,70px)/1 "Playfair Display",serif;margin-top:6px}.wgc .big small{font:400 28px "Mrs Saint Delafield",cursive;color:#c9d4da;margin-left:8px}
+.wgc .lg{display:flex;gap:14px;font-size:11.5px;color:#e6e0d9;flex-wrap:wrap}.wgc .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.wgdots{display:flex;flex-wrap:wrap;gap:6px 4px;margin-top:18px;align-items:flex-end}
+.wgdots .pp{width:24px;height:36px}.wgdots .pp.k{width:17px;height:25px}
+.wgdots i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.16)}
+.wgdots i.y{background:#c9d4da}.wgdots i.w{background:#e3d9ce}.wgdots i.m{background:#e3d9ce;opacity:.6}.wgdots i.n{background:transparent;border:1.5px solid rgba(255,255,255,.35)}.wgdots i.k{transform:scale(.72)}
+.wgdots i.ch{background:#a07b66}
+.wgf{background:#fff;border:1px solid var(--soft);border-radius:28px;padding:20px 22px;display:flex;flex-direction:column}
+.wgf .k{color:var(--mute)}
+.wgfun{display:grid;gap:8px;margin-top:14px}
+.wgfun div{margin:0 auto;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;color:var(--plum);min-width:150px}
+.wgfun b{font:400 24px "Playfair Display",serif}.wgfun span{font-size:12px}
+.wgf .ft{margin-top:auto;padding-top:12px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.wgv{display:none}.wgv.on{display:block}
+.wgl{display:grid;gap:8px}
+.wgr{display:grid;grid-template-columns:44px minmax(0,1.3fr) auto minmax(0,1.6fr) 26px;gap:12px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:18px;padding:10px 12px}
+.wgr.off{opacity:.6;background:var(--bg)}
+.wgr .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 18px "Playfair Display",serif;background:var(--bg)}
+.wgr.yes .av{background:#c9d4da}.wgr.no .av{background:#f3e6df}.wgr.chase .av{background:#efe2d7}
+.wgr .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.wgr .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.wgr .st{font-weight:700}.wgr .st.chase{color:var(--late)}.wgr .st.chk{color:var(--late)}.wgr .st.ok{color:#5f7a83}
+.wgseg{display:flex;border:1px solid var(--soft);border-radius:999px;overflow:hidden}
+.wgseg button{border:0;border-radius:0;min-height:32px;padding:0 11px;font:700 11px Aileron;background:#fff;color:var(--mute)}
+.wgseg button+button{border-left:1px solid var(--soft)}
+.wgseg button.on.yes{background:#7a8b93;color:#fff}.wgseg button.on.maybe{background:#e3d9ce;color:var(--plum)}.wgseg button.on.no{background:#e7c9b8;color:var(--plum)}
+.wgr .ml{display:flex;flex-wrap:wrap;gap:6px}
+.wgr .ml label{display:flex;flex-direction:column;font:700 9.5px Aileron;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);gap:2px}
+.wgr .ml input{width:46px;border:1px solid var(--soft);border-radius:8px;padding:5px 6px;font:400 14px Aileron;background:var(--bg);color:var(--plum)}
+.wgr .ml .inv{flex-direction:row;align-items:center;gap:6px;font-size:11px}
+.wgr .x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute)}
+.wgms{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.wgm{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:16px}
+.wgm b{font:400 44px "Playfair Display",serif;line-height:1;display:block}.wgm span{font-size:12px;color:var(--mute)}
+.wgm .pl{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.wgm .pl i{width:14px;height:14px;border-radius:50%;border:3px double #b8b4b0}
+.wgchk{margin:12px 0 18px;padding:12px 16px;border-radius:16px;background:var(--mist);font-size:13px}.wgchk.bad{background:#f3e6df;color:var(--late)}
+.wggr{display:grid;gap:10px}
+.wgg{display:grid;grid-template-columns:160px minmax(0,1fr) 110px;gap:12px;align-items:center}
+.wgg b{font:400 16px "Playfair Display",serif}
+.wgg .sb{display:flex;height:22px;border-radius:9px;overflow:hidden;background:var(--bg)}
+.wgg .sb i{display:block;height:100%}
+.wgg span{font-size:12px;color:var(--mute);text-align:right}
+.wggf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.wgtc{background:#fff;border:1px solid var(--soft);border-radius:6px 22px 22px 22px;padding:14px 16px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.wgtc:before{content:"";position:absolute;left:0;top:0;width:40px;height:4px;background:#c9d4da}
+.wgtc.ok:before{background:#7a8b93}.wgtc.late:before{background:var(--late)}
+.wgtc b{font:400 17px "Playfair Display",serif}.wgtc small{font-size:11.5px;color:var(--mute)}
+.wgtc .ac{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.wgtc label{display:flex;align-items:center;gap:6px;font-size:12px}
+.wgtc input{width:18px;height:18px;accent-color:#7a8b93}
+.wgtc .x{border:0;min-height:24px;width:24px;padding:0;color:var(--mute)}
+@media (max-width:900px){.wgh{grid-template-columns:1fr}.wgr{grid-template-columns:40px minmax(0,1fr) 26px}.wgr .wgseg,.wgr .ml{grid-column:1/-1}.wgr .av{width:40px;height:40px}.wgg{grid-template-columns:1fr 90px}.wgg .sb{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
 <body>
 <div class="wrap">
  <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/wedding-guests/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
  <div class="head"><h1>Guest <span class="sig">list</span></h1><span class="lab" id="when"></span></div>
- <section class="hero" id="hero"></section>
- <section class="cols">
-  <div class="panel"><div class="sec"><h2>Every <span class="sig">invitation</span></h2><span class="lab" id="gnote"></span></div>
-   <div class="addg"><label class="lab">name<input id="a-n" maxlength="40"></label><label class="lab">group<select id="a-g"></select></label><label class="lab">adults<input id="a-a" inputmode="numeric" value="2"></label><label class="lab">children<input id="a-k" inputmode="numeric" value="0"></label><button class="solid" id="a-add">Add</button></div>
-   <div class="chips" id="chips"></div><div id="list"></div></div>
-  <div>
-   <div class="panel"><div class="sec"><h2>Meal <span class="sig">count</span></h2></div><div id="meals"></div></div>
-   <div class="panel"><div class="sec"><h2>By <span class="sig">group</span></h2></div><div id="groups"></div></div>
-   <div class="panel"><div class="sec"><h2>Gifts <span class="sig">and thank-yous</span></h2></div>
-    <div class="addf"><label class="lab">from<select id="f-f"></select></label><label class="lab">gift<input id="f-g" maxlength="40"></label><label class="lab">value<input id="f-v" inputmode="decimal"></label><button class="solid" id="f-add">Add</button></div>
-    <div id="gifts"></div></div>
-  </div>
- </section>
+ <section class="wgh"><div class="wgc" id="crowd"></div><div class="wgf" id="funnel"></div></section>
+ <div class="seg" id="seg"><button data-v="inv" class="on">Invitations</button><button data-v="meal">Meals and groups</button><button data-v="gift">Gifts</button></div>
+ <div class="wgv on" id="v-inv"><div class="panel"><div class="sec"><h2>Every <span class="sig">invitation</span></h2><span class="lab" id="gnote"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 90px 90px auto"><label class="lab">name<input id="a-n" maxlength="40"></label><label class="lab">group<select id="a-g"></select></label><label class="lab">adults<input id="a-a" inputmode="numeric" value="2"></label><label class="lab">children<input id="a-k" inputmode="numeric" value="0"></label><button class="solid" id="a-add">Add</button></div>
+  <div class="chips" id="chips" style="margin:6px 0 12px"></div><div class="wgl" id="list"></div></div></div>
+ <div class="wgv" id="v-meal"><div class="panel"><div class="sec"><h2>Meal <span class="sig">count</span></h2><span class="lab">from the guests who said yes</span></div><div id="meals"></div>
+  <div class="sec" style="margin-top:8px"><h2>By <span class="sig">group</span></h2><span class="lab"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#7a8b93"></i> coming <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e3d9ce;margin-left:8px"></i> waiting <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e7c9b8;margin-left:8px"></i> can't come</span></div><div class="wggr" id="groups"></div></div></div>
+ <div class="wgv" id="v-gift"><div class="panel"><div class="sec"><h2>Gifts <span class="sig">and thank-yous</span></h2><span class="lab" id="fnote"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 110px auto"><label class="lab">from<select id="f-f"></select></label><label class="lab">gift<input id="f-g" maxlength="40"></label><label class="lab">value<input id="f-v" inputmode="decimal"></label><button class="solid" id="f-add">Add</button></div>
+  <div class="wggf" id="gifts"></div></div></div>
 </div>
 <footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
 <div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
@@ -151,23 +237,39 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const people=g=>g.i?(+g.a||0)+(+g.k||0):0;
 function st(g){if(!g.i)return ["not invited",""];if(g.r=="yes"){const m=g.m.reduce((a,b)=>a+(+b||0),0);return m!=(+g.ca||0)+(+g.ck||0)?["check meals","chk"]:["coming ✓","ok"]}if(g.r=="no")return ["can't come",""];if(S.rsvp&&todayISO()>S.rsvp)return ["chase","chase"];return [g.r=="maybe"?"maybe":"waiting",""]}
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of invitations replied"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">REPLIED</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+
+let VIEW="inv";
 function render(){save();const G=S.guests,inv=G.filter(g=>g.i),invP=inv.reduce((a,g)=>a+people(g),0),yes=inv.filter(g=>g.r=="yes"),coming=yes.reduce((a,g)=>a+(+g.ca||0)+(+g.ck||0),0),no=inv.filter(g=>g.r=="no"),wait=inv.filter(g=>!g.r||g.r=="maybe"),replied=inv.length-wait.length;
  $("when").textContent=S.date?dd(S.date)+(S.rsvp?" · RSVP by "+dd(S.rsvp):""):"add your date in Settings";
- $("hero").innerHTML=`<div><span class="k">${esc(S.who||"your wedding")} · coming</span><div class="big num">${coming}</div><span class="sub">of ${invP} invited</span></div>
-  <div class="hstats"><div><span class="k">invitations</span><b class="num">${inv.length}</b><small>${S.target?(S.target-invP>=0?(S.target-invP)+" places free":(invP-S.target)+" over target"):"set a target"}</small></div><div><span class="k">can't come</span><b class="num">${no.reduce((a,g)=>a+people(g),0)}</b><small>${no.length} invitations</small></div><div><span class="k">waiting</span><b class="num">${wait.length}</b><small>${S.rsvp?(days(S.rsvp)<0?"RSVP date passed":days(S.rsvp)+" days to RSVP"):"invitations"}</small></div></div>${ring(inv.length?replied/inv.length:0)}`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["inv","meal","gift"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const chase=S.rsvp&&todayISO()>S.rsvp;
+ const fig=(c,k)=>`<svg class="pp ${k?"k":""}" viewBox="0 0 20 30" style="color:${c}"><use href="#wgp"/></svg>`,O=[];
+ inv.forEach(g=>{if(g.r=="yes"){for(let j=0;j<(+g.ca||0);j++)O.push([0,"#e6e0d9",0]);for(let j=0;j<(+g.ck||0);j++)O.push([0,"#e6e0d9",1])}else{const o=g.r=="no"?[4,"rgba(255,255,255,.22)"]:g.r=="maybe"?[2,"#8a7c73"]:chase?[3,"#a07b66"]:[1,"#a2948b"];for(let j=0;j<(+g.a||0);j++)O.push([o[0],o[1],0]);for(let j=0;j<(+g.k||0);j++)O.push([o[0],o[1],1])}});
+ O.sort((a,b)=>a[0]-b[0]);const dots=`<svg width="0" height="0" style="position:absolute"><symbol id="wgp" viewBox="0 0 20 30"><circle cx="10" cy="7" r="6" fill="currentColor"/><path d="M1 30 v-7 a9 9 0 0 1 18 0 v7z" fill="currentColor"/></symbol></svg>`+O.map(o=>fig(o[1],o[2])).join("");
+ $("crowd").innerHTML=`<div class="top"><div><span class="k">${esc(S.who||"your wedding")} · coming</span><div class="big num">${coming}<small>of ${invP} invited</small></div></div><div class="lg"><span><i style="background:#e6e0d9"></i>coming</span><span><i style="background:#a2948b"></i>waiting</span>${chase?'<span><i style="background:#a07b66"></i>to chase</span>':""}<span><i style="background:rgba(255,255,255,.22)"></i>can't come</span></div></div>
+  <div class="wgdots" title="one dot per person, smaller dots are children">${dots}</div>`;
+ const rows=[["invited",invP,"#e6e0d9"],["replied",inv.filter(g=>g.r&&g.r!="maybe").reduce((a,g)=>a+people(g),0),"#dde4e8"],["coming",coming,"#c9d4da"]],mx=Math.max(1,invP);
+ $("funnel").innerHTML=`<span class="k">from invitation to yes</span><div class="wgfun">${rows.map(([l,v,c])=>`<div style="width:${Math.max(45,v/mx*100).toFixed(0)}%;background:${c}"><span>${l}</span><b class="num">${v}</b></div>`).join("")}</div>
+  <div class="ft"><span>${inv.length} invitations · ${Math.round(inv.length?replied/inv.length*100:0)}% replied</span><span>${S.target?(S.target-invP>=0?(S.target-invP)+" places free of "+S.target:(invP-S.target)+" over the target of "+S.target):"set a target in Settings"}</span><span>${S.rsvp?(days(S.rsvp)<0?"RSVP date passed":days(S.rsvp)+" days to RSVP"):""}</span></div>`;
  $("a-g").innerHTML=S.groups.map(g=>`<option>${esc(g)}</option>`).join("");
  $("f-f").innerHTML=G.map(g=>`<option>${esc(g.n)}</option>`).join("");
  $("chips").innerHTML=["all","coming","waiting","can't come","not invited"].map(c=>`<button class="${FIL==c?"on":""}" data-f="${c}">${c}</button>`).join("");
  const pass=g=>{const s=st(g)[0];return FIL=="all"||(FIL=="coming"&&g.i&&g.r=="yes")||(FIL=="waiting"&&["waiting","maybe","chase"].includes(s))||FIL==s};
  $("gnote").textContent=`${G.length} on your list · ${invP} people invited`;
- $("list").innerHTML=G.map((g,i)=>({...g,_i:i})).filter(pass).map(g=>{const s=st(g);return `<div class="gst ${g.i?"":"off"}"><span class="nm">${esc(g.n)}<small>${esc(g.g||"")} · ${g.a} adult${g.a==1?"":"s"}${g.k?" · "+g.k+" child"+(g.k==1?"":"ren"):""} · <span class="st ${s[1]}">${s[0]}</span></small></span>
-  <select data-r="${g._i}" class="${g.r}" aria-label="reply">${["","yes","no","maybe"].map(o=>`<option value="${o}" ${g.r==o?"selected":""}>${o||(g.i?"no reply":"B-list")}</option>`).join("")}</select>
-  <span class="meals">${g.r=="yes"?`<label>adults<input data-ca="${g._i}" value="${g.ca||0}" inputmode="numeric"></label><label>children<input data-ck="${g._i}" value="${g.ck||0}" inputmode="numeric"></label>`+S.meals.map((m,j)=>`<label>${esc(m)}<input data-m="${g._i}" data-j="${j}" value="${g.m[j]||0}" inputmode="numeric"></label>`).join(""):`<label><input type="checkbox" data-i="${g._i}" ${g.i?"checked":""} style="width:18px;height:18px;accent-color:#788991"> invited</label>`}</span>
+ $("list").innerHTML=G.map((g,i)=>({...g,_i:i})).filter(pass).map(g=>{const s=st(g),ini=(g.n||"?").replace(/^the /i,"").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  return `<div class="wgr ${g.i?"":"off"} ${g.r=="yes"?"yes":g.r=="no"?"no":s[1]=="chase"?"chase":""}"><span class="av">${esc(ini)}</span><span class="nm">${esc(g.n)}<small>${esc(g.g||"")} · ${g.a} adult${g.a==1?"":"s"}${g.k?" · "+g.k+" child"+(g.k==1?"":"ren"):""} · <span class="st ${s[1]}">${s[0]}</span></small></span>
+  ${g.i?`<span class="wgseg">${["yes","maybe","no"].map(o=>`<button class="${o} ${g.r==o?"on":""}" data-rr="${g._i}:${o}">${o}</button>`).join("")}</span>`:"<span></span>"}
+  <span class="ml">${g.r=="yes"&&g.i?`<label>adults<input data-ca="${g._i}" value="${g.ca||0}" inputmode="numeric"></label><label>children<input data-ck="${g._i}" value="${g.ck||0}" inputmode="numeric"></label>`+S.meals.map((m,j)=>`<label>${esc(m)}<input data-m="${g._i}" data-j="${j}" value="${g.m[j]||0}" inputmode="numeric"></label>`).join(""):`<label class="inv"><input type="checkbox" data-i="${g._i}" ${g.i?"checked":""} style="width:18px;height:18px;accent-color:#788991"> ${g.i?"invited":"B-list: tick to invite"}</label>`}</span>
   <button class="x" data-x="${g._i}" aria-label="delete invitation">×</button></div>`}).join("")||`<p class="lab">Nobody here.</p>`;
  const mt=S.meals.map((m,j)=>yes.reduce((a,g)=>a+(+g.m[j]||0),0)),ms=mt.reduce((a,b)=>a+b,0);
- $("meals").innerHTML=S.meals.map((m,j)=>`<div class="row"><span>${esc(m)}</span><b class="num">${mt[j]}</b></div>`).join("")+`<p class="foot">${ms==coming?"Meals match the guests coming.":"Meals ("+ms+") and guests coming ("+coming+") don't match yet."}</p>`;
- $("groups").innerHTML=S.groups.map(gr=>{const L=inv.filter(g=>g.g==gr),p=L.reduce((a,g)=>a+people(g),0),c=L.filter(g=>g.r=="yes").reduce((a,g)=>a+(+g.ca||0)+(+g.ck||0),0);return `<div class="row"><span>${esc(gr)}</span><span class="lab">${c} of ${p} coming</span></div>`}).join("");
- $("gifts").innerHTML=S.gifts.map((f,k)=>{const late=!f.t&&f.d&&days(f.d)<-14;return `<div class="gift"><input type="checkbox" data-t="${k}" ${f.t?"checked":""} aria-label="thank-you sent"><span>${esc(f.g)} <span class="lab">· ${esc(f.f)}</span><br><span class="lab ${late?"neg":""}">${f.t?"thanked ✓":late?"thank-you overdue":"to thank"}${f.d?" · arrived "+dd(f.d):""}</span></span><span class="num">${f.v?Math.round(f.v).toLocaleString("en-GB"):""}</span><button class="x" style="border:0;min-height:26px;width:26px;padding:0;color:var(--mute)" data-xf="${k}" aria-label="delete gift">×</button></div>`}).join("")||`<p class="lab">No gifts yet.</p>`}
+ $("meals").innerHTML=`<div class="wgms">${S.meals.map((m,j)=>`<div class="wgm"><span>${esc(m)}</span><b class="num">${mt[j]}</b><div class="pl">${"<i></i>".repeat(Math.min(mt[j],60))}</div></div>`).join("")}</div><div class="wgchk ${ms==coming?"":"bad"}">${ms==coming?"✓ Meals match the "+coming+" guests coming.":"Meals ("+ms+") and guests coming ("+coming+") don't match yet: check the invitations marked check meals."}</div>`;
+ $("groups").innerHTML=S.groups.map(gr=>{const L=inv.filter(g=>g.g==gr),p=L.reduce((a,g)=>a+people(g),0),c=L.filter(g=>g.r=="yes").reduce((a,g)=>a+(+g.ca||0)+(+g.ck||0),0),n=L.filter(g=>g.r=="no").reduce((a,g)=>a+people(g),0),w=Math.max(0,p-c-n),t=Math.max(1,p);
+  return `<div class="wgg"><b>${esc(gr)}</b><span class="sb"><i style="width:${c/t*100}%;background:#7a8b93"></i><i style="width:${w/t*100}%;background:#e3d9ce"></i><i style="width:${n/t*100}%;background:#e7c9b8"></i></span><span>${c} of ${p} coming</span></div>`}).join("");
+ const th=S.gifts.filter(f=>f.t).length;$("fnote").textContent=`${S.gifts.length} gifts · ${th} thanked`;
+ $("gifts").innerHTML=S.gifts.map((f,k)=>{const late=!f.t&&f.d&&days(f.d)<-14;return `<div class="wgtc ${f.t?"ok":late?"late":""}"><b>${esc(f.g)}</b><small>from ${esc(f.f)}${f.d?" · arrived "+dd(f.d):""}</small><small class="${late?"neg":""}">${f.t?"thanked ✓":late?"thank-you overdue":"to thank"}</small>
+  <div class="ac"><label><input type="checkbox" data-t="${k}" ${f.t?"checked":""} aria-label="thank-you sent"> thank-you sent</label><span><span class="num">${f.v?Math.round(f.v).toLocaleString("en-GB"):""}</span><button class="x" data-xf="${k}" aria-label="delete gift">×</button></span></div></div>`}).join("")||`<p class="lab">No gifts yet.</p>`}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(!b)return;const [i,o]=b.dataset.rr.split(":"),g=S.guests[+i];g.r=g.r==o?"":o;if(g.r=="yes"&&!g.ca&&!g.ck){g.ca=g.a;g.ck=g.k}render()});
 document.querySelector(".chips")||0;
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){FIL=b.dataset.f;render()}});
 $("list").addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.r!=null){const g=S.guests[+d.r];g.r=t.value;if(t.value=="yes"&&!g.ca&&!g.ck){g.ca=g.a;g.ck=g.k}render()}else if(d.ca!=null){S.guests[+d.ca].ca=int(t.value);render()}else if(d.ck!=null){S.guests[+d.ck].ck=int(t.value);render()}else if(d.m!=null){S.guests[+d.m].m[+d.j]=int(t.value);render()}else if(d.i!=null){S.guests[+d.i].i=t.checked;render()}});
