@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto Portfolio · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/crypto/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Crypto <span class="sig">portfolio</span></h1><span class="lab" id="upd"></span></div>
+ <section class="hero" id="hero"></section>
+ <section class="panel"><div class="sec"><h2>Your <span class="sig">coins</span></h2><span>type today's price: nothing here is live</span></div>
+  <div class="coin h"><span>coin</span><span class="hide">you hold</span><span class="hide">avg price</span><span class="hide">invested</span><span>price</span><span>value</span><span>gain</span></div>
+  <div id="coins"></div><div class="tot" id="ctot"></div></section>
+ <section class="cols">
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">trade</span></h2><span id="tnote"></span></div>
+   <div class="add"><label class="lab">date<input id="t-d" type="date"></label><label class="lab">coin<select id="t-c"></select></label><label class="lab">type<select id="t-y"><option>buy</option><option>sell</option></select></label>
+    <label class="lab">coins<input id="t-q" inputmode="decimal"></label><label class="lab">price each<input id="t-p" inputmode="decimal"></label><label class="lab">fee<input id="t-f" inputmode="decimal"></label><button class="solid" id="t-add">Add</button></div>
+   <div class="list" id="trades"></div></div>
+  <div class="panel"><div class="sec"><h2>Value <span class="sig">log</span></h2><button class="pill" id="logit">Log today</button></div>
+   <div class="chart" id="chart"></div><div class="legend"><span><i style="background:#7a8b93"></i>value</span><span><i style="background:#b8b4b0"></i>invested</span></div>
+   <p class="foot">Once a month, tap Log today to save your value and what you've invested.</p></div>
+ </section>
+ <div class="note">A tracker for your own numbers: it isn't financial or investment advice, and it doesn't tell you what to buy or sell. The example uses made-up prices.</div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+  <label><span class="lab">New coin name</span><input id="s-cn" maxlength="20"></label>
+  <label><span class="lab">Ticker</span><input id="s-ct" maxlength="8"></label>
+ </div>
+ <div class="acts"><button class="solid" id="s-cadd">Add coin</button><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">Average price = everything you paid for a coin, fees included, divided by the coins bought. Invested = the coins you hold at that average price. Gains taken = what you received from sells minus their cost. Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-crypto";
+const RAW={"c": [["Bitcoin", "BTC", 84500], ["Ethereum", "ETH", 3150], ["Solana", "SOL", 142], ["Cardano", "ADA", 0.68], ["Polkadot", "DOT", 5.2], ["Chainlink", "LINK", 15.8]], "t": [["2025-01-12", "Bitcoin", "buy", 0.02, 92000, 3.5], ["2025-02-08", "Ethereum", "buy", 0.5, 2700, 2], ["2025-03-15", "Bitcoin", "buy", 0.015, 80000, 2.5], ["2025-04-05", "Solana", "buy", 5, 120, 1], ["2025-05-10", "Cardano", "buy", 800, 0.7, 1], ["2025-06-14", "Ethereum", "buy", 0.4, 2500, 1.5], ["2025-07-19", "Polkadot", "buy", 60, 4.2, 0.8], ["2025-08-23", "Bitcoin", "buy", 0.01, 105000, 2], ["2025-09-06", "Chainlink", "buy", 25, 22, 1], ["2025-10-11", "Solana", "sell", 2, 200, 0.8], ["2025-11-15", "Ethereum", "buy", 0.3, 3400, 1.5], ["2025-12-13", "Bitcoin", "buy", 0.012, 88000, 2], ["2026-02-07", "Cardano", "buy", 500, 0.45, 0.8], ["2026-04-11", "Chainlink", "buy", 15, 13, 0.6], ["2026-06-13", "Solana", "buy", 3, 150, 0.8], ["2026-08-08", "Polkadot", "sell", 20, 6.1, 0.5], ["2026-10-10", "Bitcoin", "buy", 0.008, 95000, 1.5], ["2026-11-14", "Ethereum", "buy", 0.2, 3000, 1]], "l": [["2025-02-01", 1843, 1843], ["2025-03-01", 2972, 3196], ["2025-04-01", 3782, 4398], ["2025-05-01", 4749, 4999], ["2025-06-01", 5782, 5560], ["2025-07-01", 7349, 6562], ["2025-08-01", 8041, 6814], ["2025-09-01", 9597, 7866], ["2025-10-01", 9175, 8417], ["2025-11-01", 9403, 8177], ["2025-12-01", 9382, 9198], ["2026-01-01", 9846, 10256], ["2026-02-01", 9231, 10256], ["2026-03-01", 10168, 10482], ["2026-04-01", 11006, 10482], ["2026-05-01", 10678, 10678], ["2026-06-01", 10037, 10678], ["2026-07-01", 11439, 11106], ["2026-08-01", 12217, 11106], ["2026-09-01", 11683, 11022], ["2026-10-01", 12344, 11022], ["2026-11-01", 12726, 11783], ["2026-12-01", 12880, 12384]]};
+const $=id=>document.getElementById(id);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round(v||0);return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const sg=v=>{const n=Math.round(v||0);return (n>0?"+":n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const fmt=v=>Math.round(v||0).toLocaleString("en-GB");
+const pf=v=>v==null?"–":(+v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:Math.abs(v)<1?4:2});
+const qf=v=>(+(+v).toFixed(8)).toLocaleString("en-GB",{maximumFractionDigits:8});
+const pct=v=>(v>0?"+":"")+(v*100).toFixed(1)+"%";
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dd=s=>{const p=(s||"").split("-");return p.length<3?"":(+p[2])+" "+MS[+p[1]-1]+" "+p[0].slice(2)};
+const COL=["#c9d4da","#7a8b93","#e3d9ce","#a07b66","#b8b4b0","#a9b6bd","#e6e0d9","#8e9ba2"];
+const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+function demo(){return {v:1,who:"Alex",cur:"€",sample:true,coins:RAW.c.map(c=>({n:c[0],t:c[1],p:c[2],u:"2026-12-12"})),trades:RAW.t.map(t=>({d:t[0],c:t[1],y:t[2],q:t[3],p:t[4],f:t[5]})),log:RAW.l.map(l=>({d:l[0],v:l[1],i:l[2]}))}}
+function blank(){return {v:1,who:"",cur:"€",coins:[],trades:[],log:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.coins))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function calc(){const C=S.coins.map((c,i)=>{const T=S.trades.filter(t=>t.c==c.n),B=T.filter(t=>t.y!="sell"),SE=T.filter(t=>t.y=="sell");
+  const bq=B.reduce((a,t)=>a+(+t.q||0),0),bc=B.reduce((a,t)=>a+(+t.q||0)*(+t.p||0)+(+t.f||0),0),sq=SE.reduce((a,t)=>a+(+t.q||0),0),sr=SE.reduce((a,t)=>a+(+t.q||0)*(+t.p||0)-(+t.f||0),0);
+  const hold=+(bq-sq).toFixed(8),avg=bq?bc/bq:null,inv=avg==null?0:Math.max(0,hold)*avg,price=c.p==null||c.p===""?null:+c.p,val=price==null?null:Math.max(0,hold)*price;
+  return {...c,i,hold,avg,inv,price,val,gain:val==null?null:val-inv,taken:sq?sr-sq*(avg||0):null}});
+  const inv=C.reduce((a,c)=>a+c.inv,0),val=C.reduce((a,c)=>a+(c.val||0),0),gain=C.reduce((a,c)=>a+(c.gain||0),0),taken=C.reduce((a,c)=>a+(c.taken||0),0);
+  return {C,inv,val,gain,taken}}
+function donut(C,val){const R=60,L=2*Math.PI*R;let off=0;const segs=C.filter(c=>c.val>0).map((c,k)=>{const f=c.val/val,s=`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${COL[k%COL.length]}" stroke-width="20" stroke-dasharray="${(f*L).toFixed(2)} ${L.toFixed(2)}" stroke-dashoffset="${(-off*L).toFixed(2)}" transform="rotate(-90 75 75)"><title>${esc(c.n)} ${(f*100).toFixed(0)}%</title></circle>`;off+=f;return s}).join("");
+  return `<svg class="donut" viewBox="0 0 150 150" role="img" aria-label="how your portfolio is split"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="20"/>${segs}<text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">COINS</text><text x="75" y="94" text-anchor="middle" fill="#fff" font-size="24" font-family="Playfair Display,serif">${C.filter(c=>c.hold>0).length}</text></svg>`}
+function chart(){const L=S.log.filter(l=>l.d).sort((a,b)=>a.d.localeCompare(b.d));if(L.length<2)return `<p class="lab">Log your value a couple of times to see the chart.</p>`;
+  const W=520,H=230,P=[16,12,26,44],mx=Math.max(...L.map(l=>Math.max(+l.v||0,+l.i||0)))*1.08||1,x=k=>P[3]+k*(W-P[1]-P[3])/(L.length-1),y=v=>H-P[2]-(v/mx)*(H-P[0]-P[2]);
+  const line=(k,col,dash)=>`<polyline fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':""} points="${L.map((l,j)=>x(j).toFixed(1)+","+y(+l[k]||0).toFixed(1)).join(" ")}"/>`;
+  const ticks=[0,.25,.5,.75,1].map(f=>`<line x1="${P[3]}" x2="${W-P[1]}" y1="${y(mx*f/1.08)}" y2="${y(mx*f/1.08)}" stroke="#eee"/><text x="${P[3]-6}" y="${y(mx*f/1.08)+4}" text-anchor="end" font-size="10" fill="#8f8a85">${fmt(mx*f/1.08)}</text>`).join("");
+  const step=Math.ceil(L.length/6),lab=L.map((l,j)=>j%step?"":`<text x="${x(j)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#8f8a85">${MS[+l.d.slice(5,7)-1]} ${l.d.slice(2,4)}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="value and invested over time">${ticks}${line("i","#b8b4b0",1)}${line("v","#7a8b93")}${lab}</svg>`}
+function render(){save();const R=calc(),{C}=R;
+  const last=S.coins.map(c=>c.u).filter(Boolean).sort().pop();$("upd").textContent=last?"prices updated "+dd(last):"type your prices below";
+  $("hero").innerHTML=`<div><span class="k">${esc(S.who?S.who+" · ":"")}value today</span><div class="big num">${money(R.val)}</div><span class="sub">at the prices you typed</span></div>
+   <div class="hstats"><div><span class="k">invested</span><b class="num">${money(R.inv)}</b><small>in what you hold</small></div><div><span class="k">on paper</span><b class="num">${sg(R.gain)}</b><small>${R.inv?pct(R.gain/R.inv):""}</small></div><div><span class="k">taken</span><b class="num">${sg(R.taken)}</b><small>from sells</small></div></div>
+   ${donut(C,R.val)}`;
+  $("coins").innerHTML=C.map(c=>{const sh=R.val&&c.val?c.val/R.val:0;return `<div class="coin"><span class="nm">${esc(c.n)}<small>${esc(c.t||"")}${c.hold<0?' · <span class="neg">sold more than bought</span>':""}</small></span>
+   <span class="hide num">${qf(c.hold)}</span><span class="hide num">${pf(c.avg)}</span><span class="hide num">${fmt(c.inv)}</span>
+   <input data-p="${c.i}" inputmode="decimal" value="${c.price==null?"":pf(c.price)}" aria-label="${esc(c.n)} price" placeholder="price">
+   <span class="num">${c.val==null?"–":fmt(c.val)}<span class="sh"><i style="width:${(sh*100).toFixed(0)}%"></i></span></span>
+   <span class="num ${c.gain<0?"neg":"pos"}">${c.gain==null?"–":(c.gain>0?"+":"")+fmt(c.gain)}<small class="lab" style="display:block;font-weight:400">${c.inv&&c.gain!=null?pct(c.gain/c.inv):""}</small></span></div>`}).join("")||`<p class="lab">Add your first coin in Settings.</p>`;
+  $("ctot").innerHTML=`<span>invested <b class="num">${money(R.inv)}</b></span><span>value <b class="num">${money(R.val)}</b></span><span>gain on paper <b class="num">${sg(R.gain)}</b></span><span>gains taken <b class="num">${sg(R.taken)}</b></span>`;
+  $("t-c").innerHTML=S.coins.map(c=>`<option>${esc(c.n)}</option>`).join("");
+  const neg=new Set(C.filter(c=>c.hold<0).map(c=>c.n));
+  $("trades").innerHTML=S.trades.map((t,i)=>({...t,i})).sort((a,b)=>(b.d||"").localeCompare(a.d||"")).map(t=>{const tot=(+t.q||0)*(+t.p||0)+(t.y=="sell"?-1:1)*(+t.f||0);
+   return `<div class="tr"><span class="lab">${dd(t.d)}</span><span>${esc(t.c)} <span class="lab">· ${qf(t.q)} at ${pf(t.p)}</span></span><span class="ty ${t.y}">${t.y}</span><span class="num">${fmt(tot)}</span><button class="x" data-x="${t.i}" aria-label="delete trade">×</button>${t.y=="sell"&&neg.has(t.c)?'<span class="warn">more than you hold</span>':""}</div>`}).join("")||`<p class="lab">No trades yet.</p>`;
+  const fees=S.trades.reduce((a,t)=>a+(+t.f||0),0);$("tnote").textContent=`${S.trades.length} trades · fees ${money(fees)}`;
+  $("chart").innerHTML=chart()}
+$("coins").addEventListener("change",e=>{const p=e.target.dataset.p;if(p==null)return;S.coins[+p].p=num(e.target.value);S.coins[+p].u=todayISO();render()});
+$("t-d").value=todayISO();
+$("t-add").onclick=()=>{const q=num($("t-q").value),p=num($("t-p").value);if(!$("t-c").value||!q||p==null)return;S.trades.push({d:$("t-d").value||todayISO(),c:$("t-c").value,y:$("t-y").value,q,p,f:num($("t-f").value)||0});["t-q","t-p","t-f"].forEach(i=>$(i).value="");render()};
+$("trades").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x&&confirm("Delete this trade?")){S.trades.splice(+x.dataset.x,1);render()}});
+$("logit").onclick=()=>{const R=calc(),d=todayISO();S.log=S.log.filter(l=>l.d!=d);S.log.push({d,v:Math.round(R.val),i:Math.round(R.inv)});render()};
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-cur").value=S.cur;$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("s-cur").onchange=e=>{S.cur=e.target.value;save()};
+$("s-cadd").onclick=()=>{const n=$("s-cn").value.trim();if(!n||S.coins.some(c=>c.n==n))return;S.coins.push({n,t:$("s-ct").value.trim().toUpperCase(),p:null,u:""});$("s-cn").value="";$("s-ct").value="";close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.coins))throw 0;S=o;close()}catch(e){alert("That doesn't look like Crypto Portfolio data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own portfolio?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>
