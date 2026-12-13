@@ -80,49 +80,121 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
 .ring{width:150px;height:150px}
 @media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
 </style>
 <style>
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.tcard{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
-.tcard .th{background:var(--plum);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tcard .th b{font:400 17px "Playfair Display",serif;letter-spacing:.02em}.tcard .th span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e6e0d9}
-.tcard .ts{background:var(--mist);font-size:12px;font-weight:700;padding:6px 12px;display:flex;justify-content:space-between}
-.tcard.full .ts{color:#788991}.tcard.over .ts{color:var(--late);background:#f3e6df}
-.seats{list-style:none;margin:0;padding:6px 12px 8px;flex:1}
-.seats li{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #f0ece8;padding:5px 0;font:400 15px "Playfair Display",serif}
-.seats li small{font:400 11px Aileron;color:var(--mute)}
-.seats li button{border:0;min-height:24px;width:24px;padding:0;color:var(--mute);font-size:15px}
-.seats li.free{color:#c6bfb8;font-style:italic;font-size:13px}
-.tcard .tm{background:var(--sand);font-size:11px;padding:6px 12px;color:var(--plum);text-align:center}
-.tcard .tx{border:0;background:transparent;color:#e6e0d9;min-height:22px;padding:0 4px;font-size:15px}
-.un{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8}
-.un .nm{font:400 16px "Playfair Display",serif}.un .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
-.un select{width:100%;border:1px solid var(--line);border-radius:99px;background:#fff;min-height:34px;padding:0 10px;font-size:13px}
-.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px}
-.adds.g{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto}.adds.t{grid-template-columns:minmax(0,1.5fr) 70px minmax(0,1fr) auto}
-.adds input,.adds select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
-.ok{color:#788991;font-weight:700}
-@media(max-width:900px){.adds.g,.adds.t{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.tgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.tgrid{grid-template-columns:1fr}}
-</style></head>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.wsk{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.wsk div{flex:1;min-width:140px;background:#fff;border:1px solid var(--soft);border-radius:20px;padding:12px 16px}
+.wsk div.dk{background:var(--plum);color:#fff;border-color:var(--plum);flex:1.4}
+.wsk span{font:700 10px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.wsk .dk span{color:#e6e0d9}
+.wsk b{display:block;font:400 30px/1.05 "Playfair Display",serif;margin-top:4px}.wsk small{font-size:11.5px;color:var(--mute)}.wsk .dk small{color:#e6e0d9}
+.wsv{display:none}.wsv.on{display:block}
+.wsfp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+.wsroom{background:#fff;border:1px solid var(--soft);border-radius:28px;padding:14px;position:relative}
+.wsroom svg{width:100%;height:auto;display:block}
+.wsroom svg .tb{cursor:pointer}
+.wsroom .hint{position:absolute;left:18px;top:14px;font:700 10.5px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wsroom .hint.on{color:var(--late)}
+.wsleg{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--mute);padding:6px 6px 2px}.wsleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.wsside{display:grid;gap:12px}
+.wsdet{background:#fff;border:1px solid var(--soft);border-radius:24px;padding:16px}
+.wsdet h3{font:400 26px "Playfair Display",serif;line-height:1;display:flex;justify-content:space-between;align-items:baseline}.wsdet h3 small{font:400 12px Aileron;color:var(--mute)}
+.wsdet .bar2{height:8px;border-radius:9px;background:var(--bg);margin:10px 0;overflow:hidden}.wsdet .bar2 i{display:block;height:100%;background:#7a8b93}.wsdet .bar2.o i{background:var(--late)}
+.wsdet ol{list-style:none;margin:0;padding:0}
+.wsdet li{display:grid;grid-template-columns:12px minmax(0,1fr) 26px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f1ede9;font-size:13.5px}
+.wsdet li i{width:10px;height:10px;border-radius:50%}
+.wsdet li small{color:var(--mute);font-size:11px}
+.wsdet li button{border:0;min-height:24px;width:24px;padding:0;color:var(--mute)}
+.wsdet .ml{font-size:12px;color:var(--mute);margin-top:8px}
+.wstray{background:var(--bg);border-radius:24px;padding:14px}
+.wstray h4{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between}
+.wschips{display:flex;flex-wrap:wrap;gap:6px}
+.wschips button{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid var(--soft);font-size:12.5px;color:var(--plum)}
+.wschips button i{width:9px;height:9px;border-radius:50%}
+.wschips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.wstray .pk{margin-top:10px;font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wstray .pk select{border:1px solid var(--soft);border-radius:10px;padding:6px 8px;background:#fff;color:var(--plum);font:400 13px Aileron}
+.wstc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.wscard{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:14px}
+.wscard.full{background:var(--mist);border-color:var(--mist)}.wscard.over{border-color:#e7c9b8;background:#fbf3ee}
+.wscard .th{display:flex;justify-content:space-between;align-items:baseline}.wscard .th b{font:400 20px "Playfair Display",serif}.wscard .th span{font-size:11.5px;color:var(--mute)}
+.wscard .tx{border:0;min-height:22px;width:22px;padding:0;color:var(--mute);margin-left:4px}
+.wscard .dots{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.wscard .dots i{width:14px;height:14px;border-radius:50%}.wscard .dots i.e{border:1.5px dashed #b8b4b0}
+.wscard ol{list-style:none;padding:0;margin:0;font-size:12.5px}.wscard li{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f1ede9}
+.wscard li button{border:0;min-height:22px;width:22px;padding:0;color:var(--mute)}.wscard li small{color:var(--mute)}
+.wscard .tm{font-size:11.5px;color:var(--mute);margin-top:8px}
+.wsmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.wsmeal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wsmeal div{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:14px}.wsmeal b{display:block;font:400 38px "Playfair Display",serif;line-height:1}.wsmeal span{font-size:12px;color:var(--mute)}
+.wsgr{display:grid;gap:10px}
+.wsg{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}
+.wsg i{width:14px;height:14px;border-radius:50%}.wsg b{font:400 16px "Playfair Display",serif}.wsg span{font-size:12px;color:var(--mute)}
+.wsg .pb{grid-column:2/-1;height:6px;border-radius:9px;background:var(--bg);overflow:hidden}.wsg .pb u{display:block;height:100%}
+@media (max-width:900px){.wsfp,.wsmg{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <div class="wrap">
  <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/wedding-seating/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
  <div class="head"><h1>Seating <span class="sig">chart</span></h1><span class="lab" id="when"></span></div>
- <section class="hero" id="hero"></section>
- <section class="cols">
-  <div class="panel"><div class="sec"><h2>The <span class="sig">tables</span></h2><span class="lab" id="tnote"></span></div>
-   <div class="adds t"><label class="lab">table<input id="t-n" maxlength="30"></label><label class="lab">seats<input id="t-s" inputmode="numeric" value="8"></label><label class="lab">shape<select id="t-sh"><option>round</option><option>long</option><option>square</option><option>oval</option></select></label><button class="solid" id="t-add">Add table</button></div>
-   <div class="tgrid" id="tables"></div></div>
-  <div>
-   <div class="panel"><div class="sec"><h2>Without <span class="sig">a table</span></h2><span class="lab" id="unote"></span></div>
-    <div class="adds g"><label class="lab">name<input id="g-n" maxlength="40"></label><label class="lab">group<select id="g-g"></select></label><label class="lab">meal<select id="g-m"></select></label><button class="solid" id="g-add">Add guest</button></div>
-    <div id="un"></div></div>
-   <div class="panel"><div class="sec"><h2>Meals <span class="sig">for the caterer</span></h2></div><div id="meals"></div></div>
-   <div class="panel"><div class="sec"><h2>By <span class="sig">group</span></h2></div><div id="groups"></div></div>
-  </div>
- </section>
+ <section class="wsk" id="kpi"></section>
+ <div class="seg" id="seg"><button data-v="plan" class="on">Floor plan</button><button data-v="tabs">Tables</button><button data-v="mg">Meals and groups</button></div>
+ <div class="wsv on" id="v-plan"><div class="wsfp"><div class="wsroom"><span class="hint" id="hint"></span><div id="plan"></div><div class="wsleg" id="leg"></div></div>
+  <div class="wsside"><div class="wsdet" id="det"></div><div class="wstray"><h4><span>without a table</span><span id="unote"></span></h4><div id="un"></div>
+   <div class="adds" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);margin-top:12px"><label class="lab">name<input id="g-n" maxlength="40"></label><label class="lab">group<select id="g-g"></select></label><label class="lab">meal<select id="g-m"></select></label><button class="solid" id="g-add">Add guest</button></div></div></div></div></div>
+ <div class="wsv" id="v-tabs"><div class="panel"><div class="sec"><h2>The <span class="sig">tables</span></h2><span class="lab" id="tnote"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.4fr) 90px minmax(0,1fr) auto"><label class="lab">table<input id="t-n" maxlength="30"></label><label class="lab">seats<input id="t-s" inputmode="numeric" value="8"></label><label class="lab">shape<select id="t-sh"><option>round</option><option>long</option><option>square</option><option>oval</option></select></label><button class="solid" id="t-add">Add table</button></div>
+  <div class="wstc" id="tables"></div></div></div>
+ <div class="wsv" id="v-mg"><div class="wsmg"><div class="panel"><div class="sec"><h2>Meals <span class="sig">for the caterer</span></h2></div><div class="wsmeal" id="meals"></div></div><div class="panel"><div class="sec"><h2>By <span class="sig">group</span></h2></div><div class="wsgr" id="groups"></div></div></div></div>
 </div>
 <footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
 <div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
@@ -154,25 +226,55 @@ if(!S||!Array.isArray(S.guests)||!Array.isArray(S.tables))S=demo();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of guests seated"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">SEATED</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
 const opts=sel=>`<option value="">no table</option>`+S.tables.map(t=>`<option ${sel==t.n?"selected":""}>${esc(t.n)}</option>`).join("");
+
+let VIEW="plan",SELT=0,PICK=null;
+const GC=["#7a8b93","#a07b66","#c9d4da","#b8b4b0","#e3d9ce","#8e9ba2","#dde4e8","#60524b"];
+const gcol=g=>GC[Math.max(0,S.groups.indexOf(g))%GC.length];
+function plan(T,G){const W=760,long=T.map((t,k)=>({...t,k})).filter(t=>t.sh=="long"),rest=T.map((t,k)=>({...t,k})).filter(t=>t.sh!="long");
+ const cols=rest.length>6?4:3,rows=Math.ceil(rest.length/cols),top=long.length?120:40,cw=(W-40)/cols,rh=170,H=top+Math.max(1,rows)*rh+90;
+ const seatsOf=t=>G.map((g,i)=>({...g,_i:i})).filter(g=>g.t==t.n);
+ const drawRound=(t,cx,cy)=>{const L=seatsOf(t),s=Math.max(+t.s||0,L.length),r=38,sr=10,R=r+16,over=L.length>(+t.s||0),sel=t.k==SELT;
+  const seats=Array.from({length:s},(_,j)=>{const a=-Math.PI/2+j*2*Math.PI/s,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),g=L[j];return g?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sr}" fill="${gcol(g.g)}"><title>${esc(g.n)}</title></circle>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sr-1}" fill="#fff" stroke="#b8b4b0" stroke-dasharray="3 3"/>`}).join("");
+  const shape=t.sh=="square"?`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="10"`:t.sh=="oval"?`<ellipse cx="${cx}" cy="${cy}" rx="${r+6}" ry="${r-6}"`:`<circle cx="${cx}" cy="${cy}" r="${r}"`;
+  return `<g class="tb" data-tb="${t.k}">${seats}${shape} fill="${sel?"#60524b":over?"#f3e6df":"#f7f5f4"}" stroke="${over?"#a07b66":sel?"#60524b":"#e6e0d9"}" stroke-width="2"/><text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="Playfair Display,serif" font-size="14" fill="${sel?"#fff":"#60524b"}">${esc(t.n.length>11?t.n.slice(0,10)+"…":t.n)}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-family="Aileron" font-size="10" fill="${sel?"#e6e0d9":"#8f8a85"}">${L.length}/${+t.s||0}</text></g>`};
+ const drawLong=(t,cx,cy,w)=>{const L=seatsOf(t),s=Math.max(+t.s||0,L.length),sel=t.k==SELT,over=L.length>(+t.s||0),h=40;const per=Math.ceil(s/2);
+  const seats=Array.from({length:s},(_,j)=>{const side=j<per?-1:1,idx=j<per?j:j-per,n=j<per?per:s-per,x=cx-w/2+(idx+0.5)*w/n,y=cy+side*(h/2+14),g=L[j];return g?`<circle cx="${x.toFixed(1)}" cy="${y}" r="10" fill="${gcol(g.g)}"><title>${esc(g.n)}</title></circle>`:`<circle cx="${x.toFixed(1)}" cy="${y}" r="9" fill="#fff" stroke="#b8b4b0" stroke-dasharray="3 3"/>`}).join("");
+  return `<g class="tb" data-tb="${t.k}">${seats}<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="12" fill="${sel?"#60524b":over?"#f3e6df":"#f7f5f4"}" stroke="${over?"#a07b66":sel?"#60524b":"#e6e0d9"}" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Playfair Display,serif" font-size="14" fill="${sel?"#fff":"#60524b"}">${esc(t.n)} · ${L.length}/${+t.s||0}</text></g>`};
+ let out="";const lw=Math.min(460,(W-60)/Math.max(1,long.length));
+ long.forEach((t,j)=>{out+=drawLong(t,W/2+(j-(long.length-1)/2)*(lw+20),64,lw)});
+ rest.forEach((t,j)=>{const c=j%cols,r=Math.floor(j/cols),n=Math.min(cols,rest.length-r*cols),off=(cols-n)*cw/2;out+=drawRound(t,20+off+c*cw+cw/2,top+r*rh+rh/2)});
+ const dy=top+Math.max(1,rows)*rh+10;
+ out+=`<rect x="${W/2-120}" y="${dy}" width="240" height="60" rx="14" fill="none" stroke="#e6e0d9" stroke-dasharray="6 6"/><text x="${W/2}" y="${dy+35}" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="26" fill="#a9b6bd">dance floor</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="floor plan of the tables">${out}</svg>`}
 function render(){save();const G=S.guests,T=S.tables,names=new Set(T.map(t=>t.n)),seated=G.filter(g=>g.t&&names.has(g.t)),un=G.map((g,i)=>({...g,_i:i})).filter(g=>!g.t||!names.has(g.t)),seats=T.reduce((a,t)=>a+(+t.s||0),0);
+ if(SELT>=T.length)SELT=0;if(PICK!=null&&!un.some(g=>g._i==PICK))PICK=null;
  $("when").textContent=[S.date?dd(S.date):"",S.venue||""].filter(Boolean).join(" · ")||"add your date in Settings";
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["plan","tabs","mg"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
  const full=T.filter(t=>G.filter(g=>g.t==t.n).length==+t.s&&+t.s>0).length,over=T.filter(t=>G.filter(g=>g.t==t.n).length>(+t.s||0)).length;
- $("hero").innerHTML=`<div><span class="k">${esc(S.who||"your wedding")} · seated</span><div class="big num">${seated.length}</div><span class="sub">of ${G.length} guests</span></div>
-  <div class="hstats"><div><span class="k">tables</span><b class="num">${T.length}</b><small>${full} full${over?" · "+over+" over":""}</small></div><div><span class="k">seats free</span><b class="num">${Math.max(0,seats-seated.length)}</b><small>of ${seats} seats</small></div><div><span class="k">unseated</span><b class="num">${un.length}</b><small>${S.date?(days(S.date)<0?"you're married!":days(S.date)+" days to go"):"guests to place"}</small></div></div>${ring(G.length?seated.length/G.length:0)}`;
- $("tnote").textContent=`${seated.length} of ${seats} seats taken`;
- $("tables").innerHTML=T.map((t,k)=>{const L=G.map((g,i)=>({...g,_i:i})).filter(g=>g.t==t.n),n=L.length,s=+t.s||0,cls=n>s?"over":n==s&&s?"full":"",free=Math.max(0,s-n);
-  const mc=S.meals.map((m,j)=>[m,L.filter(g=>+g.m==j).length]).filter(x=>x[1]).map(x=>x[1]+" "+esc(x[0])).join(" · ");
-  return `<div class="tcard ${cls}"><div class="th"><b>${esc(t.n)}</b><span>${esc(t.sh||"")}<button class="tx" data-xt="${k}" aria-label="delete table ${esc(t.n)}">×</button></span></div>
-  <div class="ts"><span>${n} of ${s} seats</span><span>${n>s?"over by "+(n-s):n==s&&s?"full ✓":free+" free"}</span></div>
-  <ol class="seats">${L.map(g=>`<li><span>${esc(g.n)} <small>${g.c?"child · ":""}${esc(S.meals[+g.m]||"")}</small></span><button data-off="${g._i}" aria-label="take ${esc(g.n)} off this table">×</button></li>`).join("")}${free?`<li class="free">${free} seat${free==1?"":"s"} free</li>`:""}</ol>
-  <div class="tm">${mc||"no guests yet"}</div></div>`}).join("")||`<p class="lab">Add your first table above.</p>`;
- $("unote").textContent=un.length?un.length+" to place":"everyone has a table ✓";
- $("un").innerHTML=un.map(g=>`<div class="un"><span class="nm">${esc(g.n)}<small>${esc(g.g||"")}${g.c?" · child":""} · ${esc(S.meals[+g.m]||"")}</small></span><select data-t="${g._i}" aria-label="table for ${esc(g.n)}">${opts("")}</select></div>`).join("")||`<p class="lab ok">Everyone has a table ✓</p>`;
+ $("kpi").innerHTML=`<div class="dk"><span>${esc(S.who||"your wedding")} · seated</span><b class="num">${seated.length} / ${G.length}</b><small>${S.date?(days(S.date)<0?"you're married!":days(S.date)+" days to go"):"guests"}</small></div><div><span>tables</span><b class="num">${T.length}</b><small>${full} full${over?" · "+over+" over":""}</small></div><div><span>seats free</span><b class="num">${Math.max(0,seats-seated.length)}</b><small>of ${seats}</small></div><div><span>to place</span><b class="num" style="${un.length?"color:var(--late)":""}">${un.length}</b><small>${un.length?"without a table":"everyone seated ✓"}</small></div>`;
+ $("plan").innerHTML=T.length?plan(T,G):`<p class="lab" style="padding:30px">Add your tables in the Tables view.</p>`;
+ $("hint").textContent=PICK!=null?"now tap a table for "+G[PICK].n:"tap a table to see who's there";$("hint").classList.toggle("on",PICK!=null);
+ $("leg").innerHTML=S.groups.map(g=>`<span><i style="background:${gcol(g)}"></i>${esc(g)}</span>`).join("")+`<span><i style="border:1.5px dashed #b8b4b0"></i>free seat</span>`;
+ const t=T[SELT];
+ $("det").innerHTML=t?(()=>{const L=G.map((g,i)=>({...g,_i:i})).filter(g=>g.t==t.n),n=L.length,s=+t.s||0,mc=S.meals.map((m,j)=>[m,L.filter(g=>+g.m==j).length]).filter(x=>x[1]).map(x=>x[1]+" "+esc(x[0])).join(" · ");
+  return `<h3>${esc(t.n)}<small>${esc(t.sh||"")} · ${n} of ${s}</small></h3><div class="bar2 ${n>s?"o":""}"><i style="width:${s?Math.min(100,n/s*100):0}%"></i></div><span class="lab">${n>s?"over by "+(n-s):n==s&&s?"full ✓":(s-n)+" seats free"}</span>
+  <ol>${L.map(g=>`<li><i style="background:${gcol(g.g)}"></i><span>${esc(g.n)} <small>${g.c?"child · ":""}${esc(S.meals[+g.m]||"")}${g.no?" · "+esc(g.no):""}</small></span><button data-off2="${g._i}" aria-label="take ${esc(g.n)} off this table">×</button></li>`).join("")}</ol><div class="ml">${mc||"no guests yet"}</div>`})():`<p class="lab">No tables yet.</p>`;
+ $("unote").textContent=un.length?un.length+" to place":"✓";
+ $("un").innerHTML=un.length?`<div class="wschips">${un.map(g=>`<button class="${PICK==g._i?"on":""}" data-pk="${g._i}"><i style="background:${gcol(g.g)}"></i>${esc(g.n)}</button>`).join("")}</div>`+(PICK!=null?`<div class="pk">or choose for ${esc(G[PICK].n)}: <select data-t="${PICK}" aria-label="table for ${esc(G[PICK].n)}">${opts("")}</select></div>`:`<div class="pk">tap a name, then tap a table on the plan</div>`):`<p class="lab">Everyone has a table ✓</p>`;
  $("g-g").innerHTML=S.groups.map(g=>`<option>${esc(g)}</option>`).join("");
  $("g-m").innerHTML=S.meals.map((m,j)=>`<option value="${j}">${esc(m)}</option>`).join("");
+ $("tnote").textContent=`${seated.length} of ${seats} seats taken`;
+ $("tables").innerHTML=T.map((t,k)=>{const L=G.map((g,i)=>({...g,_i:i})).filter(g=>g.t==t.n),n=L.length,s=+t.s||0,cls=n>s?"over":n==s&&s?"full":"";const mc=S.meals.map((m,j)=>[m,L.filter(g=>+g.m==j).length]).filter(x=>x[1]).map(x=>x[1]+" "+esc(x[0])).join(" · ");
+  return `<div class="wscard ${cls}"><div class="th"><b>${esc(t.n)}</b><span>${esc(t.sh||"")} · ${n}/${s}<button class="tx" data-xt="${k}" aria-label="delete table ${esc(t.n)}">×</button></span></div>
+  <div class="dots">${L.map(g=>`<i style="background:${gcol(g.g)}" title="${esc(g.n)}"></i>`).join("")}${"<i class='e'></i>".repeat(Math.max(0,s-n))}</div>
+  <ol>${L.map(g=>`<li><span>${esc(g.n)} <small>${esc(S.meals[+g.m]||"")}</small></span><button data-off="${g._i}" aria-label="take ${esc(g.n)} off this table">×</button></li>`).join("")}</ol><div class="tm">${mc||"no guests yet"}</div></div>`}).join("")||`<p class="lab">Add your first table above.</p>`;
  const mt=S.meals.map((m,j)=>G.filter(g=>+g.m==j).length);
- $("meals").innerHTML=S.meals.map((m,j)=>`<div class="row"><span>${esc(m)}</span><b class="num">${mt[j]}</b></div>`).join("");
- $("groups").innerHTML=S.groups.map(gr=>{const L=G.filter(g=>g.g==gr),c=L.filter(g=>g.t&&names.has(g.t)).length;return `<div class="row"><span>${esc(gr)}</span><span class="lab">${c} of ${L.length} seated</span></div>`}).join("")}
+ $("meals").innerHTML=S.meals.map((m,j)=>`<div><span>${esc(m)}</span><b class="num">${mt[j]}</b></div>`).join("");
+ $("groups").innerHTML=S.groups.map(gr=>{const L=G.filter(g=>g.g==gr),c=L.filter(g=>g.t&&names.has(g.t)).length;return `<div class="wsg"><i style="background:${gcol(gr)}"></i><b>${esc(gr)}</b><span>${c} of ${L.length} seated</span><span class="pb"><u style="width:${L.length?c/L.length*100:0}%;background:${gcol(gr)}"></u></span></div>`}).join("")}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("plan").addEventListener("click",e=>{const g=e.target.closest("[data-tb]");if(!g)return;const k=+g.dataset.tb;if(PICK!=null){S.guests[PICK].t=S.tables[k].n;PICK=null}SELT=k;render()});
+$("un").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(b){const i=+b.dataset.pk;PICK=PICK==i?null:i;render()}});
+$("det").addEventListener("click",e=>{const o=e.target.closest("[data-off2]");if(o){S.guests[+o.dataset.off2].t="";render()}});
 $("tables").addEventListener("click",e=>{const o=e.target.closest("[data-off]");if(o){S.guests[+o.dataset.off].t="";render();return}const x=e.target.closest("[data-xt]");if(x){const t=S.tables[+x.dataset.xt];if(confirm("Delete "+t.n+"? Its guests go back to the list without a table.")){S.guests.forEach(g=>{if(g.t==t.n)g.t=""});S.tables.splice(+x.dataset.xt,1);render()}}});
 $("un").addEventListener("change",e=>{const d=e.target.dataset;if(d.t!=null){S.guests[+d.t].t=e.target.value;render()}});
 $("t-add").onclick=()=>{const n=$("t-n").value.trim();if(!n)return;if(S.tables.some(t=>t.n==n)){alert("You already have a table called "+n+".");return}S.tables.push({n,s:int($("t-s").value)||8,sh:$("t-sh").value});$("t-n").value="";render()};
