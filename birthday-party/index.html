@@ -123,34 +123,99 @@ footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}fo
 .step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
 .step .row{border:0;padding:3px 0}
 @media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
-</style></head>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.bph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;margin-bottom:16px}
+.bpcake{background:var(--plum);color:#fff;border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bpcake .k,.bpbal .k{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#e6e0d9}
+.bpcake .nm{font:400 clamp(30px,4vw,42px)/1.05 "Playfair Display",serif;margin-top:4px}.bpcake .nm em{font:400 34px "Mrs Saint Delafield",cursive;color:#c9d4da;font-style:normal}
+.bpcake svg{width:100%;max-width:330px;height:auto;margin-top:6px}
+.bpcake .st{display:flex;gap:20px;font-size:12px;color:#e6e0d9;flex-wrap:wrap;justify-content:center}.bpcake .st b{display:block;font:400 22px "Playfair Display",serif;color:#fff}
+.bpbal{background:#fff;border:1px solid var(--soft);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column}
+.bpbal .k{color:var(--mute)}
+.bpbal svg{width:100%;height:auto;display:block;flex:1}
+.bpbal .lg{display:flex;gap:12px;font-size:11.5px;color:var(--mute);flex-wrap:wrap}.bpbal .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.bpg2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.bpcol h3{font:400 22px "Playfair Display",serif;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.bpcol h3 small{font:400 11.5px Aileron;color:var(--mute)}
+.bptags{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.bptag{background:#fff;border:1px solid var(--soft);border-radius:999px 16px 16px 999px;padding:8px 10px 8px 14px;display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:6px;position:relative}
+.bptag.yes{background:var(--mist);border-color:var(--mist)}.bptag.off{opacity:.5}
+.bptag b{font:400 15px "Playfair Display",serif}.bptag small{font-size:10.5px;color:var(--mute);display:block}.bptag small.d{color:var(--late);font-weight:700}
+.bptag .sl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.bptag select{border:1px solid var(--soft);border-radius:8px;padding:4px 6px;font:400 11.5px Aileron;background:#fff;color:var(--plum);min-width:0}
+.bptag .x{border:0;min-height:20px;width:20px;padding:0;color:var(--mute);background:none;font-size:12px}
+.bpdish{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.bpd{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.bpd.done{background:var(--mist);border-color:var(--mist)}
+.bpd .c{font:700 9.5px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bpd b{font:400 18px "Playfair Display",serif;line-height:1.15}.bpd small{font-size:11px;color:var(--mute)}
+.bpd .bt{display:flex;align-items:baseline;gap:8px}.bpd .bt em{font:400 40px/1 "Playfair Display",serif;font-style:normal}.bpd .bt span{font-size:11.5px;color:var(--mute)}
+.bpd .pl{display:flex;flex-wrap:wrap;gap:3px}.bpd .pl i{width:12px;height:12px;border-radius:50%;border:2px solid #c9d4da}
+.bpd .rw{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mute)}
+.bpd input:not([type]){width:58px;border:1px solid var(--soft);border-radius:8px;padding:4px 6px;font:400 12.5px Aileron;background:var(--bg);color:var(--plum);text-align:right}
+.bpd input[type=checkbox]{width:17px;height:17px;accent-color:#7a8b93}
+.bpd .x{position:absolute;top:8px;right:8px;border:0;min-height:20px;width:20px;padding:0;color:var(--mute);background:none}
+.bpshop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.bpst{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.bpsc{background:#fff;border:1px solid var(--soft);border-radius:20px;overflow:hidden}
+.bpsc h4{background:var(--bg);padding:10px 14px;font:400 17px "Playfair Display",serif;display:flex;justify-content:space-between;align-items:baseline}.bpsc h4 small{font:400 11px Aileron;color:var(--mute)}
+.bpi{display:grid;grid-template-columns:20px minmax(0,1fr) auto 20px;gap:6px;align-items:center;padding:7px 14px;border-top:1px solid #f1ede9;font-size:13px}
+.bpi input{width:16px;height:16px;accent-color:#7a8b93}.bpi small{display:block;font-size:10.5px;color:var(--mute)}.bpi b{font:400 14px "Playfair Display",serif}
+.bpi.done span{text-decoration:line-through;color:var(--mute)}
+.bpi .x{border:0;min-height:20px;width:20px;padding:0;color:var(--mute);font-size:12px}
+.bpbud{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:16px}
+.bpbud .sb{display:flex;height:26px;border-radius:9px;overflow:hidden;background:var(--bg);margin:10px 0}
+.bpbud .sb i{display:block;height:100%}
+.bpbud .r{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 0}.bpbud .r i{width:12px;height:12px;border-radius:4px}.bpbud .r b{font:400 14px "Playfair Display",serif}.bpbud .r b.o{color:var(--late)}
+.bpbud .tt{display:flex;justify-content:space-between;border-top:1px solid var(--soft);margin-top:8px;padding-top:8px;font:400 17px "Playfair Display",serif}
+.bpsteps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding:30px 2px 6px;position:relative}
+.bpstep{position:relative;background:var(--bg);border-radius:18px;padding:12px}
+.bpstep:before{content:"";position:absolute;top:-22px;left:0;right:-10px;height:2px;background:var(--soft)}
+.bpstep:after{content:"";position:absolute;top:-28px;left:12px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #c9d4da}
+.bpstep.now:after{background:#7a8b93;border-color:#7a8b93}.bpstep.past:after{background:#c9d4da}
+.bpstep h4{font:400 17px "Playfair Display",serif}.bpstep h4 small{display:block;font:400 11px Aileron;color:var(--mute)}
+.bpt{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:6px;align-items:start;background:#fff;border-radius:12px;padding:8px 9px;margin-top:6px;font-size:12.5px}
+.bpt input{width:16px;height:16px;accent-color:#7a8b93;margin-top:1px}.bpt small{display:block;font-size:10.5px;color:var(--mute)}.bpt small.late{color:var(--late);font-weight:700}
+.bpt.done span{text-decoration:line-through;color:var(--mute)}
+.bpt .x{border:0;min-height:20px;width:20px;padding:0;color:var(--mute);font-size:12px}
+.bpday{display:grid;gap:6px}
+.bpdy{display:grid;grid-template-columns:72px minmax(0,1fr) 22px;gap:12px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:16px;padding:10px 14px}
+.bpdy .tm{font:400 24px "Playfair Display",serif}.bpdy b{font:400 15px "Playfair Display",serif}.bpdy small{display:block;font-size:11px;color:var(--mute)}
+.bpdy .x{border:0;min-height:20px;width:20px;padding:0;color:var(--mute)}
+@media (max-width:900px){.bph,.bpg2,.bpshop{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <div class="wrap">
  <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/birthday-party/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
  <div class="head"><h1>Birthday <span class="sig">party</span></h1><span class="lab" id="when"></span></div>
- <section class="hero" id="hero"></section>
+ <section class="bph"><div class="bpcake" id="cake"></div><div class="bpbal" id="balloons"></div></section>
  <div class="seg" id="seg"><button data-v="guests" class="on">Guests</button><button data-v="menu">Menu</button><button data-v="shop">Shopping</button><button data-v="plan">Timeline</button></div>
  <div class="view on" id="v-guests"><div class="panel"><div class="sec"><h2>Everyone <span class="sig">invited</span></h2><span class="lab" id="gnote"></span></div>
   <div class="adds"><label class="lab">name<input id="g-n" maxlength="40"></label><label class="lab">adult or child<select id="g-t"><option>child</option><option>adult</option></select></label><label class="lab">diet<input id="g-d" maxlength="30"></label><button class="solid" id="g-add">Add</button></div>
-  <div class="chips" id="chips"></div><div id="guests"></div></div></div>
+  <div class="chips" id="chips" style="margin:6px 0 12px"></div><div id="guests"></div></div></div>
  <div class="view" id="v-menu"><div class="panel"><div class="sec"><h2>The <span class="sig">menu</span></h2><span class="lab" id="mnote"></span></div>
   <div class="adds"><label class="lab">dish<input id="m-w" maxlength="40"></label><label class="lab">course<select id="m-c"><option>savoury</option><option>sweet</option><option>drinks</option><option>other</option></select></label><label class="lab">one batch serves<input id="m-s" inputmode="numeric" value="8"></label><button class="solid" id="m-add">Add</button></div>
-  <div class="row ds" style="font-size:11px;color:var(--mute);border:0;padding-bottom:0"><span></span><span>dish</span><span>serves</span><span>batches</span><span></span></div>
-  <div id="menu"></div></div></div>
- <div class="view" id="v-shop"><div class="duo">
+  <div class="bpdish" id="menu"></div></div></div>
+ <div class="view" id="v-shop"><div class="bpshop">
   <div class="panel"><div class="sec"><h2>The <span class="sig">shopping list</span></h2><span class="lab" id="snote"></span></div>
    <div class="adds" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) 70px auto"><label class="lab">item<input id="s-w" maxlength="40"></label><label class="lab">shop<input id="s-sh" maxlength="24"></label><label class="lab">category<select id="s-c"></select></label><label class="lab">price<input id="s-p" inputmode="decimal"></label><button class="solid" id="s-add">Add</button></div>
-   <div id="items"></div></div>
-  <div class="panel"><div class="sec"><h2>The <span class="sig">budget</span></h2></div><div id="cats"></div><p class="foot">Change the categories and their amounts in Settings.</p></div>
+   <div class="bpst" id="items"></div></div>
+  <div class="panel"><div class="sec"><h2>The <span class="sig">budget</span></h2></div><div class="bpbud" id="cats"></div><p class="foot">Change the categories and their amounts in Settings.</p></div>
  </div></div>
- <div class="view" id="v-plan"><div class="duo">
-  <div class="panel"><div class="sec"><h2>The <span class="sig">countdown</span></h2><span class="lab" id="tnote"></span></div>
-   <div class="adds"><label class="lab">task<input id="t-w" maxlength="40"></label><label class="lab">when<select id="t-when"></select></label><label class="lab">who<input id="t-who" maxlength="20"></label><button class="solid" id="t-add">Add</button></div>
-   <div id="tasks"></div></div>
-  <div class="panel"><div class="sec"><h2>On <span class="sig">the day</span></h2><span class="lab" id="dnote"></span></div>
-   <div class="adds" style="grid-template-columns:90px minmax(0,1fr) auto"><label class="lab">time<input id="d-t" type="time" value="16:00"></label><label class="lab">what<input id="d-w" maxlength="40"></label><button class="solid" id="d-add">Add</button></div>
-   <div id="day"></div></div>
- </div></div>
+ <div class="view" id="v-plan"><div class="panel"><div class="sec"><h2>The <span class="sig">countdown</span></h2><span class="lab" id="tnote"></span></div>
+  <div class="adds"><label class="lab">task<input id="t-w" maxlength="40"></label><label class="lab">when<select id="t-when"></select></label><label class="lab">who<input id="t-who" maxlength="20"></label><button class="solid" id="t-add">Add</button></div>
+  <div class="bpsteps" id="tasks"></div>
+  <div class="sec" style="margin-top:14px"><h2>On <span class="sig">the day</span></h2><span class="lab" id="dnote"></span></div>
+  <div class="adds" style="grid-template-columns:90px minmax(0,1fr) auto"><label class="lab">time<input id="d-t" type="time" value="16:00"></label><label class="lab">what<input id="d-w" maxlength="40"></label><button class="solid" id="d-add">Add</button></div>
+  <div class="bpday" id="day"></div></div></div>
 </div>
 <footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
 <div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
@@ -193,31 +258,50 @@ const tot=i=>(i.q||1)*(+i.p||0);
 const due=t=>{const w=WH.find(x=>x[0]==t.when);return S.date&&w?addD(S.date,-w[1]):""};
 const tst=t=>{if(t.ok)return["done ✓","okc"];const d=due(t);if(!d)return["to do",""];const k=days(d);return k<0?["late","late"]:k<=7?["this week","mistb"]:[dd(d),""]};
 function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="countdown done"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">READY</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+
+const BC=["#c9d4da","#e3d9ce","#a9b6bd","#b8a99c","#dde4e8","#a07b66","#8e9ba2","#efe2d7"];
+function cakeSvg(n,lit){n=Math.max(1,Math.min(20,n||1));const W=320,cw=Math.min(22,240/n),x0=W/2-(n*cw)/2;
+ const c=Array.from({length:n},(_,i)=>{const x=x0+i*cw+cw/2,on=i<lit;return `<rect x="${x-3}" y="62" width="6" height="34" rx="2" fill="${i%2?"#e3d9ce":"#c9d4da"}"/>${on?`<path d="M${x} 44 q6 9 0 16 q-6 -7 0 -16z" fill="#e7c9b8"/><circle cx="${x}" cy="56" r="2.5" fill="#fff"/>`:`<line x1="${x}" y1="56" x2="${x}" y2="62" stroke="#8f8a85" stroke-width="1.5"/>`}`}).join("");
+ return `<svg viewBox="0 0 ${W} 200" role="img" aria-label="a cake with a candle for every year, lit as the countdown is done">${c}
+  <rect x="70" y="96" width="180" height="40" rx="10" fill="#e6e0d9"/><path d="M70 110 q15 12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#fff" stroke-width="5"/>
+  <rect x="50" y="134" width="220" height="48" rx="12" fill="#c9d4da"/><path d="M50 150 q18 12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" fill="none" stroke="#dde4e8" stroke-width="5"/>
+  <rect x="30" y="182" width="260" height="8" rx="4" fill="#a9b6bd"/></svg>`}
+function balloons(G){const P=G.filter(g=>g.r!="no").sort((a,b)=>(a.r=="yes"?0:1)-(b.r=="yes"?0:1));const W=520,H=270,n=P.length;if(!n)return "";
+ const cols=Math.ceil(Math.sqrt(n*2.2)),rows=Math.ceil(n/cols),sx=(W-60)/cols,sy=Math.min(64,(H-90)/Math.max(1,rows));
+ let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const out=P.map((g,i)=>{const r=Math.floor(i/cols),c=i%cols,x=30+sx*(c+0.5)+(rnd()-.5)*sx*.4,y=30+r*sy+(rnd()-.5)*10,big=g.t=="child",rr=big?17:13,col=g.r=="yes"?BC[i%BC.length]:"#efeae6";
+  return `<g><path d="M${x.toFixed(1)} ${(y+rr*1.15).toFixed(1)} Q ${(x+(rnd()-.5)*30).toFixed(1)} ${((y+H-20)/2).toFixed(1)} ${(W/2+(rnd()-.5)*40).toFixed(1)} ${H-14}" fill="none" stroke="#d8d2cc" stroke-width="1"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rr}" ry="${(rr*1.18).toFixed(1)}" fill="${col}" ${g.r=="yes"?"":'stroke="#c9c2bb" stroke-dasharray="3 3"'}/><path d="M${(x-3).toFixed(1)} ${(y+rr*1.18+4).toFixed(1)} l3 -4 l3 4z" fill="${col}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="${big?10:9}" font-family="Aileron" fill="#60524b">${esc((g.n||"?").slice(0,big?6:5))}</text></g>`}).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="a balloon for every guest">${out}<rect x="${W/2-14}" y="${H-16}" width="28" height="10" rx="4" fill="#a07b66"/></svg>`}
 function render(){save();const G=S.g,yes=G.filter(g=>g.r=="yes"),coming=yes.length,kids=yes.filter(g=>g.t=="child").length,list=S.i.reduce((a,i)=>a+tot(i),0),left=S.i.filter(i=>!i.ok).reduce((a,i)=>a+tot(i),0),done=S.t.filter(t=>t.ok).length;
  $("when").textContent=[S.date?dd(S.date)+(S.time?" · "+S.time:""):"",S.place].filter(Boolean).join(" · ")||"add the date in Settings";
- $("hero").innerHTML=`<div><span class="k">${esc(S.who||"the birthday")}${S.age?" · turning "+S.age:""}</span><div class="big num">${coming}</div><span class="sub">coming · ${kids} children</span></div>
-  <div class="hstats"><div><span class="k">shopping</span><b class="num">${m0(list)}</b><small>${S.budget?m0(S.budget-list)+" left":"set a budget"}</small></div><div><span class="k">still to buy</span><b class="num">${m0(left)}</b><small>${S.i.filter(i=>!i.ok).length} items</small></div><div><span class="k">days to go</span><b class="num">${S.date?Math.max(0,days(S.date)):"–"}</b><small>${S.t.length-done} tasks left</small></div></div>${ring(S.t.length?done/S.t.length:0)}`;
  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["guests","menu","shop","plan"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const age=+S.age||0,lit=S.t.length?Math.round(done/S.t.length*Math.max(1,age)):0;
+ $("cake").innerHTML=`<span class="k">${S.date?(days(S.date)>=0?days(S.date)+" days to the party":"what a party!"):"set the date in Settings"}</span><div class="nm">${esc(S.who||"The birthday")} ${age?`<em>turns</em> ${age}`:""}</div>${cakeSvg(age||1,lit)}
+  <div class="st"><div><b class="num">${done}/${S.t.length}</b>countdown done</div><div><b class="num">${m0(list)}</b>${S.budget?m0(S.budget-list)+" left":"shopping"}</div><div><b class="num">${m0(left)}</b>still to buy</div></div>`;
+ $("balloons").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">who's coming</span><span class="lab">${coming} coming · ${kids} children · ${G.filter(g=>!g.r||g.r=="maybe").length} waiting</span></div>${balloons(G)}<div class="lg"><span><i style="background:#c9d4da"></i>coming (big = child)</span><span><i style="border:1.5px dashed #c9c2bb"></i>waiting</span></div>`;
  $("chips").innerHTML=["all","children","adults","waiting","diets"].map(c=>`<button class="${FIL==c?"on":""}" data-f="${c}">${c}</button>`).join("");
  const pass=g=>FIL=="all"||(FIL=="children"&&g.t=="child")||(FIL=="adults"&&g.t=="adult")||(FIL=="waiting"&&(!g.r||g.r=="maybe"))||(FIL=="diets"&&g.d);
  $("gnote").textContent=`${coming} coming · ${G.filter(g=>!g.r||g.r=="maybe").length} waiting`;
- $("guests").innerHTML=G.map((g,i)=>({...g,_i:i})).filter(pass).map(g=>`<div class="row cr ${g.r=="no"?"off":""}"><span class="nm">${esc(g.n)}<small>${esc(g.t)}${g.d?' · <span class="st late">'+esc(g.d)+'</span>':""}</small></span>
-  <select data-gr="${g._i}" aria-label="reply">${["","yes","no","maybe"].map(o=>`<option value="${o}" ${g.r==o?"selected":""}>${o||"no reply"}</option>`).join("")}</select>
-  <select class="rmsel" data-gt="${g._i}" aria-label="adult or child"><option ${g.t=="child"?"selected":""}>child</option><option ${g.t=="adult"?"selected":""}>adult</option></select><button class="x" data-gx="${g._i}" aria-label="delete ${esc(g.n)}">×</button></div>`).join("")||`<p class="lab">Nobody here.</p>`;
+ const tag=g=>`<div class="bptag ${g.r=="yes"?"yes":g.r=="no"?"off":""}"><span><b>${esc(g.n)}</b>${g.d?`<small class="d">${esc(g.d)}</small>`:`<small>${g.r||"no reply"}</small>`}</span><button class="x" data-gx="${g._i}" aria-label="delete ${esc(g.n)}">×</button><span class="sl"><select data-gr="${g._i}" aria-label="reply">${["","yes","no","maybe"].map(o=>`<option value="${o}" ${g.r==o?"selected":""}>${o||"no reply"}</option>`).join("")}</select><select data-gt="${g._i}" aria-label="adult or child"><option ${g.t=="child"?"selected":""}>child</option><option ${g.t=="adult"?"selected":""}>adult</option></select></span></div>`;
+ const GG=G.map((g,i)=>({...g,_i:i})).filter(pass),ch=GG.filter(g=>g.t=="child"),ad=GG.filter(g=>g.t!="child");
+ $("guests").innerHTML=GG.length?`<div class="bpg2"><div class="bpcol"><h3>Children<small>${ch.filter(g=>g.r=="yes").length} coming</small></h3><div class="bptags">${ch.map(tag).join("")||'<p class="lab">–</p>'}</div></div><div class="bpcol"><h3>Adults<small>${ad.filter(g=>g.r=="yes").length} coming</small></h3><div class="bptags">${ad.map(tag).join("")||'<p class="lab">–</p>'}</div></div></div>`:`<p class="lab">Nobody here.</p>`;
  const batches=x=>x.s?Math.ceil(coming/x.s):0;
  $("mnote").textContent=`${S.m.filter(x=>x.ok).length} of ${S.m.length} ready · for ${coming} coming`;
- $("menu").innerHTML=["savoury","sweet","drinks","other"].map(c=>{const L=S.m.map((x,i)=>({...x,_i:i})).filter(x=>x.c==c);return L.length?`<div class="shop"><span>${c}</span><span>${L.reduce((a,x)=>a+batches(x),0)} batches</span></div>`+L.map(x=>`<div class="row ds ${x.ok?"done":""}"><input type="checkbox" data-mo="${x._i}" ${x.ok?"checked":""} aria-label="ready"><span class="nm">${esc(x.w)}<small>${esc(x.who||"")}</small></span><input data-ms="${x._i}" value="${x.s??""}" inputmode="numeric" style="text-align:right" aria-label="one batch serves"><b class="num" style="text-align:right">× ${batches(x)}</b><button class="x" data-mx="${x._i}" aria-label="delete ${esc(x.w)}">×</button></div>`).join(""):""}).join("")||`<p class="lab">No dishes yet.</p>`;
+ $("menu").innerHTML=S.m.map((x,i)=>({...x,_i:i})).sort((a,b)=>["savoury","sweet","drinks","other"].indexOf(a.c)-["savoury","sweet","drinks","other"].indexOf(b.c)).map(x=>`<div class="bpd ${x.ok?"done":""}"><span class="c">${esc(x.c)}</span><b>${esc(x.w)}</b><small>${esc(x.who||"")}</small><span class="bt"><em class="num">× ${batches(x)}</em><span>batches for ${coming}</span></span><span class="pl">${"<i></i>".repeat(Math.min(24,batches(x)*(+x.s||0)))}</span>
+  <span class="rw"><label>one batch serves <input data-ms="${x._i}" value="${x.s??""}" inputmode="numeric" aria-label="one batch serves"></label><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" data-mo="${x._i}" ${x.ok?"checked":""} aria-label="ready"> ready</label></span><button class="x" data-mx="${x._i}" aria-label="delete ${esc(x.w)}">×</button></div>`).join("")||`<p class="lab">No dishes yet.</p>`;
  $("s-c").innerHTML=S.cats.map(c=>`<option>${esc(c[0])}</option>`).join("");
  $("snote").textContent=`${S.i.filter(i=>i.ok).length} of ${S.i.length} bought`;
  const shops=[...new Set(S.i.map(i=>i.sh||"anywhere"))];
- $("items").innerHTML=shops.map(sh=>{const L=S.i.map((x,i)=>({...x,_i:i})).filter(x=>(x.sh||"anywhere")==sh).sort((a,b)=>a.ok-b.ok);return `<div class="shop"><span>${esc(sh)}</span><span>${m(L.filter(x=>!x.ok).reduce((a,x)=>a+tot(x),0))} to buy</span></div>`+L.map(x=>`<div class="row it ${x.ok?"done":""}"><input type="checkbox" data-io="${x._i}" ${x.ok?"checked":""} aria-label="bought"><span class="nm">${esc(x.w)}<small>${esc(x.c)}${x.q>1?" · "+x.q+" × "+m(x.p):""}</small></span><span class="q lab" style="text-align:right">× ${x.q||1}</span><b class="num" style="text-align:right">${m(tot(x))}</b><button class="x" data-ix="${x._i}" aria-label="delete ${esc(x.w)}">×</button></div>`).join("")}).join("")||`<p class="lab">The list is empty.</p>`;
- $("cats").innerHTML=S.cats.map(c=>{const sp=S.i.filter(i=>i.c==c[0]).reduce((a,i)=>a+tot(i),0),pl=+c[1]||0;return `<div style="padding:8px 0;border-bottom:1px solid #f0ece8"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span style="font:400 15px 'Playfair Display',serif">${esc(c[0])}</span><span class="num">${m0(sp)}${pl?` <span class="lab">of ${m0(pl)}</span>`:""}</span></div><div class="bar2"><i class="${pl&&sp>pl?"over":""}" style="width:${pl?Math.min(100,sp/pl*100):0}%"></i></div></div>`}).join("")+`<div style="display:flex;justify-content:space-between;padding-top:10px"><b>total</b><b class="num">${m0(list)}${S.budget?` <span class="lab">of ${m0(S.budget)}</span>`:""}</b></div>`;
+ $("items").innerHTML=shops.map(sh=>{const L=S.i.map((x,i)=>({...x,_i:i})).filter(x=>(x.sh||"anywhere")==sh).sort((a,b)=>a.ok-b.ok);return `<div class="bpsc"><h4>${esc(sh)}<small>${m(L.filter(x=>!x.ok).reduce((a,x)=>a+tot(x),0))} to buy</small></h4>${L.map(x=>`<div class="bpi ${x.ok?"done":""}"><input type="checkbox" data-io="${x._i}" ${x.ok?"checked":""} aria-label="bought"><span>${esc(x.w)}<small>${esc(x.c)}${x.q>1?" · "+x.q+" × "+m(x.p):""}</small></span><b class="num">${m(tot(x))}</b><button class="x" data-ix="${x._i}" aria-label="delete ${esc(x.w)}">×</button></div>`).join("")}</div>`}).join("")||`<p class="lab">The list is empty.</p>`;
+ const CV=S.cats.map((c,k)=>({n:c[0],pl:+c[1]||0,sp:S.i.filter(i=>i.c==c[0]).reduce((a,i)=>a+tot(i),0),col:BC[k%BC.length]})),cap=Math.max(+S.budget||0,list,1);
+ $("cats").innerHTML=`<span class="lab">spent by category${S.budget?" against your "+m0(S.budget):""}</span><div class="sb">${CV.map(c=>`<i style="width:${(c.sp/cap*100).toFixed(1)}%;background:${c.col}" title="${esc(c.n)}"></i>`).join("")}</div>${CV.map(c=>`<div class="r"><i style="background:${c.col}"></i><span>${esc(c.n)}</span><b class="num ${c.pl&&c.sp>c.pl?"o":""}">${m0(c.sp)}${c.pl?` <span class="lab">of ${m0(c.pl)}</span>`:""}</b></div>`).join("")}<div class="tt"><span>total</span><span class="num">${m0(list)}${S.budget?` <span class="lab">of ${m0(S.budget)}</span>`:""}</span></div>`;
  $("t-when").innerHTML=WH.map(w=>`<option>${w[0]}</option>`).join("");
  $("tnote").textContent=`${done} of ${S.t.length} done`;
- $("tasks").innerHTML=WH.map(w=>{const L=S.t.map((t,i)=>({...t,_i:i})).filter(t=>t.when==w[0]);if(!L.length)return"";const d=S.date?addD(S.date,-w[1]):"";return `<div class="step"><span class="wh">${w[0]}${/week|days/.test(w[0])?" before":""}<small>${d?dd(d):""}</small></span><div>`+L.map(t=>{const s=tst(t);return `<div class="row tk ${t.ok?"done":""}"><input type="checkbox" data-to="${t._i}" ${t.ok?"checked":""} aria-label="done"><span class="nm">${esc(t.w)}<small>${esc(t.who||"")}</small></span><span class="st ${s[1]}">${s[0]}</span><button class="x" data-tx="${t._i}" aria-label="delete ${esc(t.w)}">×</button></div>`}).join("")+`</div></div>`}).join("")||`<p class="lab">No tasks yet.</p>`;
+ const T0=todayISO();let nowSet=false;
+ $("tasks").innerHTML=WH.map(w=>{const L=S.t.map((t,i)=>({...t,_i:i})).filter(t=>t.when==w[0]);const d=S.date?addD(S.date,-w[1]):"",past=d&&d<T0,isNow=!past&&!nowSet&&d;if(isNow)nowSet=true;return `<div class="bpstep ${isNow?"now":past?"past":""}"><h4>${w[0]}${/week|days/.test(w[0])?" before":""}<small>${d?dd(d):""} · ${L.filter(t=>t.ok).length}/${L.length}</small></h4>`+(L.map(t=>{const s=tst(t);return `<div class="bpt ${t.ok?"done":""}"><input type="checkbox" data-to="${t._i}" ${t.ok?"checked":""} aria-label="done"><span>${esc(t.w)}<small class="${s[1]=="late"?"late":""}">${t.who?esc(t.who)+" · ":""}${s[0]}</small></span><button class="x" data-tx="${t._i}" aria-label="delete ${esc(t.w)}">×</button></div>`}).join("")||'<p class="lab" style="margin-top:6px">nothing yet</p>')+`</div>`}).join("");
  const D2=S.day.map((x,i)=>({...x,_i:i})).sort((a,b)=>a.t<b.t?-1:1);
  $("dnote").textContent=D2.length?D2[0].t+" to "+D2[D2.length-1].t:"";
- $("day").innerHTML=D2.map(x=>`<div class="row dy"><span class="tm">${esc(x.t)}</span><span class="nm">${esc(x.w)}<small>${esc(x.who||"")}${x.no?" · "+esc(x.no):""}</small></span><button class="x" data-dx="${x._i}" aria-label="delete ${esc(x.w)}">×</button></div>`).join("")||`<p class="lab">Add the first moment.</p>`}
+ $("day").innerHTML=D2.map(x=>`<div class="bpdy"><span class="tm">${esc(x.t)}</span><span><b>${esc(x.w)}</b><small>${esc(x.who||"")}${x.no?" · "+esc(x.no):""}</small></span><button class="x" data-dx="${x._i}" aria-label="delete ${esc(x.w)}">×</button></div>`).join("")||`<p class="lab">Add the first moment.</p>`}
 $("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){FIL=b.dataset.f;render()}});
 $("guests").addEventListener("change",e=>{const d=e.target.dataset;if(d.gr!=null)S.g[+d.gr].r=e.target.value;else if(d.gt!=null)S.g[+d.gt].t=e.target.value;else return;render()});
