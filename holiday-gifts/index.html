@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday Gift Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#a07b66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px;position:relative;overflow:hidden}
+.hero .k{color:#e6e0d9}.hero .days{font:400 96px/0.9 "Playfair Display",serif}.hero .dl{font:400 34px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hero .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ring{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#e6e0d9}.ring svg{width:84px;height:84px}
+.money{text-align:right}.money b{display:block;font:400 34px "Playfair Display",serif}.money span{font-size:12.5px;color:#e6e0d9}
+.stars{position:absolute;right:-20px;top:-20px;width:180px;height:180px;opacity:.12;pointer-events:none}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.filt{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:3px}
+.filt button{border:0;min-height:30px;border-radius:99px;padding:0 12px;font-size:12px}.filt button.on{background:var(--plum);color:#fff}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{border:1px solid var(--soft);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.pc.ready{background:#f1f4f6;border-color:var(--mist2)}
+.ph{display:flex;align-items:center;gap:10px}.av{width:36px;height:36px;border-radius:99px;background:var(--soft);display:grid;place-items:center;font:400 17px "Playfair Display",serif;color:var(--plum);flex:none}
+.ph .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.ph small{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
+.ph .st{margin-left:auto;font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.ph .st.ok{background:var(--mist);color:#5f707a}.ph .st.buy{background:#f1e6de;color:var(--late)}
+.pb{height:6px;border-radius:99px;background:#f0ece8;overflow:hidden}.pb i{display:block;height:100%;background:var(--deep)}.pb i.over{background:var(--late)}
+.pm{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.pm b{color:var(--plum);font-variant-numeric:tabular-nums}.pm b.over{color:var(--late)}
+.gl{display:flex;flex-direction:column;gap:4px}
+.gi{display:grid;grid-template-columns:minmax(0,1fr) 52px 30px 30px;gap:6px;align-items:center;font-size:13px;padding:4px 0;border-top:1px dashed #eee}
+.gi .p{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}.gi .p.paid{color:var(--plum)}
+.tk{min-height:28px;width:28px;padding:0;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--mute);display:grid;place-items:center}
+.tk.on{background:#788991;border-color:#788991}
+.tk svg{width:15px;height:15px}
+.gi .x{opacity:0}.gi:hover .x{opacity:1}
+.addg{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px}.addg input{border:0;border-bottom:1px solid #eee;min-height:30px;font:inherit;font-size:13px;background:transparent;color:var(--plum);padding:0 2px;width:100%}
+.addg button{min-height:30px;padding:0 10px;font-size:12px;border-radius:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 80px 80px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.ex input{border:0;background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:30px}
+.ex input:focus{outline:none;background:var(--mist);border-radius:6px}.ex .bar3{grid-column:1/-1;height:4px;border-radius:99px;background:#f0ece8;overflow:hidden}.ex .bar3 i{display:block;height:100%;background:var(--deep)}.ex .bar3 i.over{background:var(--late)}
+.ex.h{font-size:11px;color:var(--mute);padding-top:0}.ex.h span:not(:first-child){text-align:right}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.td{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.td .w{font-size:12px;color:var(--mute);white-space:nowrap}.td .w.late{color:var(--late);font-weight:700}.td.done span{color:var(--mute);text-decoration:line-through}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}
+.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.foot{font-size:12px;color:var(--mute);margin-top:12px}
+.addp{display:grid;grid-template-columns:minmax(0,1fr) 120px 90px auto;gap:8px;margin-top:12px;align-items:end}.addp input,.addp select{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:36px;font:inherit;color:var(--plum);width:100%}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:1000px){.hero{grid-template-columns:auto minmax(0,1fr)}.money{grid-column:1/-1;text-align:left;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.logo{font-size:36px}.hero{grid-template-columns:1fr;padding:18px;gap:14px}.hero .days{font-size:76px}.ring svg{width:70px;height:70px}.panel{padding:14px 12px}.people{grid-template-columns:1fr}.addp{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.pane{padding:18px 12px}.gi .x{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://aibymee.github.io/annual-budget/holiday-gifts/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Holiday <span class="sig">gifts</span></h1><span class="lab" id="hl"></span></div>
+ <section class="hero" id="hero"></section>
+ <section class="panel"><div class="sec"><h2>Your <span class="sig">people</span></h2><span class="filt" id="filt"><button class="on" data-f="all">all</button><button data-f="family">family</button><button data-f="friends">friends</button><button data-f="work">work</button></span></div>
+  <div class="people" id="people"></div>
+  <div class="addp"><label class="lab">name<input id="p-n" maxlength="22"></label><label class="lab">group<select id="p-g"><option>family</option><option>friends</option><option>work</option></select></label><label class="lab">budget<input id="p-b" inputmode="decimal"></label><button class="solid" id="p-add">Add person</button></div></section>
+ <section class="cols">
+  <div class="panel"><div class="sec"><h2>The <span class="sig">extras</span></h2><span>decorations, food, wrapping, shipping</span></div>
+   <div class="ex h"><span>what</span><span>budget</span><span>spent</span></div><div id="extras"></div><div class="tot" id="etot"></div></div>
+  <div class="panel"><div class="sec"><h2>Count<span class="sig">down</span></h2><span id="tnote"></span></div><div id="tasks"></div></div>
+ </section>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+  <label><span class="lab">Holiday</span><input id="s-hol" maxlength="20"></label>
+  <label><span class="lab">Holiday date</span><input id="s-date" type="date"></label>
+  <label><span class="lab">Total budget (gifts and extras)</span><input id="s-tot" inputmode="decimal"></label>
+ </div>
+ <div class="acts"><button class="solid" id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">Gifts count as spent once you tick bought (the paid price, or the planned one if you haven't written it). A person is ready when every gift is bought and wrapped. Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-holiday-gifts";
+const $=id=>document.getElementById(id);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round(v||0);return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const fmt=v=>Math.round(v||0).toLocaleString("en-GB");
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TICK='<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RAW={"p":[["Mum","family",120],["Dad","family",100],["Luca","family",80],["Giulia","family",80],["Nonna","family",60],["Zia Anna","family",40],["Marco","friends",40],["Elena","friends",40],["Sara","friends",35],["Book club","friends",30],["Paola","work",25],["Secret Santa","work",20],["The team","work",40],["Neighbours","friends",20]],"g":[["Mum","Cashmere scarf","Local boutique",70,68,true,true],["Mum","Candle set","Etsy",35,32,true,true],["Dad","Coffee grinder","Online shop",85,89,true,false],["Luca","Climbing day pass","Climbing gym",45,45,true,true],["Luca","Book: mountain photos","Bookshop",30,null,false,false],["Giulia","Pottery class","Studio Terra",65,65,true,false],["Nonna","Photo album","Print shop",40,38,true,true],["Nonna","Biscotti tin","Bakery",15,null,false,false],["Zia Anna","Tea sampler","Tea house",30,28,true,true],["Marco","Board game","Game store",38,38,true,false],["Elena","Earrings","Etsy",35,34,true,true],["Sara","Plant and pot","Garden centre",30,null,false,false],["Book club","Bookmarks x6","Etsy",24,24,true,true],["Paola","Hand cream","Pharmacy",20,20,true,false],["Secret Santa","Mini panettone","Bakery",20,null,false,false],["The team","Chocolate box","Chocolatier",35,36,true,true],["Neighbours","Homemade jam","Homemade",10,8,true,false],["Dad","Wool socks","Market",15,15,true,true]],"e":[["Decorations",80,65],["Food and drinks",250,120],["Wrapping paper",30,28],["Cards and stamps",25,18],["Shipping",40,0],["Party",100,0],["Tree",60,55],["Advent treats",30,30]],"t":[["Write the gift list and budgets",-40,true],["Order gifts that ship from far away",-30,true],["Buy the advent treats",-26,true],["Send cards abroad",-18,false],["Get the tree and decorate",-16,true],["Buy wrapping paper and tape",-14,true],["Order the last online gifts",-12,false],["Send local cards",-10,false],["Plan the holiday menu",-9,false],["Wrap gifts, evening one",-7,false],["Food shopping",-3,false],["Wrap the last gifts",-2,false],["Charge phones, find the batteries",-1,false],["Relax and enjoy",0,false]]};
+const iso=d=>d.toISOString().slice(0,10);
+function demo(){const y=2026,hd=new Date(Date.UTC(y,11,25));return {v:1,who:"Sofia",cur:"€",hol:"Christmas",date:`${y}-12-25`,tot:1500,sample:true,
+ people:RAW.p.map(p=>({n:p[0],g:p[1],b:p[2]})),gifts:RAW.g.map(g=>({p:g[0],i:g[1],w:g[2],pl:g[3],pd:g[4],b:g[5],wr:g[6]})),
+ extras:RAW.e.map(e=>({n:e[0],b:e[1],s:e[2]})),tasks:RAW.t.map(t=>({n:t[0],d:iso(new Date(hd.getTime()+t[1]*864e5)),done:t[2]}))}}
+function blank(){const y=new Date().getFullYear();return {v:1,who:"",cur:"€",hol:"Christmas",date:`${y}-12-25`,tot:1000,people:[],gifts:[],extras:["Decorations","Food and drinks","Wrapping paper","Cards and stamps","Shipping"].map(n=>({n,b:0,s:0})),tasks:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.people))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let FIL="all";
+const spentG=g=>g.b?(+((g.pd!=null&&g.pd!=="")?g.pd:g.pl)||0):0;
+const todayD=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const parseD=s=>{const p=(s||"").split("-");return new Date(+p[0],+p[1]-1,+p[2])};
+function ring(f,lab,val){const R=34,C=2*Math.PI*R;return `<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="#c9d4da" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*Math.max(0,Math.min(1,f))).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" fill="#fff" font-family="Playfair Display,serif" font-size="17">${val}</text></svg>${lab}</div>`}
+function render(){save();const G=S.gifts.filter(g=>g.p),nb=G.filter(g=>g.b).length,nw=G.filter(g=>g.wr).length,T=S.tasks,nd=T.filter(t=>t.done).length;
+  const days=Math.max(0,Math.round((parseD(S.date)-todayD())/864e5)),sg=G.reduce((t,g)=>t+spentG(g),0),se=S.extras.reduce((t,e)=>t+(+e.s||0),0),tot=+S.tot||0,pg=G.reduce((t,g)=>t+(+g.pl||0),0),be=S.extras.reduce((t,e)=>t+(+e.b||0),0);
+  $("hl").textContent=`${S.hol} · ${parseD(S.date).getDate()} ${MS[parseD(S.date).getMonth()]}`;
+  $("hero").innerHTML=`<svg class="stars" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff">${[[20,20,5],[60,14,3],[80,40,6],[40,60,4],[72,78,3],[18,80,3]].map(([x,y,r])=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z"/>`).join("")}</g></svg>
+   <div><span class="k">${esc(S.who?S.who+" · ":"")}days to ${esc(S.hol)}</span><div class="days num">${days}</div><span class="dl">${esc(S.hol)}</span></div>
+   <div class="stats">${ring(G.length?nb/G.length:0,"bought",nb+"/"+G.length)}${ring(G.length?nw/G.length:0,"wrapped",nw+"/"+G.length)}${ring(T.length?nd/T.length:0,"tasks",nd+"/"+T.length)}</div>
+   <div class="money"><span>spent so far</span><b class="num">${money(sg+se)}</b><span>${tot?"of "+money(tot)+" · "+money(tot-sg-se)+" left":""}</span><span style="display:block;margin-top:6px">${tot&&pg+be>tot?"plan is over budget":"gifts "+money(sg)+" · extras "+money(se)}</span></div>`;
+  const P=S.people.map((p,i)=>({...p,i})).filter(p=>FIL=="all"||p.g==FIL);
+  $("people").innerHTML=P.map(p=>{const gs=S.gifts.map((g,j)=>({...g,j})).filter(g=>g.p==p.n),pl=gs.reduce((t,g)=>t+(+g.pl||0),0),sp=gs.reduce((t,g)=>t+spentG(g),0),b=+p.b||0;
+    const st=!gs.length?["no gift yet",""]:gs.every(g=>g.wr)?["✓ ready","ok"]:gs.every(g=>g.b)?["to wrap",""]:["to buy","buy"];const over=b&&Math.max(pl,sp)>b;
+    return `<div class="pc${st[1]=="ok"?" ready":""}"><div class="ph"><span class="av">${esc((p.n||"?")[0])}</span><span><span class="nm">${esc(p.n)}</span><small>${esc(p.g)}</small></span><span class="st ${st[1]}">${st[0]}</span></div>
+     <div class="pm"><span>spent <b class="${over?"over":""}">${fmt(sp)}</b> · planned ${fmt(pl)}</span><span>budget <b>${fmt(b)}</b></span></div><div class="pb"><i class="${over?"over":""}" style="width:${b?Math.min(1,Math.max(pl,sp)/b)*100:0}%"></i></div>
+     <div class="gl">${gs.map(g=>`<div class="gi"><span>${esc(g.i)}${g.w?`<span class="lab"> · ${esc(g.w)}</span>`:""}</span><span class="p${g.b?" paid":""}">${fmt(g.b&&g.pd!=null&&g.pd!==""?g.pd:g.pl)}</span><button class="tk${g.b?" on":""}" data-b="${g.j}" title="bought" aria-label="bought">${g.b?TICK:"€"}</button><button class="tk${g.wr?" on":""}" data-w="${g.j}" title="wrapped" aria-label="wrapped">${g.wr?TICK:"✦"}</button></div>`).join("")}</div>
+     <div class="addg"><input placeholder="+ gift idea" data-gi="${p.i}" maxlength="40"><input placeholder="price" data-gp="${p.i}" inputmode="decimal"><button data-ga="${p.i}">add</button></div></div>`}).join("")||`<p class="lab">Add the people on your list below.</p>`;
+  $("extras").innerHTML=S.extras.map((e,i)=>{const over=(+e.b||0)&&(+e.s||0)>(+e.b||0);return `<div class="ex"><span>${esc(e.n)}</span><input data-eb="${i}" inputmode="decimal" value="${fmt(e.b)}" aria-label="${esc(e.n)} budget"><input data-es="${i}" inputmode="decimal" value="${fmt(e.s)}" aria-label="${esc(e.n)} spent"><span class="bar3"><i class="${over?"over":""}" style="width:${(+e.b||0)?Math.min(1,(+e.s||0)/e.b)*100:0}%"></i></span></div>`}).join("");
+  $("etot").innerHTML=`<span>extras budget <b class="num">${money(be)}</b></span><span>spent <b class="num">${money(se)}</b></span><span>left <b class="num">${money(be-se)}</b></span>`;
+  const td=todayD();
+  $("tasks").innerHTML=[...T.map((t,i)=>({...t,i}))].sort((a,b)=>(a.d||"").localeCompare(b.d||"")).map(t=>{const d=t.d?Math.round((parseD(t.d)-td)/864e5):null,w=t.done?"done":d==null?"":d<0?"late":d==0?"today":"in "+d+" day"+(d==1?"":"s");
+    return `<div class="td${t.done?" done":""}"><button class="tk${t.done?" on":""}" data-t="${t.i}" aria-label="done">${t.done?TICK:""}</button><span>${esc(t.n)}</span><span class="w${w=="late"?" late":""}">${t.d?parseD(t.d).getDate()+" "+MS[parseD(t.d).getMonth()]+" · ":""}${w}</span></div>`}).join("");
+  $("tnote").textContent=`${nd} of ${T.length} done`}
+$("filt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;FIL=b.dataset.f;[...$("filt").children].forEach(x=>x.classList.toggle("on",x==b));render()});
+$("people").addEventListener("click",e=>{const b=e.target.closest("[data-b]"),w=e.target.closest("[data-w]"),a=e.target.closest("[data-ga]");
+  if(b){const g=S.gifts[+b.dataset.b];g.b=!g.b;if(g.b&&(g.pd==null||g.pd==="")){const v=prompt("What did you pay?",g.pl??"");if(v===null){g.b=false;return}g.pd=num(v)??g.pl}if(!g.b)g.wr=false;render()}
+  if(w){const g=S.gifts[+w.dataset.w];g.wr=!g.wr;if(g.wr&&!g.b){g.b=true;if(g.pd==null)g.pd=g.pl}render()}
+  if(a){const i=+a.dataset.ga,n=document.querySelector(`[data-gi="${i}"]`).value.trim();if(!n)return;S.gifts.push({p:S.people[i].n,i:n,w:"",pl:num(document.querySelector(`[data-gp="${i}"]`).value)||0,pd:null,b:false,wr:false});render()}});
+$("people").addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.target.dataset.gi!=null||e.target.dataset.gp!=null)){const i=e.target.dataset.gi??e.target.dataset.gp;document.querySelector(`[data-ga="${i}"]`).click()}});
+$("p-add").onclick=()=>{const n=$("p-n").value.trim();if(!n)return;S.people.push({n,g:$("p-g").value,b:num($("p-b").value)||0});$("p-n").value="";$("p-b").value="";render()};
+$("extras").addEventListener("change",e=>{const b=e.target.dataset.eb,s=e.target.dataset.es;if(b!=null)S.extras[+b].b=num(e.target.value)||0;if(s!=null)S.extras[+s].s=num(e.target.value)||0;render()});
+$("tasks").addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){S.tasks[+t.dataset.t].done=!S.tasks[+t.dataset.t].done;render()}});
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-cur").value=S.cur;$("s-hol").value=S.hol||"";$("s-date").value=S.date||"";$("s-tot").value=S.tot??"";$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("s-hol").addEventListener("input",e=>{S.hol=e.target.value.trim()||"the holiday";save()});
+$("s-date").addEventListener("change",e=>{if(e.target.value){S.date=e.target.value;save()}});$("s-tot").addEventListener("input",e=>{S.tot=num(e.target.value);save()});
+$("s-cur").onchange=e=>{S.cur=e.target.value;save()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.people))throw 0;S=o;close()}catch(e){alert("That doesn't look like Holiday Gift Budget data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own list?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>
